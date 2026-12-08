@@ -1,0 +1,29 @@
+# ---------------------------------------------------------------
+# IE-Photo — basic hardening (Apache / LiteSpeed)
+# ---------------------------------------------------------------
+
+Options -Indexes
+
+# Block hidden files and folders such as .git, .env, .gitignore
+# (keeps /.well-known/ reachable for SSL certificate validation)
+<IfModule mod_alias.c>
+    RedirectMatch 404 /\.(?!well-known/)
+</IfModule>
+
+# Block private config / backup files anywhere in the site
+<FilesMatch "(^ai-config\.php$|\.(bak|old|orig|sql|log|ini|env|swp)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>

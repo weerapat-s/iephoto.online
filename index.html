@@ -8324,45 +8324,11 @@
     (function () {
         'use strict';
 
-        const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
-        const OPENROUTER_API_KEY = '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';
-        const PRIMARY_MODEL = 'openai/gpt-4o-mini';
-        const FALLBACK_MODEL = 'google/gemini-2.5-flash';
+        // The OpenRouter key, model selection and system prompt live server-side in
+        // /api/ai-chat.php. Never put API keys in this file: it is public.
+        const AI_CHAT_ENDPOINT = '/api/ai-chat.php';
         const STORAGE_KEY = 'ie_photo_ai_chat_v1';
 
-        const SYSTEM_PROMPT = `คุณคือ "IE-Photo AI Assistant" ผู้ช่วยอัจฉริยะประจำชุมนุมนักปฏิบัติการภาพถ่าย (IE-Photo) คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง (สจล. / KMITL)
-
-หน้าที่หลักของคุณ:
-- แนะนำและตอบคำถามเกี่ยวกับบริการ กิจกรรม การจองคิว และระบบต่าง ๆ ของ IE-Photo KMITL
-- ตอบเป็นภาษาไทยอย่างสุภาพ เป็นกันเอง มีความกระตือรือร้น และกระชับชัดเจน (ใช้ ครับ/ค่ะ ตามความเหมาะสม)
-- เมื่อกล่าวถึงบริการ ระบบ หรือช่องทางใด ให้ใส่ลิงก์ Markdown [ข้อความ](URL) เสมอเพื่อให้ผู้ใช้คลิกไปได้ทันที
-
-ข้อมูลสำคัญของชุมนุม IE-Photo:
-1. ระบบหลัก & ลิงก์ที่เกี่ยวข้อง:
-   - [จองคิวถ่ายภาพและระบบสมาชิก (https://iephoto.ienas.site/)](https://iephoto.ienas.site/): พอร์ทัลระบบใหม่ล่าสุดสำหรับการจองคิวถ่ายภาพ เข้าสู่ระบบสมาชิก ดูสถานะคำขอ และระบบยืมอุปกรณ์
-   - [จองห้องสตูดิโอ (https://iephoto.web.app/book/)](https://iephoto.web.app/book/): ระบบสำหรับขอใช้งานห้องสตูดิโอถ่ายภาพ
-   - [ดูและดาวน์โหลดรูปภาพทั้งหมด (NAS Drive)](https://nextcloud.ienas.site/apps/ie_drive/p): คลังรูปภาพความละเอียดสูงบนเซิร์ฟเวอร์ส่วนตัวของชุมนุม ส่งมอบไฟล์งานให้ผู้ว่าจ้างและนักศึกษา
-   - เว็บไซต์หลัก: https://iephoto.online/
-
-2. บริการหลักของ IE-Photo:
-   - ถ่ายภาพนิ่ง (Photography): งานอีเวนต์, งานรับปริญญา, ภาพพอร์ตเทรต, งานกิจกรรมสถาบัน, ภาพสินค้า
-   - ภาพยนตร์และวิดีโอโปรดักชัน (Video Production): หนังสั้น, สปอตโฆษณา, MV ครบวงจรตั้งแต่ Pre-production ถึง Post-production
-   - ไลฟ์สตรีม (Live Streaming): ถ่ายทอดสดงานสัมมนา พิธีการ งานแสดง ดนตรี ด้วยระบบ Multi-camera และสวิตเชอร์คุณภาพสูง
-   - ห้องสตูดิโอ (Studio): สตูดิโอมาตรฐานพร้อมไฟ Softbox, ไฟต่อเนื่อง และฉาก Backdrop หลากสี
-   - ยืมอุปกรณ์ (สำหรับสมาชิก): กล้อง เลนส์ ขาตั้ง แฟลช กิมบอล
-
-3. สมาชิก vs Guest:
-   - สมาชิกชุมนุม: นักศึกษา สจล. ที่สมัครสมาชิกด้วยอีเมล @kmitl.ac.th เพื่อรับสิทธิ์ยืมอุปกรณ์และร่วมทีมโปรดักชัน
-   - Guest / บุคคลทั่วไป: นักศึกษา บุคลากร และบุคคลทั่วไป สามารถจองคิวถ่ายภาพและขอใช้สตูดิโอได้โดยไม่ต้องสมัครสมาชิก
-
-4. ช่องทางการติดต่อ:
-   - โทรศัพท์: 062-148-1739
-   - อีเมล: ie_photo@kmitl.ac.th
-   - Instagram: [@ietech.photo](https://www.instagram.com/ietech.photo)
-   - Facebook: [ชุมนุมนักปฏิบัติการภาพถ่าย](https://www.facebook.com/profile.php?id=61579302999194)
-   - ที่ตั้ง: คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี สจล. ลาดกระบัง กรุงเทพฯ
-
-ตอบสั้น กระชับ ตรงประเด็น และแนะนำลิงก์ที่เกี่ยวข้องเสมอ`;
 
         const INITIAL_BOT_MESSAGE = `สวัสดีครับ! ยินดีต้อนรับสู่ **IE-Photo KMITL** 📸✨
 
@@ -8607,30 +8573,21 @@
         }
 
         // API Call function
-        async function fetchCompletion(model, messagesList) {
-            const response = await fetch(OPENROUTER_API_URL, {
+        async function fetchCompletion(messagesList) {
+            const response = await fetch(AI_CHAT_ENDPOINT, {
                 method: 'POST',
-                headers: {
-                    'Authorization': 'Bearer ' + OPENROUTER_API_KEY,
-                    'Content-Type': 'application/json',
-                    'HTTP-Referer': 'https://iephoto.online',
-                    'X-Title': 'IE-Photo Assistant'
-                },
-                body: JSON.stringify({
-                    model: model,
-                    messages: messagesList,
-                    max_tokens: 1000,
-                    temperature: 0.7
-                })
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ messages: messagesList })
             });
 
+            const data = await response.json().catch(() => ({}));
             if (!response.ok) {
-                const errData = await response.json().catch(() => ({}));
-                throw new Error(errData?.error?.message || ('HTTP error ' + response.status));
+                const err = new Error(data?.error || ('HTTP error ' + response.status));
+                err.status = response.status;
+                throw err;
             }
 
-            const data = await response.json();
-            const reply = data?.choices?.[0]?.message?.content;
+            const reply = data?.reply;
             if (!reply) throw new Error('Empty response');
             return reply;
         }
@@ -8659,19 +8616,13 @@
             const recent = history.slice(-8).map(function (m) {
                 return { role: m.role, content: m.content };
             });
-            const apiMessages = [
-                { role: 'system', content: SYSTEM_PROMPT },
-                ...recent
-            ];
+            // The server adds the system prompt and handles model fallback.
+            const apiMessages = recent.filter(function (m) {
+                return m.role === 'user' || m.role === 'assistant';
+            });
 
             try {
-                let reply = '';
-                try {
-                    reply = await fetchCompletion(PRIMARY_MODEL, apiMessages);
-                } catch (errPrimary) {
-                    console.warn('Primary model error, attempting fallback:', errPrimary);
-                    reply = await fetchCompletion(FALLBACK_MODEL, apiMessages);
-                }
+                const reply = await fetchCompletion(apiMessages);
 
                 hideTyping();
                 history.push({ role: 'assistant', content: reply });
@@ -8683,7 +8634,9 @@
                 console.error('AI Chat Error:', err);
                 const errorMsg = {
                     role: 'assistant',
-                    content: 'ขออภัยครับ เกิดข้อผิดพลาดในการเชื่อมต่อระบบ AI ชั่วคราว กรุณาลองใหม่อีกครั้ง หรือติดต่อทีมงานได้โดยตรงที่ 062-148-1739 หรืออีเมล ie_photo@kmitl.ac.th ครับ'
+                    content: err && err.status === 429
+                        ? 'ขออภัยครับ มีการส่งข้อความถี่เกินไป กรุณารอสักครู่แล้วลองใหม่อีกครั้งครับ'
+                        : 'ขออภัยครับ เกิดข้อผิดพลาดในการเชื่อมต่อระบบ AI ชั่วคราว กรุณาลองใหม่อีกครั้ง หรือติดต่อทีมงานได้โดยตรงที่ 062-148-1739 หรืออีเมล ie_photo@kmitl.ac.th ครับ'
                 };
                 messagesContainer.appendChild(createMessageElement(errorMsg));
                 scrollToBottom();

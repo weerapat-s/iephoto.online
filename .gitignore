@@ -5,3 +5,7 @@ WatchMovieDev/assets/local-media/*.mp4
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Secrets — never commit real API keys
+ai-config.php
+.env
