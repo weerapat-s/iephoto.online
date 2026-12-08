@@ -1,0 +1,1 @@
+{"road":"ไรขิง 36","dir":"forward","speed":16,"source":"predicted","lon":100.294785,"lat":13.747469}

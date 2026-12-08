@@ -1,0 +1,1 @@
+{"road":"รัชดาภิเษก 6","dir":"forward","speed":6,"source":"predicted","lon":100.569351,"lat":13.763986}

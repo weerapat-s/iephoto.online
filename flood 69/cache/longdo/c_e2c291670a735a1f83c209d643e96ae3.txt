@@ -1,0 +1,1 @@
+{"road":"ถนนเยาวราช","dir":"forward","speed":3,"source":"real-time","lon":100.508934,"lat":13.740811}

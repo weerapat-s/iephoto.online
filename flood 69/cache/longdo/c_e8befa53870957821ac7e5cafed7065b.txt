@@ -1,0 +1,1 @@
+{"road":"วงศ์สว่าง 8 (ซอยปานทิพย์ 2)","dir":"reverse","speed":6,"source":"predicted","lon":100.523041,"lat":13.823002}

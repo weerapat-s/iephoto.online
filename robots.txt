@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# บอตเก็บข้อมูลของผู้ช่วย AI — เปิดให้เข้า เพื่อให้ตอบคำถามเรื่องชุมนุมได้ถูกต้อง
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://iephoto.online/sitemap.xml

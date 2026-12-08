@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="description" content="MACBOT — ชุดการเรียนรู้หุ่นยนต์เดินตามเส้น โครงทรง F1 ประกอบทีละขั้นด้วยโมเดล 3D และแอนิเมชัน">
+  <title>MACBOT — ประกอบหุ่นยนต์ทีละขั้นแบบ 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./assets/three.js"></script>
+  <script defer src="./assets/models.js"></script>
+  <script defer src="./steps.js"></script>
+  <script defer src="./scene.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#assembly">ข้ามไปยังขั้นตอนประกอบ</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="MACBOT หน้าแรก">MACBOT</a>
+      <nav class="nav-links" aria-label="เมนูหลัก">
+        <a href="#overview">ภาพรวม</a>
+        <a href="#parts">ชิ้นส่วน</a>
+        <a href="#assembly">วิธีประกอบ</a>
+        <a href="#specs">สเปก</a>
+      </nav>
+      <a class="nav-cta" href="#assembly">เริ่มประกอบ</a>
+    </div>
+  </header>
+
+  <!-- 3D stage: one fixed canvas shared by the hero and the assembly chapters -->
+  <div class="stage" id="stage" aria-hidden="false">
+    <img class="stage-fallback" src="./assets/kit-parts.webp" alt="" hidden>
+    <canvas id="robot" tabindex="0" aria-label="โมเดล MACBOT 3D ลากเพื่อหมุนดู หรือใช้ปุ่มลูกศร"></canvas>
+    <div class="callouts" id="callouts" aria-hidden="true"></div>
+  </div>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-pin">
+        <div class="hero-copy" id="hero-copy">
+          <p class="hero-eyebrow">ชุดการเรียนรู้หุ่นยนต์</p>
+          <h1 id="hero-title" class="hero-title">MACBOT</h1>
+          <p class="hero-sub">โครงทรง F1. ประกอบเองได้ทุกชิ้น.<br>วิ่งตามเส้นได้จริง.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#assembly">ดูวิธีประกอบ</a>
+            <a class="btn-link" href="#parts">ดูชิ้นส่วน <span aria-hidden="true">›</span></a>
+          </div>
+        </div>
+        <p class="hero-second" id="hero-second">ทุกเส้นสาย <span class="grad">ออกแบบเพื่อการเรียนรู้</span></p>
+        <div class="scroll-cue" id="scroll-cue" aria-hidden="true"><span></span>เลื่อนลง</div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="solid overview" id="overview" aria-labelledby="ov-title">
+      <div class="wrap">
+        <p class="kicker reveal">ภาพรวม</p>
+        <h2 id="ov-title" class="statement reveal">หุ่นยนต์ตัวเล็ก ที่สอน<span class="grad">เรื่องใหญ่.</span> กลไก ไฟฟ้า และเซนเซอร์ ในโครงเดียว.</h2>
+        <div class="stats">
+          <div class="stat reveal"><b data-count="197">197</b><span>มม.</span><p>ความยาวโครง F1<br>จากไฟล์ STL จริง</p></div>
+          <div class="stat reveal"><b data-count="78">78</b><span>มม.</span><p>ความกว้างโครง<br>พอดีบอร์ด iBEAM</p></div>
+          <div class="stat reveal"><b data-count="8">8</b><span>ขั้น</span><p>ประกอบเสร็จ<br>พร้อมวิ่งทดสอบ</p></div>
+          <div class="stat reveal"><b data-count="2">2</b><span>ตัว</span><p>เซนเซอร์ ZX‑03<br>อ่านเส้นซ้าย–ขวา</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTS -->
+    <section class="solid parts" id="parts" aria-labelledby="parts-title">
+      <div class="wrap">
+        <p class="kicker reveal">ในกล่อง</p>
+        <h2 id="parts-title" class="headline reveal">ทุกชิ้นที่ต้องใช้.<br><span class="muted">ไม่มีอะไรเกินจำเป็น.</span></h2>
+        <div class="bento">
+          <figure class="tile tile-photo tile-wide reveal">
+            <img src="./assets/kit-parts.webp" alt="ชิ้นส่วนจริงในชุด: มอเตอร์เกียร์สีเหลือง 2 ตัว ล้อ 2 ล้อ บอร์ด iBEAM เซนเซอร์ ZX-03 2 ตัว และสายสัญญาณ" loading="lazy">
+            <figcaption><b>ชิ้นส่วนจริงในชุด</b>จัดเรียงก่อนเริ่มประกอบ แยกซ้าย–ขวาเป็นคู่</figcaption>
+          </figure>
+          <article class="tile reveal"><i class="dot" style="--c:#c7ccd2"></i><h3>โครง F1</h3><p>พิมพ์ 3D ชิ้นเดียว ปีกหลังทรงส้อม หัวลาด และช่องเปิดให้เซนเซอร์มองพื้น</p><span class="qty">×1</span></article>
+          <article class="tile reveal"><i class="dot" style="--c:#ffc72c"></i><h3>มอเตอร์เกียร์ TT</h3><p>มอเตอร์ DC พร้อมชุดเกียร์ เพลาออกด้านข้าง และคลิป U ล็อกจากด้านบน</p><span class="qty">×2</span></article>
+          <article class="tile reveal"><i class="dot" style="--c:#1d1d1f"></i><h3>ล้อยาง Ø66 มม.</h3><p>ดุมสีเหลืองรูปวงรี 8 ช่อง สวมเพลาแบบกดเข้า</p><span class="qty">×2</span></article>
+          <article class="tile reveal"><i class="dot" style="--c:#17708c"></i><h3>ล้อประคอง</h3><p>เบ้าและลูกบอลจากไฟล์ STL หมุนได้รอบทิศ ติดใต้พื้นด้านหน้า</p><span class="qty">×1</span></article>
+          <figure class="tile tile-photo tile-tall reveal">
+            <img src="./assets/board-ibeam.webp" alt="บอร์ดควบคุม iBEAM สีเขียว มีขั้วต่อมอเตอร์สีฟ้า ขั้วไฟสีเขียว ปุ่มปรับความไวสองตัว" loading="lazy">
+            <figcaption><b>บอร์ด iBEAM</b>ควบคุมล้อจากเซนเซอร์โดยไม่ต้องเขียนโปรแกรม</figcaption>
+          </figure>
+          <article class="tile reveal"><i class="dot" style="--c:#e0405a"></i><h3>เซนเซอร์ ZX‑03</h3><p>ตัวสะท้อนแสงอินฟราเรด แยกพื้นขาวกับเส้นดำ</p><span class="qty">×2</span></article>
+          <article class="tile reveal"><i class="dot" style="--c:#eef0f2"></i><h3>แท่น ZX‑03</h3><p>แผ่นพาดหัวรถจากไฟล์ STL มีร่องปรับระยะเซนเซอร์</p><span class="qty">×1</span></article>
+          <article class="tile reveal"><i class="dot" style="--c:#d70015"></i><h3>สายและถ่าน</h3><p>สายเซนเซอร์ 3 เส้น 2 ชุด และถ่าน AA 4 ก้อน</p><span class="qty">×1 ชุด</span></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASSEMBLY (transparent: shows the 3D stage) -->
+    <section class="assembly" id="assembly" aria-labelledby="assembly-title">
+      <h2 id="assembly-title" class="sr-only">วิธีประกอบ MACBOT ทีละขั้น</h2>
+
+      <article class="chapter" id="step-0" data-step="0">
+        <div class="card">
+          <p class="card-step">เริ่มต้น</p>
+          <h3>ทุกชิ้น<br>ก่อนเป็นหนึ่งเดียว.</h3>
+          <p>เลื่อนลงเพื่อดูชิ้นส่วนเคลื่อนเข้าที่ทีละขั้น ลากบนโมเดลเพื่อหมุนดูได้ทุกเมื่อ</p>
+        </div>
+      </article>
+
+      <article class="chapter" id="step-1" data-step="1">
+        <div class="card">
+          <p class="card-step">ขั้นที่ 1 · โครงสร้างหลัก</p>
+          <h3>วางโครง F1</h3>
+          <p>วางโครงบนพื้นเรียบ ให้ปลายลาดเป็นหัวรถ ส่วนปีกหลังทรงส้อมคือตำแหน่งติดมอเตอร์</p>
+          <ul><li>เอาเศษพลาสติกจากการพิมพ์ออกจากร่องและรู</li><li>ตั้งสวิตช์บอร์ดที่ OFF และยังไม่ใส่ถ่าน</li></ul>
+          <p class="check"><b>จุดตรวจ</b>โครงวางนิ่ง ไม่บิด และรู้ว่าฝั่งไหนคือหัวรถ</p>
+        </div>
+      </article>
+
+      <article class="chapter" id="step-2" data-step="2">
+        <div class="card">
+          <p class="card-step">ขั้นที่ 2 · ล้อประคอง</p>
+          <h3>ติดล้อประคอง</h3>
+          <p>ใส่ลูกบอลเข้าเบ้า แล้วยึดเบ้าใต้พื้นด้านหน้าตรงรูนำตำแหน่ง</p>
+          <ul><li>หมุนลูกบอลด้วยนิ้ว ต้องลื่นและไม่หลุด</li></ul>
+          <p class="check"><b>จุดตรวจ</b>ลูกบอลหมุนอิสระ 360°</p>
+        </div>
+      </article>
+
+      <article class="chapter" id="step-3" data-step="3">
+        <div class="card">
+          <p class="card-step">ขั้นที่ 3 · มอเตอร์</p>
+          <h3>วางมอเตอร์คู่</h3>
+          <p>วางมอเตอร์ TT สองตัวเคียงกันที่ท้ายรถ หันเพลาออกซ้ายและขวา แล้วกดคลิป U ล็อกทับด้านบน</p>
+          <ul><li>หันหัวมอเตอร์ (กระป๋องโลหะ) เข้าหากลางรถ</li><li>จัดสายมอเตอร์ไว้ด้านบน ไม่ให้ตกแนวล้อ</li></ul>
+          <p class="check"><b>จุดตรวจ</b>มอเตอร์ไม่โยก เพลาอยู่แนวเดียวกัน</p>
+        </div>
+      </article>
+
+      <article class="chapter" id="step-4" data-step="4">
+        <div class="card">
+          <p class="card-step">ขั้นที่ 4 · ล้อ</p>
+          <h3>สวมล้อขับ</h3>
+          <p>จัดรูดุมรูปตัว D ให้ตรงกับเพลา แล้วกดล้อเข้าจนสุดทั้งสองข้าง</p>
+          <ul><li>เว้นระยะจากโครงราว 1–2 มม. ไม่ให้ล้อเสียดสี</li></ul>
+          <p class="check"><b>จุดตรวจ</b>หมุนล้อด้วยมือแล้วคล่อง ไม่แกว่ง</p>
+        </div>
+      </article>
+
+      <article class="chapter" id="step-5" data-step="5">
+        <div class="card">
+          <p class="card-step">ขั้นที่ 5 · บอร์ดควบคุม</p>
+          <h3>วางบอร์ด iBEAM</h3>
+          <p>วางบอร์ดพร้อมรางถ่านบนพื้นกลางโครง ขั้วมอเตอร์สีฟ้าหันไปท้ายรถ ช่องเซนเซอร์หันไปหัวรถ</p>
+          <ul><li>เข้าถึงสวิตช์และปุ่มปรับความไวได้สะดวก</li></ul>
+          <p class="check"><b>จุดตรวจ</b>บอร์ดไม่โยก ขาอุปกรณ์ไม่แตะโครง</p>
+        </div>
+      </article>
+
+      <article class="chapter" id="step-6" data-step="6">
+        <div class="card">
+          <p class="card-step">ขั้นที่ 6 · เซนเซอร์</p>
+          <h3>แท่นและ ZX‑03</h3>
+          <p>พาดแท่น ZX‑03 บนหัวรถ แล้วติดเซนเซอร์สองตัวใต้แท่น ให้หัวตรวจสีดำมองลงพื้นผ่านช่องเปิด</p>
+          <ul><li>ระยะห่างสองตัวพอคร่อมเทปดำได้</li><li>หัวตรวจสูงจากพื้นใกล้เคียงกันทั้งคู่</li></ul>
+          <p class="check"><b>จุดตรวจ</b>หัวตรวจไม่แตะพื้น และไม่ถูกโครงบัง</p>
+        </div>
+      </article>
+
+      <article class="chapter" id="step-7" data-step="7">
+        <div class="card">
+          <p class="card-step">ขั้นที่ 7 · สายไฟ</p>
+          <h3>ต่อให้ตรงช่อง</h3>
+          <p>ถอดถ่านก่อนต่อสาย ใช้ชื่อที่พิมพ์บนบอร์ดเทียบทุกช่อง</p>
+          <table>
+            <caption class="sr-only">ตำแหน่งสายบนบอร์ด iBEAM</caption>
+            <thead><tr><th scope="col">ชิ้นส่วน</th><th scope="col">ช่องบนบอร์ด</th></tr></thead>
+            <tbody>
+              <tr><td>มอเตอร์ซ้าย</td><td>MOTOR‑L</td></tr>
+              <tr><td>มอเตอร์ขวา</td><td>MOTOR‑R</td></tr>
+              <tr><td>ZX‑03 ซ้าย</td><td>LEFT SENSOR</td></tr>
+              <tr><td>ZX‑03 ขวา</td><td>RIGHT SENSOR</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="chapter" id="step-8" data-step="8">
+        <div class="card">
+          <p class="card-step">ขั้นที่ 8 · ทดสอบ</p>
+          <h3>ออกวิ่งตามเส้น.</h3>
+          <p>ใส่ถ่าน AA 4 ก้อนให้ถูกขั้ว ยกล้อพ้นพื้นแล้วเปิดสวิตช์ ดูไฟสถานะและทิศหมุนของล้อ</p>
+          <ul><li>ล้อหมุนกลับทิศ: ปิดสวิตช์ แล้วสลับสายมอเตอร์ข้างนั้น</li><li>วางรถคร่อมเทปดำ ปรับความไวซ้าย–ขวาทีละน้อย</li></ul>
+          <p class="check"><b>จุดตรวจ</b>รถเดินหน้าและกลับเข้าเส้นเองได้</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- assembly HUD -->
+    <aside class="hud" id="hud" aria-label="ควบคุมการประกอบ">
+      <nav class="rail" aria-label="เลือกขั้นตอน">
+        <a href="#step-0" data-label="ชิ้นส่วน"></a><a href="#step-1" data-label="โครง"></a><a href="#step-2" data-label="ล้อประคอง"></a><a href="#step-3" data-label="มอเตอร์"></a><a href="#step-4" data-label="ล้อ"></a><a href="#step-5" data-label="บอร์ด"></a><a href="#step-6" data-label="เซนเซอร์"></a><a href="#step-7" data-label="สายไฟ"></a><a href="#step-8" data-label="ทดสอบ"></a>
+      </nav>
+      <div class="tools">
+        <span class="counter" id="counter">0 / 8</span>
+        <button type="button" id="btn-play" aria-label="เล่นแอนิเมชันขั้นนี้อีกครั้ง">↻ เล่นซ้ำ</button>
+        <button type="button" id="btn-zoom-out" aria-label="ซูมออก">−</button>
+        <button type="button" id="btn-zoom-in" aria-label="ซูมเข้า">+</button>
+        <button type="button" id="btn-reset" aria-label="คืนมุมกล้อง">คืนมุม</button>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+    </aside>
+
+    <!-- CHECKLIST -->
+    <section class="solid check-section" id="check" aria-labelledby="check-title">
+      <div class="wrap check-grid">
+        <div>
+          <p class="kicker reveal">ก่อนลงสนาม</p>
+          <h2 id="check-title" class="headline reveal">เช็กครั้งสุดท้าย.<br><span class="muted">แล้วปล่อยให้มันวิ่ง.</span></h2>
+        </div>
+        <div class="checklist reveal">
+          <label><input type="checkbox"><span>ล้อหมุนคล่อง สายไม่แตะล้อ</span></label>
+          <label><input type="checkbox"><span>ลูกบอลล้อประคองหมุนอิสระ</span></label>
+          <label><input type="checkbox"><span>ZX‑03 ทั้งสองตัวมองลงพื้น</span></label>
+          <label><input type="checkbox"><span>สายซ้าย–ขวาตรงช่องบนบอร์ด</span></label>
+          <label><input type="checkbox"><span>ถ่านถูกขั้ว ไฟสถานะติด</span></label>
+          <p class="check-count" id="check-count" aria-live="polite">ตรวจแล้ว 0 จาก 5 ข้อ</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECS -->
+    <section class="solid specs" id="specs" aria-labelledby="specs-title">
+      <div class="wrap">
+        <p class="kicker reveal">สเปก</p>
+        <h2 id="specs-title" class="headline reveal">ตัวเลขที่<span class="grad">วัดจากโมเดลจริง.</span></h2>
+        <dl class="spec-grid">
+          <div class="reveal"><dt>ขนาดโครง</dt><dd>197 × 78 × 27 มม.</dd></div>
+          <div class="reveal"><dt>ล้อประคอง</dt><dd>ลูกบอล Ø22 มม. ในเบ้า 20 × 20 มม.</dd></div>
+          <div class="reveal"><dt>แท่น ZX‑03</dt><dd>88 × 30 × 2.3 มม.</dd></div>
+          <div class="reveal"><dt>ขับเคลื่อน</dt><dd>มอเตอร์เกียร์ TT 2 ตัว · ขับล้อหลัง</dd></div>
+          <div class="reveal"><dt>ควบคุม</dt><dd>บอร์ด iBEAM ไม่ต้องเขียนโปรแกรม</dd></div>
+          <div class="reveal"><dt>ไฟเลี้ยง</dt><dd>ถ่าน AA 4 ก้อน</dd></div>
+        </dl>
+        <p class="fineprint">ขนาดโครง ล้อประคอง และแท่นเซนเซอร์อ่านจากไฟล์ STL ของโครงงาน ส่วนมอเตอร์ ล้อ บอร์ด และเซนเซอร์ในโมเดล 3D เป็นรูปจำลองตามชิ้นจริง ให้เทียบรูยึดกับชิ้นงานจริงทุกครั้ง อ้างอิงการต่อสายจาก <a href="https://inex.co.th/store/manual/i-BEAM-manual.pdf">คู่มือ iBEAM ของ INEX ↗</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer solid">
+    <div class="wrap footer-inner">
+      <p><b>MACBOT</b> · ชุดการเรียนรู้หุ่นยนต์เดินตามเส้น</p>
+      <a href="#top">กลับขึ้นบน ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

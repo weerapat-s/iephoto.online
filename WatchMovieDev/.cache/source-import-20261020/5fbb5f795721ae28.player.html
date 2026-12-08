@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Merry Christmas Mr. Lawrence (1983) เมอร์รี่คริสต์มาส มิสเตอร์ลอเรนซ์ [Full-HD] () Player</title>
+    <meta name="robots" content="noindex,nofollow"/>
+    <link rel="icon" type="image/x-icon" href="https://overmovies.nanaplayer.net/favicon.ico">
+    <link rel="stylesheet" href="https://overmovies.nanaplayer.net/assets/css/main.min.css" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-cookie/2.2.1/js.cookie.min.js"></script>
+    <script src="https://overmovies.nanaplayer.net/assets/js/app.min.js"></script>
+    <script type="text/javascript" src="https://ssl.p.jwpcdn.com/player/v/8.39.2/jwplayer.js"></script>
+    <script type="text/javascript">jwplayer.key="Fk2cFp/M1ZB+9ZMkFMSRizFMxQ9lPVBj8CSP2ofpCTQ6ZQ6opsofhA==";</script>
+</head>
+<body>
+
+    <div class="modal fade modal-error" id="pop-error" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <h4><i class="fa fa-exclamation-triangle"></i> Server Error!</h4>
+                    <div class="clearfix"></div>
+                    <p class="desc">โปรดเลือกตัวเล่นอื่นที่มุมขวาบนของตัวเล่น!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- VAST Ad Screen (3-second skippable ad) -->
+    <div id="vast-ad-overlay" class="vast-ad-overlay">
+        <!-- Clickable Ad Area -->
+        <a href="https://lottovipgo.com/" target="_blank" rel="noopener noreferrer" class="vast-ad-link" id="vast-ad-link">
+            <img src="https://img2.nanaplayer.net/uploads/2026/10/19/1cf2ffb1332b3d9bcbabf0fc21f37b88.webp" alt="Advertisement" class="vast-ad-image" draggable="false">
+        </a>
+
+        <!-- Top Controls: Ad Badge & Visit Website -->
+        <div class="vast-top-bar">
+            <div class="vast-ad-badge">
+                <span class="vast-badge-pill">โฆษณา</span>
+            </div>
+            <a href="https://lottovipgo.com/" target="_blank" rel="noopener noreferrer" class="vast-visit-btn">
+                <span>ไปยังเว็บไซต์</span>
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
+                    <path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6h-2v6H5V5z"/>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Bottom Progress Bar (fills across 3 seconds) -->
+        <div class="vast-progress-container">
+            <div class="vast-progress-bar" id="vast-progress-bar"></div>
+        </div>
+
+        <!-- Skip Ad Button / Countdown Box (Bottom Right) -->
+        <div class="vast-skip-wrapper">
+            <div id="vast-skip-box" class="vast-skip-box disabled" onclick="handleSkipClick(event)">
+                <span class="vast-skip-msg">ข้ามโฆษณาได้ใน</span>
+                <span class="vast-countdown-num" id="vast-countdown-num">3</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="apicodes-player">
+        <div class="cssload-loader">
+            <div class="cssload-one"></div>
+            <div class="cssload-two"></div>
+            <div class="cssload-three"></div>
+        </div>
+    </div>
+
+    
+    <script type="text/javascript">
+    var player = jwplayer("apicodes-player"),
+        domain = 'https://overmovies.nanaplayer.net';
+
+    var isPlayerStarted = false;
+    var vastCountdown = 3;
+    var vastTimer = null;
+    var vastAdSkipped = false;
+
+    function showServers() {
+        $('.list-servers').fadeIn(400);
+        $(".list-servers ul").show();
+        setTimeout(function () {
+            $(".list-servers ul").hide();
+        }, 5000);
+    }
+
+    function showVastAd() {
+        var adOverlay = document.getElementById('vast-ad-overlay');
+        if (!adOverlay) {
+            startActualPlayback();
+            return;
+        }
+        adOverlay.style.display = 'flex';
+        
+        var progressBar = document.getElementById('vast-progress-bar');
+        var countdownEl = document.getElementById('vast-countdown-num');
+        var skipBox = document.getElementById('vast-skip-box');
+
+        if (progressBar) {
+            setTimeout(function() {
+                progressBar.style.width = '100%';
+            }, 50);
+        }
+
+        vastCountdown = 3;
+        vastTimer = setInterval(function() {
+            vastCountdown--;
+            if (countdownEl) {
+                countdownEl.textContent = vastCountdown;
+            }
+
+            if (vastCountdown <= 0) {
+                clearInterval(vastTimer);
+                if (skipBox) {
+                    skipBox.classList.remove('disabled');
+                    skipBox.classList.add('ready');
+                    skipBox.innerHTML = '<span class="vast-skip-active">ข้ามโฆษณา <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align: -2px;"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></span>';
+                }
+            }
+        }, 1000);
+    }
+
+    function handleSkipClick(e) {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        if (vastCountdown > 0) return;
+        closeVastAndPlay();
+    }
+
+    function closeVastAndPlay() {
+        if (vastAdSkipped) return;
+        vastAdSkipped = true;
+        if (vastTimer) clearInterval(vastTimer);
+
+        var overlay = document.getElementById('vast-ad-overlay');
+        if (overlay) {
+            overlay.classList.add('vast-fade-out');
+            setTimeout(function() {
+                overlay.style.display = 'none';
+            }, 350);
+        }
+
+        startActualPlayback();
+    }
+
+    function startActualPlayback() {
+        if (isPlayerStarted) return;
+        isPlayerStarted = true;
+        showServers();
+
+        if($('.list-servers li#sv-s3').length > 0) {
+            loadMovieServer('658107', 's3');
+        }
+        else if($('.list-servers li#sv-sb').length > 0) {
+            loadMovieServer('658107', 'sb');
+        }
+        else if($('.list-servers li#sv-ab').length > 0) {
+            loadMovieServer('658107', 'ab');
+        }
+        else if($('.list-servers li#sv-d2').length > 0) {
+            loadMovieServer('658107', 'd2');
+        }
+        else if($('.list-servers li.btn-sv').length > 0) {
+            $('.list-servers li.btn-sv').first().click();
+        }
+    }
+
+    player.on('ready', function() {
+        if (isPlayerStarted) {
+            try {
+                player.play();
+            } catch(e) {}
+        }
+    });
+
+    $(document).ready(function() {
+        $(".list-servers img").click(function () {
+            $(".list-servers ul").toggle();
+        });
+        showVastAd();
+    });
+    </script>
+
+            <div class="list-servers">
+            <img src="https://overmovies.nanaplayer.net/assets/images/servers.png" alt="List Servers" title="List Servers">
+            <ul>
+                                    <li class="btn-sv" id="sv-s3" onclick="loadMovieServer('658107', 's3');return false;" style="display: list-item;">ตัวเล่นหลัก</li>
+                                    <li class="btn-sv" id="sv-ab" onclick="loadMovieServer('658107', 'ab');return false;" style="display: list-item;">ตัวเล่น AB</li>
+                            </ul>
+        </div>
+    
+    <style type="text/css">
+        #apicodes-player {
+            border: 0;
+        }
+
+        .list-servers {
+            display: none;
+        }
+
+        /* VAST Ad Styles */
+        .vast-ad-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 99999;
+            background-color: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            -webkit-user-select: none;
+            user-select: none;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        .vast-ad-overlay.vast-fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .vast-ad-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            text-decoration: none;
+            cursor: pointer;
+            background: #000;
+        }
+
+        .vast-ad-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            pointer-events: none;
+        }
+
+        .vast-top-bar {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .vast-ad-badge {
+            display: flex;
+            align-items: center;
+            pointer-events: auto;
+        }
+
+        .vast-badge-pill {
+            background: rgba(0, 0, 0, 0.75);
+            color: #f5b300;
+            border: 1px solid rgba(245, 179, 0, 0.6);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        .vast-visit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.75);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            font-size: 12px;
+            font-weight: 500;
+            padding: 5px 12px;
+            border-radius: 20px;
+            text-decoration: none;
+            pointer-events: auto;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .vast-visit-btn:hover {
+            background: #dfa916;
+            color: #000000;
+            border-color: #dfa916;
+            text-decoration: none;
+            box-shadow: 0 0 12px rgba(223, 169, 22, 0.8);
+        }
+
+        .vast-progress-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.15);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .vast-progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #f5b300, #ffdd59);
+            box-shadow: 0 0 8px #f5b300;
+            transition: width 3s linear;
+        }
+
+        .vast-skip-wrapper {
+            position: absolute;
+            bottom: 18px;
+            right: 18px;
+            z-index: 20;
+        }
+
+        .vast-skip-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15, 15, 15, 0.88);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+            transition: all 0.25s ease;
+            cursor: default;
+            user-select: none;
+        }
+
+        .vast-skip-box.disabled {
+            opacity: 0.95;
+            pointer-events: auto;
+        }
+
+        .vast-countdown-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 18px;
+            height: 18px;
+            background: #dfa916;
+            color: #000;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 11px;
+            margin-left: 2px;
+        }
+
+        .vast-skip-box.ready {
+            background: linear-gradient(135deg, #dfa916 0%, #c39412 100%);
+            color: #000000;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            cursor: pointer !important;
+            pointer-events: auto !important;
+            animation: vast-btn-pulse 1.8s infinite;
+        }
+
+        .vast-skip-box.ready:hover {
+            background: linear-gradient(135deg, #f0b719 0%, #d4a114 100%);
+            box-shadow: 0 0 20px rgba(223, 169, 22, 0.9);
+            transform: scale(1.03);
+        }
+
+        .vast-skip-active {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        @keyframes  vast-btn-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(223, 169, 22, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(223, 169, 22, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(223, 169, 22, 0); }
+        }
+
+        @media (max-width: 576px) {
+            .vast-top-bar {
+                top: 8px;
+                left: 8px;
+                right: 8px;
+            }
+            .vast-badge-pill {
+                font-size: 10px;
+                padding: 2px 6px;
+            }
+            .vast-visit-btn {
+                font-size: 11px;
+                padding: 4px 9px;
+            }
+            .vast-skip-wrapper {
+                bottom: 12px;
+                right: 12px;
+            }
+            .vast-skip-box {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+        }
+
+        @media  print {
+            body .jw-error .jw-error-msg, body .jwplayer.jw-state-error .jw-error-msg{
+                top: auto !important;
+            }
+
+            .modal-resume,
+            .modal-error,
+            .modal-open .modal,
+            .modal-backdrop{
+                height: auto !important;
+            }
+        }
+    </style>
+
+        
+</body>
+</html>
+
+        

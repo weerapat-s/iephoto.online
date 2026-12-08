@@ -1,0 +1,96 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ตรวจสอบสิทธิ์การเป็น Admin ที่ผ่านการ Login
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // ตรวจสอบความถูกต้องของข้อมูลระดับน้ำ
+    function isValidReading() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['level', 'status', 'confidence', 'cameraId'])
+        && data.level is number
+        && data.confidence is number
+        && data.status in ['NORMAL', 'WARNING', 'CRITICAL']
+        && data.cameraId is string;
+    }
+
+    // ตรวจสอบความถูกต้องของข้อมูล Alert
+    function isValidAlert() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['type', 'waterLevel'])
+        && data.type in ['WARNING', 'CRITICAL']
+        && data.waterLevel is number;
+    }
+
+    // ตรวจสอบโครงสร้างบันทึกของผู้ช่วย AI (สรุปสถานการณ์ / คำตอบ / ผลค้นหา) ที่ api/ai.php เขียนผ่าน REST
+    // หมายเหตุ: ผ่านเงื่อนไขนี้ได้ใครก็สร้างเอกสารได้ (เหมือน water_readings) — เซิร์ฟเวอร์จึงเซ็นกำกับ (sig) ทุกเอกสาร
+    // และตอนอ่านกลับจะแสดงเฉพาะเอกสารที่ลายเซ็นถูกต้อง เอกสารที่คนอื่นยัดเข้ามาจะไม่ถูกแสดงบนเว็บ
+    function isValidAiReport() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['app', 'kind', 'title', 'createdAt', 'payloadJson', 'sig'])
+        && data.app == 'waterwatch69'
+        && data.kind in ['brief', 'answer', 'search']
+        && data.title is string && data.title.size() <= 300
+        && data.createdAt is timestamp
+        && data.createdAt > request.time - duration.value(10, 'm')
+        && data.createdAt < request.time + duration.value(10, 'm')
+        && data.payloadJson is string && data.payloadJson.size() <= 60000
+        && data.sig is string && data.sig.size() == 64;
+    }
+
+    // 1. ตารางประวัติระดับน้ำ (water_readings)
+    match /water_readings/{readingId} {
+      // ประชาชนและแดชบอร์ดอ่านข้อมูลได้ทั่วไป
+      allow read: if true;
+      // บันทึกระดับน้ำได้เมื่อโครงสร้างข้อมูลถูกต้อง หรือเป็น Admin
+      allow create: if isValidReading() || isAuthenticated();
+      // แก้ไขหรือลบประวัติได้เฉพาะ Admin เท่านั้น
+      allow update, delete: if isAuthenticated();
+    }
+
+    // 2. ตารางเหตุการณ์เตือนภัย (alerts)
+    match /alerts/{alertId} {
+      allow read: if true;
+      // บันทึก Alert ทันทีที่ระบบกล้องตรวจพบน้ำเกินเกณฑ์
+      allow create: if isValidAlert() || isAuthenticated();
+      // แก้ไข/กดยืนยันรับทราบ (Acknowledge) หรือลบได้เฉพาะ Admin
+      allow update, delete: if isAuthenticated();
+    }
+
+    // 3. ตารางค่าสอบเทียบเสาระดับน้ำ (calibration)
+    match /calibration/{docId} {
+      // แดชบอร์ดและกล้องอ่านค่าพิกัด ROI และเกณฑ์คำนวณได้
+      allow read: if true;
+      // บันทึกและสอบเทียบใหม่ได้เฉพาะ Admin
+      allow write: if isAuthenticated();
+    }
+
+    // 4. ตารางข้อมูลกล้อง CCTV (cameras)
+    match /cameras/{cameraId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // 5. ตารางสถานะระบบและการทำงาน (system_status)
+    match /system_status/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // 6. บันทึกของผู้ช่วย AI (ai_reports) — อ่านได้ทุกคน สร้างได้เมื่อโครงสร้างถูกต้อง แก้ไข/ลบได้เฉพาะ Admin
+    match /ai_reports/{reportId} {
+      allow read: if true;
+      allow create: if isValidAiReport() || isAuthenticated();
+      allow update, delete: if isAuthenticated();
+    }
+
+    // ป้องกัน Collections อื่นๆ ที่ไม่ได้อนุญาต
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

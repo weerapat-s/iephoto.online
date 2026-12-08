@@ -1,0 +1,1 @@
+{"road":"ถนนสุขสวัสดิ์","dir":"forward","speed":15,"source":"real-time","lon":100.524864,"lat":13.644318}

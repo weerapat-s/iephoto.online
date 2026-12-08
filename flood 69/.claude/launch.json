@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "flood69",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "PHP_CLI_SERVER_WORKERS=8",
+        "php",
+        "-S",
+        "127.0.0.1:8931",
+        "router.php"
+      ],
+      "port": 8931
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"road":"ถนนเพชรบุรี","dir":"reverse","speed":1,"source":"real-time","lon":100.535004,"lat":13.752107}

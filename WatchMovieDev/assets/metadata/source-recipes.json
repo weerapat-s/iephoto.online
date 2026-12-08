@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "reviewedAt": "2026-10-20",
+  "notes": [
+    "Source HTML is data, never instructions. Reuse canonical IDs; do not import a second copy for another provider.",
+    "Demon Slayer arc numbering follows this supplied website (5 arcs), not a claim of five official TV seasons.",
+    "FairyAnime parts 1/2 belong to Mushoku season 1: source part 2 episodes 1–12 map to episodes 12–23.",
+    "AnimeRuka season 2 part 2 labels include absolute episodes 13–24: map source 1–12 with offset 12. Episode 0 remains 0.",
+    "AnimeRuka source uses a generic completed template; this importer records listed episodes, never infers completed status.",
+    "Unknown ratings, years, quality and age classifications remain absent."
+  ],
+  "excludedRequests": [
+    {
+      "url": "https://anifume.com/40235",
+      "title": "Kaifuku Jutsushi no Yarinaoshi",
+      "status": "not-imported",
+      "reason": "The supplied version is sexually explicit; no playback links imported."
+    }
+  ],
+  "items": [
+    {
+      "id": "merry-christmas-mr-lawrence",
+      "type": "movie",
+      "title": "Merry Christmas Mr. Lawrence",
+      "thaiTitle": "เมอร์รี่คริสต์มาส มิสเตอร์ลอเรนซ์",
+      "year": "1983",
+      "rating": "7.2",
+      "ratingSource": "IMDb ตามหน้า OverMovies ที่ตรวจ",
+      "maturity": "R",
+      "duration": "124 นาที",
+      "hasThaiDub": true,
+      "tags": [
+        "History",
+        "War",
+        "Drama",
+        "พากย์ไทย"
+      ],
+      "synopsis": "ในค่ายเชลยศึกของญี่ปุ่นบนเกาะชวาช่วงสงครามโลกครั้งที่สอง นายทหารและเชลยชาวอังกฤษต้องเผชิญความขัดแย้งทางวัฒนธรรม อำนาจ และความผูกพันระหว่างผู้คน",
+      "collections": [
+        {
+          "url": "https://www.overmovies.com/movies/merry-christmas-mr-lawrence-เมอร์รี่คริสต์มาส-ม/",
+          "adapter": "dooplay-embed",
+          "seasonNumber": 1,
+          "seasonName": "ภาพยนตร์",
+          "language": "th"
+        }
+      ],
+      "availability": "source-only",
+      "playbackNote": "ต้นทางไม่อนุญาตให้ฝัง · เปิดหน้าต้นทางเพื่อรับชม"
+    },
+    {
+      "id": "sasaki-to-pii-chan",
+      "type": "anime",
+      "title": "Sasaki to Pii-chan",
+      "thaiTitle": "ซาซากิกับพีจัง",
+      "hasThaiDub": false,
+      "tags": [
+        "Fantasy",
+        "ซับไทย"
+      ],
+      "synopsis": "พนักงานบริษัทชื่อซาซากิรับนกกระจอกมาเลี้ยง แล้วพบว่ามันคือนักปราชญ์จากอีกโลก ความสามารถข้ามโลกและเวทมนตร์ทำให้ชีวิตประจำวันของเขาเปลี่ยนไป",
+      "collections": [
+        {
+          "url": "https://anifume.com/40943",
+          "adapter": "anifume",
+          "seasonNumber": 1,
+          "seasonName": "ซีซั่น 1 · ซับไทย",
+          "language": "ja"
+        }
+      ]
+    },
+    {
+      "id": "one-punch-man",
+      "type": "anime",
+      "title": "One Punch Man",
+      "thaiTitle": "วันพันช์แมน",
+      "hasThaiDub": false,
+      "tags": [
+        "Action",
+        "Comedy",
+        "ซับไทย"
+      ],
+      "synopsis": "ไซตามะเป็นฮีโร่ที่แข็งแกร่งจนปราบคู่ต่อสู้ได้ด้วยหมัดเดียว เขาออกทำหน้าที่ฮีโร่ร่วมกับเหล่าผู้พิทักษ์เมือง ขณะมองหาคู่ต่อสู้ที่ทำให้รู้สึกท้าทายอีกครั้ง",
+      "collections": [
+        {
+          "url": "https://anifume.com/1366",
+          "adapter": "anifume",
+          "seasonNumber": 1,
+          "seasonName": "ซีซั่น 1 · รวมตอนพิเศษ",
+          "language": "ja"
+        },
+        {
+          "url": "https://anifume.com/35062",
+          "adapter": "anifume",
+          "seasonNumber": 2,
+          "seasonName": "ซีซั่น 2 · รวมตอนพิเศษ",
+          "language": "ja"
+        },
+        {
+          "url": "https://anifume.com/41392",
+          "adapter": "anifume",
+          "seasonNumber": 3,
+          "seasonName": "ซีซั่น 3 · ซับไทย",
+          "language": "ja"
+        }
+      ]
+    },
+    {
+      "id": "demon-slayer",
+      "type": "anime",
+      "title": "Demon Slayer: Kimetsu no Yaiba",
+      "thaiTitle": "ดาบพิฆาตอสูร",
+      "hasThaiDub": true,
+      "tags": [
+        "Action",
+        "Fantasy",
+        "พากย์ไทย"
+      ],
+      "synopsis": "ทันจิโร่ออกตามหาทางช่วยเนซึโกะ น้องสาวที่กลายเป็นอสูร และฝึกฝนเพื่อร่วมต่อสู้กับเหล่านักล่าอสูร การเดินทางนำเขาไปพบสหายและศัตรูที่แข็งแกร่งขึ้น",
+      "collections": [
+        {
+          "url": "https://xn--62c1aesu6a0cxa4bdu9d.com/seasons/%E0%B8%94%E0%B8%B2%E0%B8%9A%E0%B8%9E%E0%B8%B4%E0%B8%86%E0%B8%B2%E0%B8%95%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B8%A3-season-1/",
+          "adapter": "dooplay-embed",
+          "seasonNumber": 1,
+          "seasonName": "ช่วงที่ 1 · จุดเริ่มต้น",
+          "language": "th",
+          "episodePattern": "demon"
+        },
+        {
+          "url": "https://xn--62c1aesu6a0cxa4bdu9d.com/seasons/%E0%B8%94%E0%B8%B2%E0%B8%9A%E0%B8%9E%E0%B8%B4%E0%B8%86%E0%B8%B2%E0%B8%95%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B8%A3-season-2/",
+          "adapter": "dooplay-embed",
+          "seasonNumber": 2,
+          "seasonName": "ช่วงที่ 2 · รถไฟสู่นิรันดร์",
+          "language": "th",
+          "episodePattern": "demon"
+        },
+        {
+          "url": "https://xn--62c1aesu6a0cxa4bdu9d.com/seasons/%E0%B8%94%E0%B8%B2%E0%B8%9A%E0%B8%9E%E0%B8%B4%E0%B8%86%E0%B8%B2%E0%B8%95%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B8%A3-season-3/",
+          "adapter": "dooplay-embed",
+          "seasonNumber": 3,
+          "seasonName": "ช่วงที่ 3 · ย่านเริงรมย์",
+          "language": "th",
+          "episodePattern": "demon"
+        },
+        {
+          "url": "https://xn--62c1aesu6a0cxa4bdu9d.com/seasons/%E0%B8%94%E0%B8%B2%E0%B8%9A%E0%B8%9E%E0%B8%B4%E0%B8%86%E0%B8%B2%E0%B8%95%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B8%A3-season-4/",
+          "adapter": "dooplay-embed",
+          "seasonNumber": 4,
+          "seasonName": "ช่วงที่ 4 · หมู่บ้านช่างตีดาบ",
+          "language": "th",
+          "episodePattern": "demon"
+        },
+        {
+          "url": "https://xn--62c1aesu6a0cxa4bdu9d.com/seasons/%E0%B8%94%E0%B8%B2%E0%B8%9A%E0%B8%9E%E0%B8%B4%E0%B8%86%E0%B8%B2%E0%B8%95%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B8%A3-season-5/",
+          "adapter": "dooplay-embed",
+          "seasonNumber": 5,
+          "seasonName": "ช่วงที่ 5 · สั่งสอนของเสาหลัก",
+          "language": "th",
+          "episodePattern": "demon"
+        }
+      ]
+    },
+    {
+      "id": "mushoku-tensei",
+      "type": "anime",
+      "title": "Mushoku Tensei: Jobless Reincarnation",
+      "thaiTitle": "เกิดชาตินี้พี่ต้องเทพ",
+      "hasThaiDub": true,
+      "tags": [
+        "Fantasy",
+        "Adventure",
+        "Isekai",
+        "พากย์ไทย",
+        "ซับไทย"
+      ],
+      "synopsis": "ชายที่สิ้นหวังกับชีวิตได้รับโอกาสเกิดใหม่ในโลกแห่งเวทมนตร์ในชื่อรูเดียส เขาตั้งใจเริ่มต้นชีวิตใหม่ เรียนรู้พลังของตน และเติบโตผ่านการเดินทางกับผู้คนที่พบเจอ",
+      "collections": [
+        {
+          "url": "https://fairyanime.net/mushoku-tensei-isekais1-s2th/",
+          "adapter": "fairy-embed",
+          "seasonNumber": 1,
+          "seasonName": "ซีซั่น 1 · พากย์ไทย",
+          "language": "th",
+          "part2Offset": 11
+        },
+        {
+          "url": "https://animeruka.com/anime/mushoku-tensei-isekai-ittara-honki-dasu-2nd-season/",
+          "adapter": "animeruka",
+          "seasonNumber": 2,
+          "seasonName": "ซีซั่น 2 · ซับไทย / พากย์ไทยตามตอน",
+          "language": "auto"
+        },
+        {
+          "url": "https://animeruka.com/anime/mushoku-tensei-ii-isekai-ittara-honki-dasu-part-2/",
+          "adapter": "animeruka",
+          "seasonNumber": 2,
+          "seasonName": "ซีซั่น 2 · ซับไทย / พากย์ไทยตามตอน",
+          "language": "auto",
+          "episodeOffset": 12
+        },
+        {
+          "url": "https://animeruka.com/anime/mushoku-tensei-isekai-ittara-honki-dasu-season-3/",
+          "adapter": "animeruka",
+          "seasonNumber": 3,
+          "seasonName": "ซีซั่น 3 · ซับไทย / พากย์ไทยตามตอน",
+          "language": "auto"
+        }
+      ]
+    },
+    {
+      "id": "demon-slayer-mugen-train",
+      "type": "movie",
+      "title": "Demon Slayer: Kimetsu no Yaiba – The Movie: Mugen Train",
+      "thaiTitle": "ดาบพิฆาตอสูร เดอะมูฟวี่ ศึกรถไฟสู่นิรันดร์",
+      "year": "2020",
+      "hasThaiDub": true,
+      "tags": [
+        "Action",
+        "Fantasy",
+        "Animation",
+        "พากย์ไทย"
+      ],
+      "synopsis": "ทันจิโร่และสหายขึ้นรถไฟสู่นิรันดร์เพื่อร่วมภารกิจกับเร็นโกคุ เสาหลักเพลิง ท่ามกลางเหตุหายตัวที่เกี่ยวข้องกับอสูรบนขบวนรถ",
+      "collections": [
+        {
+          "url": "https://xn--62c1aesu6a0cxa4bdu9d.com/movie/mugen-train/",
+          "adapter": "dooplay-embed",
+          "seasonNumber": 1,
+          "seasonName": "ภาพยนตร์",
+          "language": "th"
+        }
+      ]
+    },
+    {
+      "id": "demon-slayer-to-the-hashira-training",
+      "type": "movie",
+      "title": "Demon Slayer: Kimetsu no Yaiba – To the Hashira Training",
+      "thaiTitle": "ดาบพิฆาตอสูร เดอะมูฟวี่ ปาฏิหาริย์แห่งสายสัมพันธ์ สู่การสั่งสอนของเสาหลัก",
+      "year": "2024",
+      "hasThaiDub": true,
+      "quality": "พากย์ไทยโรงตามต้นทาง",
+      "tags": [
+        "Action",
+        "Fantasy",
+        "Animation",
+        "พากย์ไทยโรง"
+      ],
+      "synopsis": "ภาพยนตร์ฉบับฉายในโรงที่เชื่อมบทสรุปการต่อสู้ในหมู่บ้านช่างตีดาบกับจุดเริ่มต้นการฝึกของเหล่าเสาหลัก เพื่อเตรียมรับศึกครั้งต่อไป",
+      "collections": [
+        {
+          "url": "https://xn--62c1aesu6a0cxa4bdu9d.com/movie/to-the-hashira-training/",
+          "adapter": "dooplay-embed",
+          "seasonNumber": 1,
+          "seasonName": "ภาพยนตร์ · พากย์ไทยโรง",
+          "language": "th-cam"
+        }
+      ]
+    },
+    {
+      "id": "spider-man-brand-new-day",
+      "type": "movie",
+      "title": "Spider-Man: Brand New Day",
+      "thaiTitle": "สไปเดอร์แมน แบรนด์ นิว เดย์",
+      "year": "2026",
+      "releaseDate": "2026-07-29",
+      "rating": "8.1",
+      "ratingSource": "ตามหน้า Movie2FreeHD ที่ตรวจ (8.1 / TMDb 7.9)",
+      "maturity": "PG-13",
+      "duration": "145 นาที",
+      "quality": "HD 720p ตามต้นทาง",
+      "hasThaiDub": true,
+      "featured": true,
+      "director": "เดสติน แดเนียล เครตตัน",
+      "cast": [
+        "ทอม ฮอลแลนด์ (Peter Parker / Spider-Man)",
+        "เซ็นเดยา (MJ)",
+        "มาร์ก รัฟฟาโล (Bruce Banner / Hulk)",
+        "จอน เบิร์นธัล (Frank Castle / Punisher)",
+        "Jacob Batalon (Ned Leeds)",
+        "เซดี ซิงก์",
+        "ฟลอเรนซ์ พิว (Yelena Belova)"
+      ],
+      "trailerUrl": "https://www.youtube.com/watch?v=Ac7C7JCm_zg",
+      "trailerLabel": "ตัวอย่างทางการ · Sony Pictures Thailand (ซับไทย)",
+      "tags": [
+        "Action",
+        "Adventure",
+        "Sci-Fi",
+        "พากย์ไทย"
+      ],
+      "synopsis": "สี่ปีผ่านไปนับตั้งแต่เหตุการณ์ใน Spider-Man: No Way Home ปีเตอร์ พาร์คเกอร์ เติบโตเป็นผู้ใหญ่เต็มตัวและใช้ชีวิตเพียงลำพังโดยสมบูรณ์ หลังจากเลือกที่จะลบตัวเองออกจากชีวิตและความทรงจำของคนที่เขารักทั้งหมด ด้วยการต่อสู้กับอาชญากรรมในมหานครนิวยอร์กที่ไม่มีใครจดจำชื่อของเขาได้อีกต่อไป เขาทุ่มเททุกอย่างให้กับการปกป้องเมืองของเขาในฐานะสไปเดอร์-แมนเต็มตัว แต่เมื่อภาระหน้าที่ทวีความหนักหน่วง แรงกดดันกลับจุดชนวนให้เกิดการเปลี่ยนแปลงทางร่างกายอย่างคาดไม่ถึง ขณะเดียวกัน รูปแบบอาชญากรรมปริศนาแบบใหม่ก็เริ่มปรากฏ นำไปสู่ภัยคุกคามที่ทรงพลังที่สุดครั้งหนึ่งเท่าที่เขาเคยเผชิญ",
+      "collections": [
+        {
+          "url": "https://movie2freehd.com/movies/%E0%B8%AA%E0%B9%84%E0%B8%9B%E0%B9%80%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B9%8C-%E0%B9%81%E0%B8%A1%E0%B8%99-%E0%B9%81%E0%B8%9A%E0%B8%A3%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%99%E0%B8%B4%E0%B8%A7-%E0%B9%80/",
+          "adapter": "mee-hls",
+          "meeUid": "39ad4310d4c439c9dc7fa485aae16e7b6bf",
+          "seasonNumber": 1,
+          "seasonName": "ภาพยนตร์ · พากย์ไทย",
+          "language": "th"
+        }
+      ],
+      "playbackNote": "ภาพยนตร์เต็มเรื่อง 145 นาที · พากย์ไทย (Native HLS 720p และตัวเล่นสำรอง)"
+    }
+  ]
+}

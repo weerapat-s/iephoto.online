@@ -1,0 +1,1 @@
+{"road":"ถนนเพชรเกษม","dir":"reverse","speed":23,"source":"predicted","lon":100.293739,"lat":13.707070}

@@ -1,0 +1,38 @@
+{
+    "_readme": "ลิงก์แหล่งข้อมูลและเครื่องมือภายนอก — แสดงในแผง \"ภัยพิบัติ\" ของหน้าแผนที่ (map.php) เปิดที่เว็บต้นทางในแท็บใหม่ · ระบบกล้องภายนอกอยู่ใน includes/cctv-sources.php (metroSources)",
+    "groups": [
+        {
+            "title": "น้ำท่วมและระดับน้ำ",
+            "links": [
+                { "name": "Google Flood Hub", "desc": "พยากรณ์น้ำท่วมจากแม่น้ำล่วงหน้า (Google Research)", "url": "https://sites.research.google/floods/" },
+                { "name": "ปภ. ระบบเฝ้าระวังภัยพิบัติตามลุ่มน้ำและชุมชน", "desc": "กล้องวัดระดับน้ำ เกณฑ์เตือน และแบบจำลองระดับน้ำ", "url": "https://cctv.disaster.go.th/" },
+                { "name": "ThaiWater แผนที่ชั้นข้อมูลน้ำ", "desc": "คลังข้อมูลน้ำแห่งชาติ (สสน.): ฝน ระดับน้ำ เขื่อน", "url": "https://www.thaiwater.net/water" },
+                { "name": "National ThaiWater (สทนช.)", "desc": "One Map น้ำ ของสำนักงานทรัพยากรน้ำแห่งชาติ", "url": "https://nationalthaiwater.onwr.go.th/" },
+                { "name": "ฝนรายสถานี กทม.", "desc": "สำนักการระบายน้ำ กรุงเทพมหานคร", "url": "https://weather.bangkok.go.th/rain/" },
+                { "name": "จุดวัดน้ำท่วมถนน กทม.", "desc": "สำนักการระบายน้ำ กรุงเทพมหานคร", "url": "https://weather.bangkok.go.th/flood/" },
+                { "name": "แผนผังคลอง กทม. (KlongMap)", "desc": "ระดับน้ำคลอง ประตูน้ำ เครื่องสูบ", "url": "https://weather.bangkok.go.th/Klongmap/" },
+                { "name": "BKK FloodWatch", "desc": "ระดับน้ำ กทม. และทั่วประเทศ พร้อมคาดการณ์ (โครงการชุมชน)", "url": "https://flood.autobahn.bot/" },
+                { "name": "ติดตามสถานการณ์น้ำท่วม 69", "desc": "เว็บติดตามน้ำท่วมของพรรคประชาชน", "url": "https://flood69.peoplesparty.or.th/" },
+                { "name": "Climate Central — Coastal Risk Finder", "desc": "แผนที่พื้นที่เสี่ยงน้ำทะเลท่วมจากระดับน้ำทะเลที่สูงขึ้น (ปี 2030 เป็นต้นไป)", "url": "https://coastal.climatecentral.org/coastal-risk-finder?forecast_year=2030&mapType=crf_year&pathway=ssp2rcp45&percentile=p50&theme=sea_level_rise&x=100.6&y=13.4&z=8" }
+            ]
+        },
+        {
+            "title": "ฝน พายุ และอากาศ",
+            "links": [
+                { "name": "เรดาร์รวม + คาดการณ์ฝน 3 ชม.", "desc": "สทนช. ร่วมกับกรมอุตุนิยมวิทยา (ต้นทางของการ์ดคาดการณ์ฝนในระบบนี้)", "url": "https://clpp-radar.onwr.go.th/" },
+                { "name": "เรดาร์ตรวจอากาศ กรมอุตุนิยมวิทยา", "desc": "ภาพเรดาร์รายสถานีและภาพรวมทั้งประเทศ", "url": "https://weather.tmd.go.th/" },
+                { "name": "Windy", "desc": "ลม ฝน เมฆ ความกดอากาศ แบบเคลื่อนไหว", "url": "https://www.windy.com/" },
+                { "name": "Google DeepMind Weather Lab", "desc": "พยากรณ์เส้นทางพายุหมุนเขตร้อนด้วย AI (ต้องเข้าสู่ระบบ Google)", "url": "https://deepmind.google.com/science/weatherlab" },
+                { "name": "Air4Thai", "desc": "คุณภาพอากาศรายสถานี กรมควบคุมมลพิษ", "url": "http://air4thai.pcd.go.th/" }
+            ]
+        },
+        {
+            "title": "ถนนและการเดินทาง",
+            "links": [
+                { "name": "ศูนย์บริหารงานอุบัติภัย กรมทางหลวง (HDMS)", "desc": "ทางหลวงที่น้ำท่วม ดินถล่ม และจุดที่ผ่านไม่ได้", "url": "https://hdms.doh.go.th/" },
+                { "name": "Longdo Traffic", "desc": "สภาพจราจร กล้อง และเหตุบนถนน", "url": "https://traffic.longdo.com/" },
+                { "name": "BMA Traffic", "desc": "กล้องจราจรตามทางแยกของ กทม.", "url": "http://www.bmatraffic.com/" }
+            ]
+        }
+    ]
+}

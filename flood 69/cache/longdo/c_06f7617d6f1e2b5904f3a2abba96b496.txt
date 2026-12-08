@@ -1,0 +1,1 @@
+{"geocode":"110301","country":"ประเทศไทย","province":"จ.สมุทรปราการ","district":"อ.บางพลี","subdistrict":"ต.บางพลีใหญ่","postcode":"10540","road":"ซอยบ้านคลองสวน","road_lon":100.700027,"road_lat":13.635652,"road_char":6}

@@ -1,0 +1,208 @@
+/* Seasonal surfaces stay separate from playback controls and the sign-in screen. */
+:root { --seasonal-accent:#d8cbb7; --seasonal-secondary:#a9b7d3; --seasonal-strength:0; }
+.seasonal-hero-accent { position:absolute; right:2%; top:9%; width:24%; max-width:340px; pointer-events:none; z-index:2; opacity:var(--seasonal-strength); color:var(--seasonal-accent); transition:opacity 1.2s ease; filter:drop-shadow(0 0 28px color-mix(in srgb,var(--seasonal-accent) 25%,transparent)); }
+.seasonal-hero-accent .seasonal-art { opacity:.38; transform:rotate(-8deg); }
+body:not([data-seasonal-theme]) .seasonal-hero-accent, body.auth-required .seasonal-hero-accent { display:none; }
+body[data-seasonal-theme] #heroBanner { box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--seasonal-accent) calc(var(--seasonal-strength) * 40%),transparent); }
+.seasonal-home-feature { position:relative; border:1px solid #ffffff1a; border-radius:14px; padding:28px; margin:8px 0 38px; overflow:hidden; background:#141519; isolation:isolate; }
+.seasonal-home-feature::before { content:''; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--seasonal-accent) 19%,transparent),transparent 65%); opacity:var(--seasonal-strength); transition:opacity 1.2s; }
+.seasonal-home-moment { display:flex; align-items:center; justify-content:space-between; gap:30px; }
+.seasonal-home-copy h2 { font-size:clamp(25px,3vw,40px); margin:6px 0 5px; letter-spacing:-.8px; color:#f4f2ee; }
+.seasonal-home-copy p { margin:0 0 13px; font-size:14px; color:#c2c1c8; }
+.seasonal-home-copy small { display:block; color:#92949f; margin-top:5px; font-size:12px; }
+.seasonal-home-date { display:block; color:var(--seasonal-accent); font-size:13px; }
+.seasonal-home-copy .countdown-text-button { margin-top:12px; }
+.seasonal-art { width:190px; min-width:120px; color:var(--seasonal-accent); }
+.seasonal-art svg { display:block; width:100%; height:auto; }
+.seasonal-home-feature.is-upcoming { padding:19px 26px; }
+.seasonal-home-feature.is-upcoming .seasonal-art { width:118px; opacity:.6; }
+.seasonal-home-feature.is-upcoming h2 { font-size:26px; }
+.seasonal-eyebrow { display:block; color:var(--seasonal-accent); font-size:11px; font-weight:700; letter-spacing:1.3px; }
+.seasonal-movie-track { display:flex; gap:14px; overflow-x:auto; padding:16px 2px 8px; scroll-snap-type:x proximity; }
+.seasonal-movie { position:relative; padding:0; flex:0 0 220px; text-align:left; color:#f2f2f4; background:transparent; border:0; cursor:pointer; scroll-snap-align:start; }
+.seasonal-movie img { display:block; width:100%; height:124px; border-radius:8px; object-fit:cover; background:#26272d; border:1px solid #ffffff15; }
+.seasonal-movie strong { display:block; font-family:inherit; font-size:13px; line-height:1.5; padding:10px 1px 0; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:220px; }
+.seasonal-movie-play { position:absolute; left:12px; top:80px; width:30px; height:30px; display:grid; place-items:center; border-radius:50%; color:#fff; background:#000b; font-size:11px; }
+.seasonal-movie:hover img { border-color:var(--seasonal-accent); }
+.countdown-page { max-width:1480px; margin:0 auto; padding:126px 4.5vw 80px; color:#f3f2ef; }
+.countdown-page-header { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:20px; }
+.countdown-page-header h1 { font-size:clamp(34px,5vw,64px); font-weight:700; line-height:1.22; letter-spacing:-1.8px; margin:12px 0 16px; }
+.countdown-page-header p { color:#acafb9; margin:0; font-size:14px; }
+.seasonal-primary, .seasonal-secondary { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 18px; font-size:13px; font-weight:600; font-family:inherit; line-height:1.5; border-radius:8px; cursor:pointer; white-space:normal; text-decoration:none; }
+.seasonal-primary { background:#f0ede6; border:1px solid #f0ede6; color:#161719; }
+.seasonal-primary:hover { background:#fff; }
+.seasonal-secondary { background:#ffffff05; border:1px solid #ffffff35; color:#e7e7ec; }
+.seasonal-secondary:hover { border-color:#ffffff70; background:#ffffff0b; }
+.countdown-storage-note { color:#8f929e; font-size:11px; margin-bottom:26px; line-height:1.7; }
+#seasonalLoadStatus { padding:14px 18px; border:1px solid #ddb88650; border-radius:8px; color:#d8cbb7; margin-bottom:18px; font-size:13px; }
+.seasonal-spotlight { display:grid; grid-template-columns:1.6fr 1fr; gap:24px; align-items:center; padding:32px 38px; border:1px solid #ffffff1b; border-radius:18px; background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--seasonal-accent) 11%,transparent),transparent 63%),#18191e; }
+.seasonal-spotlight-copy h2 { font-size:clamp(30px,4vw,48px); margin:9px 0 8px; letter-spacing:-1px; }
+.seasonal-spotlight-copy p { color:#b7b8c1; font-size:14px; margin:0 0 14px; }
+.seasonal-spotlight-date { color:#c8c4ba; font-size:12px; }
+.seasonal-spotlight-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+.seasonal-spotlight-counter { position:relative; min-height:180px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+.seasonal-spotlight-counter .seasonal-art { position:absolute; width:215px; right:0; top:-22px; opacity:.18; pointer-events:none; }
+.seasonal-spotlight-counter .countdown-value { position:relative; font-size:clamp(28px,4vw,46px); font-weight:600; letter-spacing:-1.1px; color:var(--seasonal-accent); }
+.countdown-workspace { margin-top:32px; }
+.countdown-tabs { display:flex; gap:28px; border-bottom:1px solid #ffffff16; margin-bottom:22px; }
+.countdown-tabs button { font-family:inherit; background:transparent; color:#9195a3; padding:14px 0; border:0; border-bottom:2px solid transparent; cursor:pointer; font-size:14px; min-height:48px; }
+.countdown-tabs button[aria-pressed="true"] { color:#f5f3ed; border-bottom-color:var(--seasonal-accent); }
+.countdown-tabs button span { display:inline-block; font-size:10px; padding:1px 6px; border-radius:20px; background:#ffffff12; margin-left:4px; }
+.countdown-list-toolbar { display:flex; gap:12px; justify-content:space-between; margin-bottom:22px; }
+.countdown-search-label { flex:1; max-width:480px; }
+.countdown-page input, .countdown-page select, .countdown-dialog input, .countdown-dialog select { width:100%; min-height:44px; padding:11px 13px; border:1px solid #ffffff27; border-radius:7px; color:#ebedf2; background:#111216; font:inherit; font-size:13px; color-scheme:dark; box-sizing:border-box; }
+.countdown-page select, .countdown-dialog select { cursor:pointer; }
+.countdown-list-toolbar>label:last-child { width:160px; }
+.countdown-card-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.countdown-card { min-width:0; position:relative; display:flex; flex-direction:column; padding:22px; border:1px solid #ffffff17; border-radius:12px; background:linear-gradient(140deg,#ffffff03,transparent),#15161b; }
+.countdown-card-top { display:flex; align-items:center; justify-content:space-between; height:27px; margin-bottom:8px; }
+.countdown-kind { display:inline-flex; align-items:center; color:#b1b4c1; font-size:10px; letter-spacing:.3px; }
+.countdown-card h3 { font-size:17px; line-height:1.55; margin:4px 0 19px; color:#ececf0; font-weight:600; overflow-wrap:anywhere; }
+.countdown-value { display:block; font-variant-numeric:tabular-nums; color:var(--seasonal-accent); font-size:25px; line-height:1.4; letter-spacing:-.4px; }
+.countdown-date { margin:7px 0 0; color:#b9bbc5; font-size:12px; line-height:1.6; }
+.countdown-provenance { font-size:10px; color:#868b9a; line-height:1.7; margin:12px 0 18px; }
+.countdown-card-actions { display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-top:auto; }
+.countdown-card-actions .seasonal-secondary { min-height:38px; padding:7px 10px; font-size:11px; }
+.countdown-text-button { display:inline-flex; align-items:center; min-height:44px; padding:6px 0; background:transparent; border:0; color:#c5c8d2; cursor:pointer; font-family:inherit; font-size:11px; text-decoration:none; line-height:1.6; }
+.countdown-text-button:hover { color:#fff; text-decoration:underline; }
+.countdown-card-menu { position:relative; }
+.countdown-card-menu summary { padding:6px 9px; min-height:40px; display:grid; align-items:center; list-style:none; color:#9da1af; cursor:pointer; font-size:12px; }
+.countdown-card-menu summary::-webkit-details-marker { display:none; }
+.countdown-card-menu>div { position:absolute; z-index:5; top:100%; right:0; padding:6px; background:#24262f; border:1px solid #ffffff2c; border-radius:8px; min-width:160px; box-shadow:0 12px 30px #0007; }
+.countdown-card-menu button { display:block; width:100%; text-align:left; background:transparent; color:#e2e5ee; min-height:44px; padding:8px 12px; border:0; font-family:inherit; cursor:pointer; }
+.countdown-card-menu button:hover { background:#ffffff0b; border-radius:4px; }
+.countdown-empty { grid-column:1/-1; text-align:center; padding:44px 20px; border:1px dashed #ffffff25; border-radius:12px; background:#ffffff02; }
+.countdown-empty h3 { margin:12px 0 8px; font-weight:500; font-size:21px; }
+.countdown-empty p { color:#969baa; margin:0 0 24px; font-size:13px; }
+.seasonal-empty-mark { display:inline-grid; place-items:center; width:50px; height:50px; border:1px solid #ffffff25; border-radius:50%; color:#c8c4ba; font-size:21px; }
+.countdown-panel-intro { margin:26px 0; }
+.countdown-panel-intro h2 { font-size:23px; margin:0 0 7px; font-weight:600; }
+.countdown-panel-intro p { color:#9a9fac; font-size:13px; margin:0; line-height:1.8; }
+.countdown-source-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; }
+.countdown-source-grid a { display:flex; flex-direction:column; gap:18px; min-height:190px; text-decoration:none; border:1px solid #ffffff1c; border-radius:12px; padding:23px; color:#edeff4; background:linear-gradient(155deg,#34364a40,#15161a); transition:border-color .2s; }
+.countdown-source-grid a:hover { border-color:var(--seasonal-accent); }
+.countdown-source-grid a>span { color:#8e91a3; font-size:12px; }
+.countdown-source-grid a strong { margin-top:auto; font-size:20px; font-weight:500; line-height:1.5; }
+.countdown-source-grid a small { color:#969aaa; font-size:11px; }
+.countdown-source-note { display:flex; align-items:center; justify-content:space-between; gap:25px; margin-top:22px; }
+.countdown-source-note p { color:#8f94a3; font-size:12px; line-height:1.8; max-width:690px; }
+.seasonal-settings { border-top:1px solid #ffffff16; margin-top:36px; padding-top:4px; }
+.seasonal-settings>summary { min-height:48px; color:#c0c4cf; cursor:pointer; padding:14px 0; font-size:13px; }
+.seasonal-settings-content { display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:10px 0 24px; }
+.seasonal-settings-content label { display:block; font-size:12px; color:#b8bdca; }
+.seasonal-settings-content select { display:block; margin-top:8px; }
+.seasonal-settings-content p { grid-column:1/-1; color:#9298a7; font-size:11px; line-height:1.7; margin:0; }
+#seasonalPreviewStatus { color:var(--seasonal-accent); }
+.countdown-notice { position:sticky; bottom:18px; display:flex; justify-content:space-between; gap:20px; align-items:center; background:#252933; border:1px solid #ffffff30; box-shadow:0 6px 22px #0007; padding:14px 18px; border-radius:9px; font-size:13px; z-index:10; margin-top:20px; }
+.countdown-notice button { padding:8px 12px; background:transparent; color:#eacb95; border:0; cursor:pointer; white-space:nowrap; min-height:44px; font-family:inherit; }
+.countdown-dialog { width:min(540px,calc(100vw - 28px)); max-height:calc(100dvh - 34px); overflow-y:auto; box-sizing:border-box; padding:28px; color:#ecedf2; background:#191b22; border:1px solid #ffffff30; border-radius:15px; box-shadow:0 25px 90px #000c; }
+.countdown-dialog::backdrop { background:#000b; backdrop-filter:blur(7px); }
+.countdown-dialog header { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; margin-bottom:24px; }
+.countdown-dialog h2 { font-size:25px; line-height:1.5; margin:7px 0 0; font-weight:600; }
+.countdown-dialog header>button { min-width:44px; min-height:44px; display:grid; place-items:center; font-size:27px; line-height:1; border:0; border-radius:7px; background:#ffffff08; color:#c3c7d1; cursor:pointer; }
+.countdown-dialog label { display:block; font-size:12px; color:#b5bac8; margin-top:17px; }
+.countdown-dialog label input, .countdown-dialog label select { display:block; margin-top:7px; }
+.countdown-optional { color:#757e90; font-size:10px; }
+.countdown-form-hint { color:#858e9f; font-size:10px; line-height:1.7; margin:8px 0 0; }
+.countdown-date-fields { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.countdown-dialog footer { display:flex; justify-content:flex-end; gap:10px; margin-top:27px; }
+#countdownFormError { color:#ffb6b6; font-size:12px; line-height:1.7; margin-top:18px; }
+.seasonal-collection-dialog { width:min(860px,calc(100vw - 28px)); }
+.seasonal-collection-dialog>p { font-size:13px; color:#b4bbca; line-height:1.7; }
+.seasonal-collection-dialog .seasonal-movie-track { flex-wrap:wrap; }
+.seasonal-collection-dialog .seasonal-movie { flex:1 0 200px; max-width:260px; }
+.seasonal-collection-dialog .seasonal-movie img { height:140px; }
+.seasonal-empty { font-size:14px; color:#9ca3b3; padding:25px 0; }
+:is(.countdown-page,.countdown-dialog,.seasonal-home-feature) :is(button,a,input,select,summary):focus-visible { outline:2px solid #f4ede3; outline-offset:4px; }
+body.netflix-cinema-active .seasonal-hero-accent { display:none; }
+@media(max-width:1000px) { .countdown-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.countdown-source-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.seasonal-spotlight { padding:28px; } }
+@media(max-width:600px) {
+ .countdown-page { padding:105px 20px 50px; }
+ .countdown-page-header { display:block; }
+ .countdown-page-header h1 { font-size:38px; letter-spacing:-1px; }
+ .countdown-page-header p { font-size:12px; line-height:1.8; }
+ .countdown-page-header>button { margin-top:22px; width:100%; }
+ .countdown-storage-note { font-size:10px; margin-top:18px; }
+ .seasonal-spotlight { grid-template-columns:1fr; padding:24px; gap:6px; }
+ .seasonal-spotlight-copy h2 { font-size:34px; }
+ .seasonal-spotlight-copy p { font-size:12px; line-height:1.7; }
+ .seasonal-spotlight-counter { min-height:105px; align-items:flex-start; padding-top:20px; }
+ .seasonal-spotlight-counter .seasonal-art { width:155px; top:-20px; right:-10px; }
+ .seasonal-spotlight-counter .countdown-value { font-size:35px; }
+ .seasonal-spotlight-actions { gap:8px; }
+ .seasonal-spotlight-actions button { font-size:11px; padding:9px 12px; }
+ .countdown-tabs { gap:22px; }
+ .countdown-tabs button { font-size:12px; }
+ .countdown-card-grid { grid-template-columns:1fr; }
+ .countdown-card { padding:22px; }
+ .countdown-list-toolbar { gap:8px; }
+ .countdown-list-toolbar>label:last-child { width:116px; }
+ .countdown-list-toolbar input,.countdown-list-toolbar select { font-size:11px; padding:10px; }
+ .countdown-source-grid { gap:10px; }
+ .countdown-source-grid a { min-height:170px; padding:18px; }
+ .countdown-source-grid a strong { font-size:17px; }
+ .countdown-source-grid a small { font-size:10px; line-height:1.8; }
+ .countdown-source-note { display:block; }
+ .countdown-source-note p { font-size:11px; }
+ .seasonal-settings-content { grid-template-columns:1fr; }
+ .seasonal-home-feature,.seasonal-home-feature.is-upcoming { padding:22px; margin-bottom:26px; }
+ .seasonal-home-moment { gap:8px; align-items:flex-start; }
+ .seasonal-home-copy h2 { font-size:27px; }
+ .seasonal-home-copy p { font-size:12px; line-height:1.7; }
+ .seasonal-home-copy small { font-size:10px; line-height:1.7; }
+ .seasonal-home-date { font-size:11px; }
+ .seasonal-home-moment>.seasonal-art { min-width:60px; width:75px !important; margin-top:14px; }
+ .seasonal-eyebrow { font-size:10px; }
+ .seasonal-movie { flex-basis:200px; }.seasonal-movie img { height:113px; }
+ .seasonal-hero-accent { width:33%; top:12%; right:0; }
+ .countdown-dialog { padding:22px; max-height:calc(100dvh - 20px); }
+ .countdown-dialog h2 { font-size:23px; }
+ .countdown-date-fields { grid-template-columns:1fr; gap:0; }
+ .countdown-notice { font-size:11px; padding:10px 14px; }
+ .seasonal-collection-dialog .seasonal-movie { max-width:none; }
+}
+@media(prefers-reduced-motion:reduce) { .seasonal-hero-accent,.seasonal-home-feature::before,.countdown-source-grid a { transition:none !important; animation:none !important; } }
+
+.countdown-page .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+/* Decorations sit at the screen edges; the entire layer ignores pointer input. */
+.seasonal-effects { position:fixed; inset:0; z-index:85; pointer-events:none !important; overflow:hidden; contain:strict; opacity:calc(.3 + var(--seasonal-strength) * .7); }
+.seasonal-effects[hidden], body.auth-required .seasonal-effects, body.netflix-cinema-active .seasonal-effects { display:none !important; }
+.seasonal-effects * { pointer-events:none !important; }
+.seasonal-corner { position:absolute; width:64px; height:64px; color:var(--seasonal-accent); opacity:.4; filter:drop-shadow(0 2px 8px #0005); }
+.seasonal-corner svg { width:100%; height:100%; }
+.seasonal-corner.corner-0 { top:80px; left:0; }
+.seasonal-corner.corner-1 { top:80px; right:0; transform:scaleX(-1); }
+.seasonal-corner.corner-2 { bottom:max(8px,env(safe-area-inset-bottom)); left:6px; }
+.seasonal-corner.corner-3 { bottom:max(8px,env(safe-area-inset-bottom)); right:6px; transform:scaleX(-1); }
+.seasonal-effects[data-theme="halloween"] .corner-0,.seasonal-effects[data-theme="halloween"] .corner-1 { width:80px; height:80px; color:#c8b7d6; opacity:.3; }
+.seasonal-snow { position:absolute; inset:0; }
+.seasonal-snow i { position:absolute; top:-12px; left:var(--snow-x); width:var(--snow-size); height:var(--snow-size); border-radius:50%; background:#f2f5ff; opacity:0; animation:seasonal-snowfall var(--snow-duration) var(--snow-delay) linear infinite; }
+@keyframes seasonal-snowfall { 0% { transform:translate3d(0,-12px,0); opacity:0; } 8%,85% { opacity:.6; } 100% { transform:translate3d(var(--snow-drift),calc(100dvh + 24px),0); opacity:0; } }
+.seasonal-ghost { position:absolute; width:52px; height:60px; opacity:0; }
+.seasonal-ghost svg { width:100%; height:100%; filter:drop-shadow(0 3px 8px #0005); }
+.ghost-corner-0 { left:-6px; top:174px; --ghost-from:-60px; }
+.ghost-corner-1 { right:-6px; top:174px; --ghost-from:60px; }
+.ghost-corner-2 { left:-6px; bottom:90px; --ghost-from:-60px; }
+.ghost-corner-3 { right:-6px; bottom:90px; --ghost-from:60px; }
+.seasonal-ghost.is-peeking { animation:seasonal-friendly-peek 8s ease-in-out both; }
+@keyframes seasonal-friendly-peek { 0%,100% { transform:translateX(var(--ghost-from)); opacity:0; } 22%,76% { transform:translateX(0) rotate(-7deg); opacity:.85; } 48% { transform:translateY(-9px) rotate(5deg); opacity:.85; } }
+.effects-paused * { animation-play-state:paused !important; }
+body[data-seasonal-theme] .content-card[data-seasonal-pick] .card-poster { outline:1px solid color-mix(in srgb,var(--seasonal-accent) 55%,transparent); outline-offset:-1px; }
+body[data-seasonal-theme] .content-card[data-seasonal-pick] .card-play { color:#19151c; background:var(--seasonal-accent); box-shadow:0 0 18px color-mix(in srgb,var(--seasonal-accent) 25%,transparent); }
+body[data-seasonal-theme] :is(#heroPlay,#btnDetailPlay)[data-seasonal-pick] { background:var(--seasonal-accent) !important; color:#19151c !important; border-radius:10px !important; box-shadow:0 3px 24px color-mix(in srgb,var(--seasonal-accent) 18%,transparent) !important; }
+body[data-seasonal-theme="halloween"] :is(#heroPlay,#btnDetailPlay)[data-seasonal-pick] { border-radius:14px 5px 14px 5px !important; }
+body[data-seasonal-theme="christmas"] :is(#heroPlay,#btnDetailPlay)[data-seasonal-pick] { border:1px solid #e8c98c !important; }
+.seasonal-motion-setting { display:flex !important; align-items:flex-start; gap:12px; grid-column:1/-1; cursor:pointer; }
+.countdown-page .seasonal-motion-setting input { width:20px; height:20px; min-height:20px; margin-top:3px; accent-color:var(--seasonal-accent); flex-shrink:0; }
+.seasonal-motion-setting small { display:block; color:#9398a8; font-size:11px; line-height:1.8; margin-top:4px; }
+@media(max-width:600px) {
+ .seasonal-corner { width:34px; height:34px; opacity:.3; }
+ .seasonal-corner.corner-0,.seasonal-corner.corner-1 { top:72px; }
+ .seasonal-effects[data-theme="halloween"] .corner-0,.seasonal-effects[data-theme="halloween"] .corner-1 { width:43px; height:43px; }
+ .seasonal-ghost { width:32px; height:37px; }
+ .ghost-corner-0,.ghost-corner-1 { top:134px; }
+ .ghost-corner-2,.ghost-corner-3 { bottom:74px; }
+ .home-discovery { flex-wrap:wrap; gap:8px 20px; }
+}
+@media(prefers-reduced-motion:reduce) { .seasonal-snow,.seasonal-ghost { display:none !important; }.seasonal-effects * { animation:none !important; } }

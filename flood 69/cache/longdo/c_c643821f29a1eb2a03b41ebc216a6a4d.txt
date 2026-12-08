@@ -1,0 +1,1 @@
+{"road":"ถนนวันลูกเสือ","dir":"reverse","speed":8,"source":"real-time","lon":104.332222,"lat":15.111937}

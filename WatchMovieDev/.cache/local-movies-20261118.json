@@ -1,0 +1,236 @@
+[
+  {
+    "id": "swapped-2026",
+    "type": "movie",
+    "title": "Swapped",
+    "thaiTitle": "สลับร่างผจญภัย (Swapped)",
+    "year": "2026",
+    "maturity": "PG",
+    "duration": "102 นาที",
+    "quality": "Full HD 1080p · Direct Stream",
+    "hasThaiDub": true,
+    "featured": true,
+    "localMediaId": "swapped-2026",
+    "director": "เนธาน เกรโน (Nathan Greno)",
+    "cast": [
+      "ไมเคิล บี. จอร์แดน (Michael B. Jordan)",
+      "จูโน เทมเปิล (Juno Temple)",
+      "ซามารา วีฟวิง (Samara Weaving)",
+      "แบรด การ์เรตต์ (Brad Garrett)"
+    ],
+    "poster": "assets/posters/swapped-2026.jpg",
+    "backdrop": "assets/backdrops/swapped-2026.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=ot6tTxbhQvg",
+    "trailerLabel": "ตัวอย่างภาพยนตร์อย่างเป็นทางการ · Netflix Thailand",
+    "tags": [
+      "Animation",
+      "Adventure",
+      "Comedy",
+      "Family",
+      "พากย์ไทย",
+      "ไฟล์ในเครื่อง"
+    ],
+    "status": "ภาพยนตร์เต็มเรื่อง 102 นาที · ระบบเล่นตรงความเร็วสูง (Direct MP4 1080p)",
+    "synopsis": "การผจญภัยสุดอลเวงเมื่อสัตว์ตัวจิ๋วแห่งหุบเขาและนกผู้สง่างามที่เป็นศัตรูตามธรรมชาติเกิดสลับร่างกันอย่างไม่คาดฝัน ทั้งคู่ต้องจำใจร่วมมือกันเดินทางฝ่าภยันตรายในป่าใหญ่เพื่อหาทางกลับคืนสู่ร่างเดิม และได้เรียนรู้ที่จะเข้าใจมุมมองของอีกฝ่ายในการผจญภัยสุดอบอุ่นและเปี่ยมอารมณ์ขัน",
+    "sourceUrl": "https://www.youtube.com/watch?v=ot6tTxbhQvg",
+    "sources": [
+      {
+        "provider": "local-direct-stream",
+        "url": "https://www.youtube.com/watch?v=ot6tTxbhQvg",
+        "localFile": "/Users/wasuratsomdet/Downloads/หนังที่ดาวน์โหลด/Swapped 2026 สลับร่างผจญภัย.mp4",
+        "verifiedAt": "2026-11-18T00:25:00+07:00",
+        "status": "playable"
+      }
+    ],
+    "seasons": [
+      {
+        "seasonNumber": 1,
+        "seasonName": "ภาพยนตร์ · Direct Stream 1080p",
+        "sourceUrl": "https://www.youtube.com/watch?v=ot6tTxbhQvg",
+        "episodes": [
+          {
+            "epNumber": 1,
+            "title": "สลับร่างผจญภัย (Swapped) — ภาพยนตร์เต็มเรื่อง",
+            "thumbnail": "assets/backdrops/swapped-2026.jpg",
+            "sourceUrl": "https://www.youtube.com/watch?v=ot6tTxbhQvg",
+            "playerUrl": "proxy.php?action=local&id=swapped-2026",
+            "mediaUrl": "proxy.php?action=local&id=swapped-2026",
+            "servers": [
+              {
+                "name": "Direct Stream 1080p · ประสิทธิภาพสูงสุด (Byte-Range)",
+                "mediaUrl": "proxy.php?action=local&id=swapped-2026",
+                "type": "mp4",
+                "sourceUrl": "https://www.youtube.com/watch?v=ot6tTxbhQvg",
+                "language": "th"
+              },
+              {
+                "name": "Local File Stream · สำรองในเครื่อง",
+                "mediaUrl": "assets/local-media/swapped-2026.mp4",
+                "type": "mp4",
+                "sourceUrl": "https://www.youtube.com/watch?v=ot6tTxbhQvg",
+                "language": "th"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zootopia-2",
+    "type": "movie",
+    "title": "Zootopia 2",
+    "thaiTitle": "นครสัตว์มหาสนุก 2 (Zootopia 2)",
+    "year": "2025",
+    "maturity": "PG",
+    "duration": "99 นาที",
+    "quality": "Full HD 1080p · Direct Stream",
+    "hasThaiDub": true,
+    "featured": true,
+    "localMediaId": "zootopia-2",
+    "director": "จาเร็ด บุช (Jared Bush), ไบรอน ฮาวเวิร์ด (Byron Howard)",
+    "cast": [
+      "กินนิเฟอร์ กู๊ดวิน (Judy Hopps)",
+      "เจสัน เบตแมน (Nick Wilde)",
+      "คี ฮุย ควน (Gary De'Snake)",
+      "ฟอร์จูน ฟีมสเตอร์",
+      "ชากีรา (Gazelle)"
+    ],
+    "poster": "assets/posters/zootopia-2.jpg",
+    "backdrop": "assets/backdrops/zootopia-2.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=sEgPQ7HKoBA",
+    "trailerLabel": "Official Trailer · Walt Disney Animation Studios",
+    "tags": [
+      "Animation",
+      "Adventure",
+      "Comedy",
+      "Family",
+      "พากย์ไทย",
+      "ไฟล์ในเครื่อง"
+    ],
+    "status": "ภาพยนตร์เต็มเรื่อง 99 นาที · ระบบเล่นตรงความเร็วสูง (Direct MP4 1080p)",
+    "synopsis": "นักสืบจูดี้ ฮอปส์ และ นิค ไวลด์ กลับมาแท็กทีมไขคดีปริศนาครั้งใหม่ที่ซับซ้อนและปั่นป่วนยิ่งกว่าเดิม เมื่อแกรี่ งูพิษลึกลับปรากฏตัวในมหานครซูโทเปียและทำให้ทั้งเมืองต้องปั่นป่วน ทั้งสองจึงต้องปลอมตัวลุยไปยังโซนใหม่ของเมืองที่ไม่เคยมีใครคาดคิดเพื่อคลี่คลายความจริง",
+    "sourceUrl": "https://www.youtube.com/watch?v=sEgPQ7HKoBA",
+    "sources": [
+      {
+        "provider": "local-direct-stream",
+        "url": "https://www.youtube.com/watch?v=sEgPQ7HKoBA",
+        "localFile": "/Users/wasuratsomdet/Downloads/หนังที่ดาวน์โหลด/Zootopia 2 2025 นครสัตว์มหาสนุก 2.mp4",
+        "verifiedAt": "2026-11-18T00:25:00+07:00",
+        "status": "playable"
+      }
+    ],
+    "seasons": [
+      {
+        "seasonNumber": 1,
+        "seasonName": "ภาพยนตร์ · Direct Stream 1080p",
+        "sourceUrl": "https://www.youtube.com/watch?v=sEgPQ7HKoBA",
+        "episodes": [
+          {
+            "epNumber": 1,
+            "title": "นครสัตว์มหาสนุก 2 (Zootopia 2) — ภาพยนตร์เต็มเรื่อง",
+            "thumbnail": "assets/backdrops/zootopia-2.jpg",
+            "sourceUrl": "https://www.youtube.com/watch?v=sEgPQ7HKoBA",
+            "playerUrl": "proxy.php?action=local&id=zootopia-2",
+            "mediaUrl": "proxy.php?action=local&id=zootopia-2",
+            "servers": [
+              {
+                "name": "Direct Stream 1080p · ประสิทธิภาพสูงสุด (Byte-Range)",
+                "mediaUrl": "proxy.php?action=local&id=zootopia-2",
+                "type": "mp4",
+                "sourceUrl": "https://www.youtube.com/watch?v=sEgPQ7HKoBA",
+                "language": "th"
+              },
+              {
+                "name": "Local File Stream · สำรองในเครื่อง",
+                "mediaUrl": "assets/local-media/zootopia-2.mp4",
+                "type": "mp4",
+                "sourceUrl": "https://www.youtube.com/watch?v=sEgPQ7HKoBA",
+                "language": "th"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-polar-express",
+    "type": "movie",
+    "title": "The Polar Express",
+    "thaiTitle": "โพลาร์ เอ็กซ์เพรส รถด่วนขั้วโลก (2004)",
+    "year": "2004",
+    "maturity": "G",
+    "duration": "100 นาที",
+    "quality": "HD 720p · Direct Stream",
+    "hasThaiDub": true,
+    "featured": true,
+    "localMediaId": "the-polar-express",
+    "director": "โรเบิร์ต เซเม็กคิส (Robert Zemeckis)",
+    "cast": [
+      "ทอม แฮงค์ส (Tom Hanks)",
+      "แดริล ซาบารา (Daryl Sabara)",
+      "โนนา เกย์ (Nona Gaye)",
+      "จิมมี เบนเน็ตต์ (Jimmy Bennett)",
+      "เอ็ดดี้ ดีเซน (Eddie Deezen)"
+    ],
+    "poster": "assets/posters/the-polar-express.jpg",
+    "backdrop": "assets/backdrops/the-polar-express.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=TQhRqtt-Fpo",
+    "trailerLabel": "Official Trailer · Warner Bros. / Classic Trailers",
+    "tags": [
+      "Animation",
+      "Adventure",
+      "Family",
+      "Fantasy",
+      "Christmas",
+      "พากย์ไทย",
+      "ไฟล์ในเครื่อง"
+    ],
+    "status": "ภาพยนตร์เต็มเรื่อง 100 นาที · ระบบเล่นตรงความเร็วสูง (Direct MP4 720p)",
+    "synopsis": "ในคืนวันคริสต์มาสอีฟ เด็กชายผู้เริ่มลังเลในความเชื่อเรื่องซานตาคลอสได้ยินเสียงขบวนรถไฟจักรไอน้ำลึกลับจอดเทียบหน้าบ้าน นายตรวจรถไฟเชิญเขาขึ้นสู่ขบวน โพลาร์ เอ็กซ์เพรส มุ่งหน้าสู่ขั้วโลกเหนือ การเดินทางมหัศจรรย์ท่ามกลางหิมะและมิตรภาพทำให้เขาได้ค้นพบความหมายของความเชื่อและจิตวิญญาณแห่งคริสต์มาสอีกครั้ง",
+    "sourceUrl": "https://www.youtube.com/watch?v=TQhRqtt-Fpo",
+    "sources": [
+      {
+        "provider": "local-direct-stream",
+        "url": "https://www.youtube.com/watch?v=TQhRqtt-Fpo",
+        "localFile": "/Users/wasuratsomdet/Downloads/หนังที่ดาวน์โหลด/The Polar Express (2004) - Player.mp4",
+        "verifiedAt": "2026-11-18T00:25:00+07:00",
+        "status": "playable"
+      }
+    ],
+    "seasons": [
+      {
+        "seasonNumber": 1,
+        "seasonName": "ภาพยนตร์ · Direct Stream 720p",
+        "sourceUrl": "https://www.youtube.com/watch?v=TQhRqtt-Fpo",
+        "episodes": [
+          {
+            "epNumber": 1,
+            "title": "โพลาร์ เอ็กซ์เพรส รถด่วนขั้วโลก — ภาพยนตร์เต็มเรื่อง",
+            "thumbnail": "assets/backdrops/the-polar-express.jpg",
+            "sourceUrl": "https://www.youtube.com/watch?v=TQhRqtt-Fpo",
+            "playerUrl": "proxy.php?action=local&id=the-polar-express",
+            "mediaUrl": "proxy.php?action=local&id=the-polar-express",
+            "servers": [
+              {
+                "name": "Direct Stream 720p · ประสิทธิภาพสูงสุด (Byte-Range)",
+                "mediaUrl": "proxy.php?action=local&id=the-polar-express",
+                "type": "mp4",
+                "sourceUrl": "https://www.youtube.com/watch?v=TQhRqtt-Fpo",
+                "language": "th"
+              },
+              {
+                "name": "Local File Stream · สำรองในเครื่อง",
+                "mediaUrl": "assets/local-media/the-polar-express.mp4",
+                "type": "mp4",
+                "sourceUrl": "https://www.youtube.com/watch?v=TQhRqtt-Fpo",
+                "language": "th"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

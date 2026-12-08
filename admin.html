@@ -1,0 +1,3044 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>IE-Photo Admin Dashboard</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%231d1d1f'/%3E%3Ccircle cx='50' cy='50' r='22' fill='none' stroke='%23ef3961' stroke-width='9'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'Kanit', 'sans-serif'] },
+                    colors: {
+                        faculty: '#ef3961',
+                        'faculty-dark': '#d62d50',
+                        apple: { bg: '#f5f5f7', text: '#1d1d1f', gray: '#86868b' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root { --faculty: #ef3961; }
+        body { background-color: #f5f5f7; color: #1d1d1f; -webkit-font-smoothing: antialiased; }
+
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.7);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+        }
+        .liquid-glass-dark {
+            background: rgba(29, 29, 31, 0.75);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .field {
+            width: 100%;
+            border-radius: 0.75rem;
+            border: 1px solid #e5e7eb;
+            background: rgba(255,255,255,0.85);
+            padding: 0.6rem 0.75rem;
+            font-size: 0.875rem;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .field:focus { border-color: var(--faculty); box-shadow: 0 0 0 3px rgba(239,57,97,0.12); }
+        .field-label { display:block; font-size: 0.72rem; font-weight: 600; color: #4b5563; margin-bottom: 0.3rem; }
+
+        .btn { border-radius: 0.75rem; font-weight: 600; font-size: 0.875rem; transition: all .2s; display:inline-flex; align-items:center; justify-content:center; gap:.5rem; }
+        .btn:disabled { opacity: .55; cursor: not-allowed; }
+        .btn-primary { background:#111827; color:#fff; } .btn-primary:hover:not(:disabled){ background:#000; }
+        .btn-danger  { background:#dc2626; color:#fff; } .btn-danger:hover:not(:disabled){ background:#b91c1c; }
+        .btn-ghost   { background:#fff; color:#111827; border:1px solid #e5e7eb; } .btn-ghost:hover:not(:disabled){ border-color:#111827; }
+
+        .tab-btn { position: relative; transition: color .2s; }
+        .tab-btn.active { color: var(--faculty); }
+        .tab-btn.active::after {
+            content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; border-radius:2px; background: var(--faculty);
+        }
+
+        /* Announcement preview (ย่อส่วนจากหน้าเว็บจริง) */
+        .glossy-btn {
+            background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 50%, #2563eb 100%);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 6px 14px rgba(37,99,235,0.35);
+        }
+        .glossy-btn--red   { background: linear-gradient(180deg, #fb7185 0%, #ef3961 50%, #d62d50 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 6px 14px rgba(239,57,97,0.35); }
+        .glossy-btn--green { background: linear-gradient(180deg, #34d399 0%, #10b981 50%, #059669 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 6px 14px rgba(16,185,129,0.35); }
+
+        /* พื้นหลังเบลอจากรูปที่แนบ — ห้ามใส่ transform (Chromium จะไม่วาด) */
+        .bg-blur-fill {
+            position: absolute; inset: -40px;
+            background-size: cover; background-position: center;
+            filter: blur(26px) brightness(0.5) saturate(130%);
+        }
+
+        /* News Ticker preview */
+        .ticker-viewport {
+            overflow: hidden; position: relative;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+        }
+        .ticker-track {
+            display: flex; width: max-content; align-items: center;
+            animation: tickerScroll var(--ticker-speed, 34s) linear infinite;
+        }
+        .ticker-viewport:hover .ticker-track { animation-play-state: paused; }
+        @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .ticker-item { display: inline-flex; align-items: center; gap: .5rem; padding: 0 1.75rem; font-size: .8125rem; font-weight: 600; white-space: nowrap; color: #fff; }
+        .ticker-sep { color: var(--faculty); font-size: .6rem; }
+
+        /* ---------- ตัวแก้ไขผังแบบลากวาง ---------- */
+        .ed-viewport {
+            position: relative; overflow: auto; height: 460px;
+            background:
+                radial-gradient(circle at 1px 1px, rgba(0,0,0,.07) 1px, transparent 0) 0 0 / 20px 20px,
+                #fbfbfc;
+            touch-action: none;
+        }
+        .ed-stage { position: relative; width: 100%; height: 100%; }
+        .ed-edges { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+        .ed-edges path { fill: none; stroke: #c9ccd4; stroke-width: 2; stroke-linecap: round; }
+        .ed-edges path.is-member { stroke: rgba(239,57,97,.45); stroke-dasharray: 5 5; }
+        .ed-edges path.is-draft { stroke: var(--faculty); stroke-width: 2.5; stroke-dasharray: 6 4; }
+
+        .ed-node {
+            position: absolute; width: 150px; box-sizing: border-box;
+            background: #fff; border: 1.5px solid rgba(0,0,0,.12); border-radius: .7rem;
+            padding: .5rem .6rem .95rem; text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,.08);
+            cursor: grab; user-select: none; touch-action: none;
+            transition: border-color .15s, box-shadow .15s;
+        }
+        .ed-node:hover { border-color: rgba(239,57,97,.5); box-shadow: 0 8px 20px rgba(0,0,0,.14); }
+        .ed-node.is-dragging { cursor: grabbing; z-index: 30; box-shadow: 0 16px 34px rgba(0,0,0,.22); }
+        .ed-node.is-target { border-color: var(--faculty); background: #fff5f7; }
+        .ed-node.is-selected { border-color: var(--faculty); box-shadow: 0 0 0 3px rgba(239,57,97,.18); }
+        .ed-node--member { background: #1d1d1f; border-color: #1d1d1f; }
+        .ed-node--member .ed-name { color: #fff; }
+        .ed-node--member .ed-role { color: #9ca3af; }
+
+        .ed-avatar {
+            width: 2.1rem; height: 2.1rem; border-radius: 999px; object-fit: cover;
+            margin: 0 auto .3rem; display: block; border: 2px solid #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,.18); background: #eee;
+        }
+        .ed-name { font-size: .78rem; font-weight: 700; color: #1d1d1f; line-height: 1.25; }
+        .ed-role { font-size: .64rem; font-weight: 600; color: var(--faculty); margin-top: .12rem; line-height: 1.3; }
+        .ed-handle {
+            position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%);
+            width: 14px; height: 14px; border-radius: 999px;
+            background: #fff; border: 2px solid var(--faculty);
+            cursor: crosshair; z-index: 5;
+        }
+        .ed-handle:hover { background: var(--faculty); }
+        .ed-node--member .ed-handle { display: none; }
+
+        .ed-frame {
+            position: absolute; z-index: 0; pointer-events: none;
+            border: 2px dashed rgba(239,57,97,.45); border-radius: 1rem;
+            background: rgba(239,57,97,.045);
+        }
+        .ed-frame-label {
+            position: absolute; top: -.7rem; left: 1rem;
+            background: #fff; color: var(--faculty);
+            border: 1.5px solid rgba(239,57,97,.4); border-radius: 999px;
+            padding: .1rem .6rem; font-size: .62rem; font-weight: 700; white-space: nowrap;
+        }
+
+        .skeleton { background:#e6e6ea; animation: pulseSkeleton 1.5s cubic-bezier(0.4,0,0.6,1) infinite; }
+        @keyframes pulseSkeleton { 0%,100%{opacity:1} 50%{opacity:.45} }
+
+        :focus-visible { outline: 2px solid var(--faculty); outline-offset: 2px; border-radius: 6px; }
+
+        .scroll-area::-webkit-scrollbar { width: 8px; }
+        .scroll-area::-webkit-scrollbar-thumb { background: rgba(0,0,0,.15); border-radius: 8px; }
+        .scroll-area::-webkit-scrollbar-track { background: transparent; }
+
+        /* profile size variations by level */
+        .level-1 .photo { width:72px; height:72px }
+        .level-2 .photo { width:60px; height:60px }
+        .level-3 .photo { width:48px; height:48px }
+        .level-4 .photo { width:40px; height:40px }
+
+        /* ==================================================================
+           IE-PHOTO Control Room — visual layer only
+           Firebase auth, collections, board drag/drop and every existing ID
+           intentionally remain unchanged below this stylesheet.
+        ================================================================== */
+        :root {
+            --admin-bg: #0a0b10;
+            --admin-panel: rgba(23, 25, 34, .86);
+            --admin-panel-solid: #171922;
+            --admin-soft: #222532;
+            --admin-line: rgba(255,255,255,.1);
+            --admin-text: #f8f7f4;
+            --admin-muted: #a3a6b5;
+            --admin-accent: #ff5576;
+            --admin-gold: #ffbd6a;
+        }
+        body {
+            background:
+                radial-gradient(circle at 4% 4%, rgba(239,57,97,.2), transparent 30rem),
+                radial-gradient(circle at 100% 22%, rgba(102,89,255,.16), transparent 28rem),
+                var(--admin-bg);
+            color: var(--admin-text);
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image: linear-gradient(rgba(255,255,255,.026) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.026) 1px, transparent 1px);
+            background-size: 32px 32px;
+            mask-image: linear-gradient(to bottom, #000, transparent 82%);
+        }
+        .liquid-glass {
+            background: linear-gradient(145deg, rgba(31,33,45,.91), rgba(19,21,29,.84));
+            border-color: var(--admin-line);
+            box-shadow: 0 18px 44px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.075);
+        }
+        .liquid-glass-dark { background: linear-gradient(145deg, #2b2e3d, #15161f); border-color: rgba(255,255,255,.13); }
+        #login-screen { background: rgba(10,11,16,.96) !important; }
+        #login-screen .text-gray-900 { color: var(--admin-text) !important; }
+        #login-screen .text-gray-600, #login-screen .text-apple-gray { color: var(--admin-muted) !important; }
+        #login-screen .bg-white\/60, #login-screen .bg-white\/85, #login-screen .bg-gray-100\/80 { background: rgba(255,255,255,.06) !important; border-color: var(--admin-line) !important; }
+        #login-email-box { border-color: var(--admin-line) !important; background: rgba(255,255,255,.055) !important; }
+        #login-domain { background: rgba(255,255,255,.035) !important; border-color: var(--admin-line) !important; color: var(--admin-muted) !important; }
+
+        #dashboard { padding: clamp(1rem, 3vw, 2.5rem); }
+        #dashboard > .max-w-7xl { max-width: 92rem; }
+        #dashboard header {
+            position: sticky;
+            top: 1rem;
+            z-index: 40;
+            min-height: 5.25rem;
+            padding: .85rem 1rem;
+            background: rgba(18,20,28,.86) !important;
+            border-color: var(--admin-line) !important;
+            box-shadow: 0 12px 36px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08) !important;
+            backdrop-filter: blur(20px) saturate(150%);
+        }
+        #dashboard header .text-gray-900 { color: var(--admin-text) !important; letter-spacing: -.025em; }
+        #dashboard header .text-gray-500 { color: var(--admin-muted) !important; }
+        #dashboard header .bg-faculty { background: linear-gradient(135deg, var(--admin-accent), #a775ff) !important; box-shadow: 0 8px 20px rgba(239,57,97,.3); }
+
+        #dashboard > .max-w-7xl > nav {
+            position: sticky;
+            top: 6.8rem;
+            z-index: 35;
+            display: flex;
+            gap: .4rem;
+            margin-bottom: 1.5rem;
+            padding: .42rem;
+            border: 1px solid var(--admin-line) !important;
+            border-radius: 1rem;
+            background: rgba(19,21,29,.82);
+            box-shadow: 0 10px 28px rgba(0,0,0,.18);
+            backdrop-filter: blur(16px);
+        }
+        .tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            border-radius: .72rem;
+            color: var(--admin-muted) !important;
+            transition: background .2s ease, color .2s ease, transform .2s ease;
+        }
+        .tab-btn:hover { color: #fff !important; background: rgba(255,255,255,.06); }
+        .tab-btn.active { color: #12131a !important; background: linear-gradient(105deg, #fff, #f2dfea); box-shadow: 0 5px 14px rgba(0,0,0,.2); }
+        .tab-btn.active::after { display: none; }
+        .tab-btn .bg-gray-200 { background: rgba(0,0,0,.1) !important; color: inherit !important; }
+
+        #dashboard [data-panel] > .liquid-glass,
+        #dashboard [data-panel] > div > .liquid-glass,
+        #dashboard [data-panel] > div > div.liquid-glass { border-radius: 1.25rem; }
+        #dashboard .text-gray-900 { color: var(--admin-text) !important; }
+        #dashboard .text-gray-700 { color: #e1e3ea !important; }
+        #dashboard .text-gray-600, #dashboard .text-gray-500, #dashboard .text-apple-gray { color: var(--admin-muted) !important; }
+        #dashboard .text-faculty { color: #ff86a0 !important; }
+        #dashboard .bg-gray-50, #dashboard .bg-white\/60, #dashboard .bg-white\/70, #dashboard .bg-white\/85 { background: rgba(255,255,255,.045) !important; border-color: var(--admin-line) !important; }
+        #dashboard .bg-blue-50 { background: rgba(80,150,255,.09) !important; border-color: rgba(103,166,255,.16) !important; color: #bdd8ff !important; }
+        #dashboard .bg-amber-50 { background: rgba(255,189,106,.1) !important; border-color: rgba(255,189,106,.22) !important; color: #ffe1b7 !important; }
+
+        .field {
+            min-height: 2.85rem;
+            border-radius: .8rem;
+            border-color: rgba(255,255,255,.12);
+            background: rgba(7,8,12,.38);
+            color: var(--admin-text);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+        }
+        .field::placeholder { color: #777b8b; }
+        .field:focus { border-color: #ff7793; box-shadow: 0 0 0 3px rgba(239,57,97,.16), inset 0 1px 0 rgba(255,255,255,.04); }
+        .field-label { color: #c6c8d2; letter-spacing: .02em; }
+        select.field option { color: #11131a; }
+
+        .btn { border-radius: .78rem; min-height: 2.6rem; }
+        .btn-primary { background: linear-gradient(115deg, #f14b6e, #a974ff); color: #fff; box-shadow: 0 8px 18px rgba(239,57,97,.18); }
+        .btn-primary:hover:not(:disabled) { background: linear-gradient(115deg, #ff5e7e, #b987ff); transform: translateY(-1px); }
+        .btn-danger { background: #e94655; }
+        .btn-ghost { background: rgba(255,255,255,.045); color: #ececf0; border-color: rgba(255,255,255,.12); }
+        .btn-ghost:hover:not(:disabled) { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); color: #fff; }
+
+        #dashboard .scroll-area > div,
+        #dashboard #posts-list > div,
+        #dashboard #albums-list > div,
+        #dashboard #board-list > div,
+        #dashboard #videos-list > div {
+            background: rgba(255,255,255,.055) !important;
+            border-color: rgba(255,255,255,.08) !important;
+            box-shadow: none !important;
+        }
+        #dashboard .scroll-area > div:hover,
+        #dashboard #posts-list > div:hover,
+        #dashboard #albums-list > div:hover,
+        #dashboard #board-list > div:hover,
+        #dashboard #videos-list > div:hover { background: rgba(255,255,255,.085) !important; }
+
+        /* การ์ดในรายการบางใบไม่ได้เป็นลูกโดยตรงของกล่องรายการ (บอร์ดบริหารห่อด้วย
+           กล่องลำดับชั้นอีกชั้น) กฎ > div ด้านบนจึงไม่โดน การ์ดเลยขาวอยู่ใบเดียว
+           ขณะที่ตัวอักษรถูกเปลี่ยนเป็นสีอ่อนตามธีมมืด = ขาวบนขาว อ่านไม่ออก */
+        #dashboard :is(#posts-list, #albums-list, #board-list, #videos-list, #events-list) .bg-white {
+            background: rgba(255,255,255,.055) !important;
+            border-color: rgba(255,255,255,.08) !important;
+            box-shadow: none !important;
+        }
+        #dashboard :is(#posts-list, #albums-list, #board-list, #videos-list, #events-list) .bg-white:hover {
+            background: rgba(255,255,255,.09) !important;
+        }
+        /* ป้ายยศรอง/ปุ่มเล็กในการ์ดเคยเป็นพื้นเทาอ่อน พอการ์ดกลายเป็นพื้นมืดต้องกลับสีด้วย */
+        #dashboard :is(#posts-list, #albums-list, #board-list, #videos-list, #events-list)
+            :is(.bg-gray-100, .bg-gray-50) {
+            background: rgba(255,255,255,.12) !important;
+        }
+        #dashboard :is(#posts-list, #albums-list, #board-list, #videos-list, #events-list)
+            :is(.text-gray-400, .text-gray-600, .text-gray-700) {
+            color: var(--admin-muted) !important;
+        }
+        #dashboard :is(#posts-list, #albums-list, #board-list, #videos-list, #events-list)
+            .bg-red-50 { background: rgba(233,70,85,.16) !important; }
+
+        .ed-viewport {
+            height: 500px;
+            border-color: rgba(255,255,255,.1) !important;
+            background:
+                radial-gradient(circle at 1px 1px, rgba(255,255,255,.075) 1px, transparent 0) 0 0 / 22px 22px,
+                #0e1017;
+        }
+        .ed-node { background: #1d202b; border-color: rgba(255,255,255,.14); box-shadow: 0 7px 18px rgba(0,0,0,.28); }
+        .ed-node:hover { border-color: rgba(255,134,160,.8); box-shadow: 0 14px 28px rgba(0,0,0,.34); }
+        .ed-node.is-selected { border-color: var(--admin-accent); box-shadow: 0 0 0 3px rgba(239,57,97,.18); }
+        .ed-node.is-target { background: #34202b; border-color: #ff8aa2; }
+        .ed-name { color: #fff; }
+        .ed-role { color: #ff91a8; }
+        .ed-node--member { background: #f4f1eb; border-color: #f4f1eb; }
+        .ed-node--member .ed-name { color: #171922; }
+        .ed-node--member .ed-role { color: #747887; }
+        .ed-edges path { stroke: rgba(255,255,255,.3); }
+        .ed-edges path.is-member { stroke: rgba(255,134,160,.6); }
+        .ed-frame { border-color: rgba(255,134,160,.7); background: rgba(239,57,97,.1); }
+        .ed-frame-label { background: #1d202b; color: #ff96aa; border-color: rgba(255,134,160,.55); }
+
+        .skeleton { background: linear-gradient(90deg, #242734, #353846, #242734); background-size: 200% 100%; }
+        .scroll-area::-webkit-scrollbar-thumb { background: rgba(255,255,255,.17); }
+        #confirm-modal { background: rgba(0,0,0,.72) !important; }
+        #confirm-modal > div { background: #20232e !important; border: 1px solid var(--admin-line); }
+        #confirm-modal .text-gray-900 { color: #fff !important; }
+        #confirm-modal .text-gray-600 { color: var(--admin-muted) !important; }
+
+        @media (max-width: 640px) {
+            #dashboard header, #dashboard > .max-w-7xl > nav { position: static; }
+            #dashboard > .max-w-7xl > nav { margin-inline: -0.15rem; border-radius: .9rem; }
+            .tab-btn { padding-inline: .85rem !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+<!-- ==================== LOGIN GATE ==================== -->
+<div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center px-4 py-8 bg-[#f5f5f7] overflow-y-auto">
+    <div class="absolute top-[-8rem] left-[-6rem] w-[26rem] h-[26rem] rounded-full bg-faculty/15 blur-[110px] pointer-events-none"></div>
+    <div class="absolute bottom-[-8rem] right-[-6rem] w-[26rem] h-[26rem] rounded-full bg-blue-400/15 blur-[110px] pointer-events-none"></div>
+
+    <div class="relative w-full max-w-md">
+        <div class="liquid-glass rounded-3xl p-7 sm:p-9 shadow-xl">
+            <div class="flex items-center gap-3 mb-7">
+                <div class="w-11 h-11 bg-faculty rounded-full flex items-center justify-center text-white text-xl shadow-sm">
+                    <i class="ph-fill ph-aperture"></i>
+                </div>
+                <div class="leading-tight">
+                    <h1 class="font-bold text-lg text-gray-900">IE-PHOTO ADMIN</h1>
+                    <p class="text-xs text-apple-gray font-medium">ระบบจัดการเนื้อหาหน้าเว็บ</p>
+                </div>
+            </div>
+
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label class="field-label" for="login-email">รหัสนักศึกษา / อีเมล KMITL</label>
+                    <div id="login-email-box" class="flex items-stretch rounded-xl border border-gray-200 bg-white/85 overflow-hidden transition-all focus-within:border-faculty focus-within:shadow-[0_0_0_3px_rgba(239,57,97,0.12)]">
+                        <input type="text" id="login-email" class="flex-1 min-w-0 bg-transparent px-3 py-[0.6rem] text-sm outline-none" placeholder="68030263" autocomplete="username" inputmode="email" required>
+                        <span id="login-domain" class="shrink-0 flex items-center px-3 text-xs font-semibold text-apple-gray bg-gray-100/80 border-l border-gray-200">@kmitl.ac.th</span>
+                    </div>
+                    <p class="text-[10px] text-apple-gray mt-1">กรอกแค่รหัสนักศึกษา ระบบเติม <b>@kmitl.ac.th</b> ให้อัตโนมัติ · ถ้าใช้อีเมลอื่นพิมพ์เต็มพร้อม <b>@</b> ได้เลย</p>
+                </div>
+                <div>
+                    <label class="field-label" for="login-password">รหัสผ่าน</label>
+                    <div class="relative">
+                        <input type="password" id="login-password" class="field pr-11" placeholder="••••••••" autocomplete="current-password" required>
+                        <button type="button" id="toggle-password" aria-label="แสดง/ซ่อนรหัสผ่าน" class="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg text-gray-400 hover:text-gray-700 flex items-center justify-center">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="login-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-100 rounded-xl px-3 py-2.5 leading-relaxed"></div>
+
+                <button type="submit" id="login-btn" class="btn btn-primary w-full py-3">
+                    <i class="ph-bold ph-sign-in"></i> เข้าสู่ระบบ
+                </button>
+            </form>
+
+            <details class="mt-6 text-xs text-gray-600 group">
+                <summary class="cursor-pointer font-semibold text-gray-700 hover:text-faculty transition-colors list-none flex items-center gap-1.5">
+                    <i class="ph-bold ph-caret-right transition-transform group-open:rotate-90"></i> ตั้งค่าครั้งแรก (สำหรับผู้ดูแลระบบ)
+                </summary>
+                <ol class="mt-3 space-y-1.5 list-decimal list-inside leading-relaxed bg-white/60 rounded-xl p-3.5 border border-gray-200">
+                    <li>Firebase Console → <b>Authentication → Sign-in method</b> → เปิด <b>Email/Password</b></li>
+                    <li>แท็บ <b>Users</b> → <b>Add user</b> → สร้างบัญชีแอดมิน</li>
+                    <li>ล็อกอินด้วยบัญชีนั้น แล้วกดปุ่ม <b>คัดลอก UID</b> ที่แถบบนสุด</li>
+                    <li>Firestore → สร้าง collection <b>admins</b> → <b>Add document</b> → <b>วาง UID ที่คัดลอกมาลงในช่อง Document ID</b> (ห้ามพิมพ์คำว่า “UID” และห้ามใส่เป็นฟิลด์) → เพิ่มฟิลด์ <code>role: "admin"</code></li>
+                    <li>Deploy ไฟล์ <b>firestore.rules</b> ที่มากับโปรเจกต์นี้</li>
+                </ol>
+            </details>
+
+            <p class="mt-5 text-center">
+                <a href="index.html" class="text-xs font-semibold text-apple-gray hover:text-faculty transition-colors">
+                    <i class="ph-bold ph-arrow-left"></i> กลับหน้าเว็บหลัก
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== DASHBOARD ==================== -->
+<div id="dashboard" class="hidden p-4 md:p-8">
+    <div class="max-w-7xl mx-auto">
+
+        <!-- Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center gap-4 justify-between mb-6 bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 bg-faculty rounded-full flex items-center justify-center text-white text-xl shadow-sm shrink-0">
+                    <i class="ph-fill ph-aperture"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="font-bold text-lg text-gray-900 leading-tight">IE-PHOTO ADMIN</h1>
+                    <div id="auth-status" class="text-xs text-gray-500 font-medium truncate">กำลังเชื่อมต่อ...</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="copy-uid" class="btn btn-ghost px-4 py-2.5 text-xs" title="คัดลอก UID ไปสร้างเอกสารใน collection admins">
+                    <i class="ph-bold ph-identification-card"></i> คัดลอก UID
+                </button>
+                <a href="index.html" target="_blank" rel="noopener" class="btn btn-ghost px-4 py-2.5 text-xs">
+                    <i class="ph-bold ph-arrow-square-out"></i> ดูหน้าเว็บ
+                </a>
+                <button type="button" id="logout-btn" class="btn btn-ghost px-4 py-2.5 text-xs text-red-600 hover:!border-red-500">
+                    <i class="ph-bold ph-sign-out"></i> ออกจากระบบ
+                </button>
+            </div>
+        </header>
+
+        <div id="perm-warning" class="hidden mb-6 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900 leading-relaxed">
+            <p class="flex items-start gap-2 font-bold mb-3">
+                <i class="ph-fill ph-warning text-lg shrink-0 mt-0.5"></i>
+                บัญชีนี้ยังไม่มีสิทธิ์แอดมิน
+            </p>
+
+            <ol class="list-decimal list-inside space-y-1.5 font-medium mb-3">
+                <li>เปิด Firebase Console → Firestore → collection <code class="bg-white/70 px-1 rounded">admins</code></li>
+                <li>กด <b>Add document</b></li>
+                <li>ช่อง <b>Document ID</b> วางข้อความด้านล่างนี้ลงไป <span class="text-amber-700">(ไม่ใช่พิมพ์คำว่า “UID” และไม่ใช่ใส่เป็นฟิลด์)</span></li>
+                <li>เพิ่มฟิลด์ <code class="bg-white/70 px-1 rounded">role</code> (string) = <code class="bg-white/70 px-1 rounded">admin</code> แล้ว Save</li>
+                <li>รีเฟรชหน้านี้</li>
+            </ol>
+
+            <div class="flex items-center gap-2 bg-white rounded-xl border border-amber-200 p-2">
+                <code id="perm-uid" class="flex-1 min-w-0 truncate font-mono text-xs text-gray-900 px-2"></code>
+                <button type="button" id="perm-copy" class="btn btn-primary px-3 py-2 text-xs shrink-0">
+                    <i class="ph-bold ph-copy"></i> คัดลอก
+                </button>
+            </div>
+
+            <p class="text-xs text-amber-700 mt-3">
+                ผลลัพธ์ที่ถูกต้องคือ <code class="bg-white/70 px-1 rounded">admins / &lt;ข้อความด้านบน&gt; / role: "admin"</code>
+                — ถ้าเผลอสร้าง Document ชื่ออื่น (เช่น <code class="bg-white/70 px-1 rounded">UID</code>) ให้ลบทิ้งแล้วสร้างใหม่
+            </p>
+        </div>
+
+        <!-- Tabs -->
+        <nav class="flex items-center gap-1 mb-6 border-b border-gray-200 overflow-x-auto">
+            <button type="button" data-tab="announcement" class="tab-btn active px-4 sm:px-5 py-3 text-sm font-bold text-gray-500 whitespace-nowrap">
+                <i class="ph-fill ph-megaphone"></i> ประกาศด่วน
+            </button>
+            <button type="button" data-tab="posts" class="tab-btn px-4 sm:px-5 py-3 text-sm font-bold text-gray-500 whitespace-nowrap">
+                <i class="ph-fill ph-instagram-logo"></i> อัปเดต &amp; IG <span id="tab-posts-count" class="ml-1 text-[10px] bg-gray-200 text-gray-700 px-1.5 py-0.5 rounded-full">0</span>
+            </button>
+            <button type="button" data-tab="albums" class="tab-btn px-4 sm:px-5 py-3 text-sm font-bold text-gray-500 whitespace-nowrap">
+                <i class="ph-fill ph-images-square"></i> แกลเลอรี่ <span id="tab-albums-count" class="ml-1 text-[10px] bg-gray-200 text-gray-700 px-1.5 py-0.5 rounded-full">0</span>
+            </button>
+            <button type="button" data-tab="board" class="tab-btn px-4 sm:px-5 py-3 text-sm font-bold text-gray-500 whitespace-nowrap">
+                <i class="ph-fill ph-users-three"></i> บอร์ดบริหาร <span id="tab-board-count" class="ml-1 text-[10px] bg-gray-200 text-gray-700 px-1.5 py-0.5 rounded-full">0</span>
+            </button>
+            <button type="button" data-tab="videos" class="tab-btn px-4 sm:px-5 py-3 text-sm font-bold text-gray-500 whitespace-nowrap">
+                <i class="ph-fill ph-film-slate"></i> ผลงานวิดีโอ <span id="tab-videos-count" class="ml-1 text-[10px] bg-gray-200 text-gray-700 px-1.5 py-0.5 rounded-full">0</span>
+            </button>
+            <button type="button" data-tab="events" class="tab-btn px-4 sm:px-5 py-3 text-sm font-bold text-gray-500 whitespace-nowrap">
+                <i class="ph-fill ph-calendar-dots"></i> ปฏิทินงาน <span id="tab-events-count" class="ml-1 text-[10px] bg-gray-200 text-gray-700 px-1.5 py-0.5 rounded-full">0</span>
+            </button>
+        </nav>
+
+        <!-- ========== TAB: ANNOUNCEMENT ========== -->
+        <section data-panel="announcement" class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+            <div class="lg:col-span-2 space-y-6">
+            <div class="liquid-glass rounded-2xl p-6 border-t-4 border-red-500">
+                <h2 class="font-bold text-gray-900 mb-5 flex items-center gap-2">
+                    <i class="ph-fill ph-megaphone text-red-500 text-xl"></i> จัดการประกาศด่วน
+                </h2>
+
+                <form id="announcement-form" class="space-y-4">
+                    <label class="flex items-center gap-3 bg-red-50 p-3.5 rounded-xl border border-red-100 cursor-pointer">
+                        <input type="checkbox" id="ann-active" class="w-4 h-4 accent-red-600 rounded">
+                        <span class="text-sm font-bold text-red-700">เปิดแสดงแบนเนอร์บนหน้าเว็บ</span>
+                    </label>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="field-label" for="ann-variant">รูปแบบประกาศ</label>
+                            <select id="ann-variant" class="field">
+                                <option value="urgent">ด่วน (แดง)</option>
+                                <option value="news">ข่าวสาร (น้ำเงิน)</option>
+                                <option value="recruit">รับสมัคร (เขียว)</option>
+                                <option value="event">กิจกรรม (ม่วง)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label" for="ann-badge">ข้อความป้ายกำกับ</label>
+                            <input type="text" id="ann-badge" class="field" placeholder="เว้นว่าง = ใช้ค่าตามรูปแบบ">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="ann-title">หัวข้อประกาศ <span class="text-apple-gray font-normal">(พาดหัวบนแถบไฮไลต์)</span></label>
+                        <input type="text" id="ann-title" class="field" placeholder="เช่น เปิดรับสมัครสมาชิกใหม่ ปีการศึกษา 2569" maxlength="90">
+                        <p class="text-[10px] text-apple-gray mt-1"><span id="ann-title-count">0</span>/90 ตัวอักษร</p>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="ann-desc">รายละเอียดแบบย่อ</label>
+                        <textarea id="ann-desc" class="field resize-none" rows="3" maxlength="220" placeholder="พิมพ์ข้อความสั้น ๆ สำหรับประกาศ"></textarea>
+                        <p class="text-[10px] text-apple-gray mt-1"><span id="ann-desc-count">0</span>/220 ตัวอักษร</p>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="ann-image">URL รูปภาพพื้นหลัง <span class="text-apple-gray font-normal">(ไม่บังคับ)</span></label>
+                        <input type="url" id="ann-image" class="field" placeholder="https://example.com/image.jpg">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="field-label" for="ann-btn-text">ข้อความปุ่ม</label>
+                            <input type="text" id="ann-btn-text" class="field" placeholder="เช่น สมัครเลย" value="สมัครเลย">
+                        </div>
+                        <div>
+                            <label class="field-label" for="ann-link">URL ลิงก์ปลายทาง</label>
+                            <input type="url" id="ann-link" class="field" placeholder="https://example.com">
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-apple-gray -mt-2">เว้น URL ลิงก์ว่างไว้ = ซ่อนปุ่มบนแบนเนอร์</p>
+
+                    <div class="border-t border-gray-200/70 pt-4">
+                        <p class="text-xs font-bold text-gray-700 mb-3 flex items-center gap-1.5">
+                            <i class="ph-fill ph-clock-countdown text-faculty"></i> ตั้งเวลาแสดงผลอัตโนมัติ <span class="font-normal text-apple-gray">(ไม่บังคับ)</span>
+                        </p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="field-label" for="ann-start">เริ่มแสดง</label>
+                                <input type="datetime-local" id="ann-start" class="field">
+                            </div>
+                            <div>
+                                <label class="field-label" for="ann-end">หยุดแสดง</label>
+                                <input type="datetime-local" id="ann-end" class="field">
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-apple-gray mt-1.5">ถ้าตั้ง “หยุดแสดง” ไว้ หน้าเว็บจะโชว์นาฬิกานับถอยหลังให้อัตโนมัติ</p>
+                        <button type="button" id="ann-show-now" class="btn btn-ghost w-full mt-2.5 py-2 text-xs">
+                            <i class="ph-bold ph-lightning"></i> แสดงทันที (ล้างเวลาเริ่ม)
+                        </button>
+                    </div>
+
+                    <label class="flex items-center gap-3 bg-gray-50 p-3.5 rounded-xl border border-gray-200 cursor-pointer">
+                        <input type="checkbox" id="ann-dismissible" class="w-4 h-4 accent-gray-900 rounded">
+                        <span class="text-sm font-semibold text-gray-700">ให้ผู้ชมกดปิดประกาศได้</span>
+                    </label>
+
+                    <div class="flex gap-2 pt-1">
+                        <button type="submit" id="save-ann-btn" class="btn btn-danger flex-1 py-3">
+                            <i class="ph-bold ph-floppy-disk"></i> บันทึกประกาศ
+                        </button>
+                        <button type="button" id="ann-reset" class="btn btn-ghost px-4 py-3" title="โหลดค่าที่บันทึกไว้ล่าสุดกลับมา">
+                            <i class="ph-bold ph-arrow-counter-clockwise"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- ---------- News Ticker ---------- -->
+            <div class="liquid-glass rounded-2xl p-6 border-t-4 border-amber-400">
+                <h2 class="font-bold text-gray-900 mb-1.5 flex items-center gap-2">
+                    <i class="ph-fill ph-flag-banner text-amber-500 text-xl"></i> แถบข่าววิ่ง (News Ticker)
+                </h2>
+                <p class="text-xs text-apple-gray mb-5 leading-relaxed">แถบเลื่อนบาง ๆ เหนือแบนเนอร์ประกาศ เหมาะกับข่าวสั้นหลายเรื่องพร้อมกัน ใช้ร่วมกับแบนเนอร์ได้หรือเปิดเดี่ยว ๆ ก็ได้</p>
+
+                <form id="ticker-form" class="space-y-4">
+                    <label class="flex items-center gap-3 bg-amber-50 p-3.5 rounded-xl border border-amber-100 cursor-pointer">
+                        <input type="checkbox" id="tk-active" class="w-4 h-4 accent-amber-500 rounded">
+                        <span class="text-sm font-bold text-amber-700">เปิดแถบข่าววิ่งบนหน้าเว็บ</span>
+                    </label>
+
+                    <div>
+                        <label class="field-label" for="tk-items">ข้อความข่าว <span class="text-apple-gray font-normal">(บรรทัดละ 1 ข่าว)</span></label>
+                        <textarea id="tk-items" class="field resize-y text-xs leading-relaxed" rows="6" placeholder="เปิดรับสมัครสมาชิกใหม่แล้ววันนี้ | https://iephoto.online/&#10;ปิดปรับปรุงห้องสตูดิโอ 10-12 ส.ค.&#10;ผลงานใหม่: KMITL Freshy Night 2026"></textarea>
+                        <p class="text-[10px] text-apple-gray mt-1">ใส่ลิงก์ได้โดยพิมพ์ <code class="bg-gray-100 px-1 rounded">ข้อความ | https://ลิงก์</code> · พบ <span id="tk-count" class="font-bold">0</span> ข่าว</p>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="tk-speed">ความเร็วการเลื่อน</label>
+                        <div class="flex items-center gap-3">
+                            <input type="range" id="tk-speed" min="0" max="90" step="2" value="0" class="flex-1 accent-faculty">
+                            <span id="tk-speed-label" class="text-xs font-bold text-gray-700 w-28 text-right">อัตโนมัติ</span>
+                        </div>
+                        <p class="text-[10px] text-apple-gray mt-1">ยิ่งวินาทีมาก ยิ่งเลื่อนช้า · “อัตโนมัติ” จะคำนวณจากความยาวข้อความให้เอง</p>
+                    </div>
+
+                    <button type="submit" id="save-tk-btn" class="btn btn-primary w-full py-3">
+                        <i class="ph-bold ph-floppy-disk"></i> บันทึกแถบข่าววิ่ง
+                    </button>
+                </form>
+            </div>
+            </div>
+
+            <!-- Live preview -->
+            <div class="lg:col-span-3">
+                <div class="sticky top-6">
+                    <p class="text-xs font-bold text-apple-gray uppercase tracking-wider mb-3 flex items-center gap-2">
+                        <i class="ph-fill ph-eye"></i> ตัวอย่างที่จะแสดงบนหน้าเว็บ
+                    </p>
+
+                    <!-- สถานะการแสดงผลจริงของแบนเนอร์ -->
+                    <div id="ann-status" class="mb-4 rounded-xl px-4 py-3 text-xs font-semibold flex items-start gap-2 leading-relaxed">
+                        <i id="ann-status-icon" class="text-base shrink-0 mt-0.5"></i>
+                        <span id="ann-status-text"></span>
+                    </div>
+
+                    <!-- ตัวอย่างแถบข่าววิ่ง -->
+                    <div id="tk-preview" class="hidden mb-4">
+                        <div class="liquid-glass-dark rounded-full overflow-hidden flex items-stretch shadow-xl border border-white/15">
+                            <div class="shrink-0 flex items-center gap-2 bg-faculty px-4 text-white text-[11px] font-bold uppercase tracking-wider">
+                                <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span> ข่าวด่วน
+                            </div>
+                            <div class="ticker-viewport flex-1 py-2.5">
+                                <div id="tk-pv-track" class="ticker-track"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="ann-preview-off" class="rounded-2xl border-2 border-dashed border-gray-300 bg-white/50 py-16 text-center">
+                        <i class="ph-duotone ph-eye-slash text-4xl text-gray-300 block mb-2"></i>
+                        <p class="text-sm text-apple-gray font-medium">แบนเนอร์ปิดอยู่ — จะไม่แสดงบนหน้าเว็บ</p>
+                    </div>
+
+                    <div id="ann-preview" class="bg-gray-900 rounded-[1.75rem] overflow-hidden shadow-2xl flex flex-col sm:flex-row border-4 border-white/60 relative sm:min-h-[240px]">
+                        <div id="ann-pv-media" class="absolute inset-0 z-0 overflow-hidden">
+                            <div id="ann-pv-bg" class="bg-blur-fill"></div>
+                        </div>
+                        <div class="absolute inset-0 z-[1] bg-gradient-to-r from-gray-900 via-gray-900/92 to-gray-900/70 sm:to-gray-900/30"></div>
+
+                        <div class="relative z-10 p-6 sm:p-8 flex-1 flex flex-col justify-center items-start">
+                            <div class="flex flex-wrap items-center gap-2 mb-3">
+                                <span id="ann-pv-badge" class="bg-red-500 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-md uppercase tracking-wider">ประกาศด่วน / URGENT</span>
+                                <span id="ann-pv-countdown" class="hidden items-center gap-1.5 bg-white/10 border border-white/20 text-white text-[10px] font-bold px-3 py-1 rounded-full"><i class="ph-fill ph-timer"></i><span id="ann-pv-countdown-text"></span></span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-black mb-3 leading-[1.4] text-left">
+                                <span id="ann-pv-title" class="bg-[#fef08a] text-gray-900 px-2.5 py-1 box-decoration-clone">หัวข้อประกาศ</span>
+                            </h3>
+                            <p id="ann-pv-desc" class="whitespace-pre-line line-clamp-5 text-gray-300 text-sm font-medium max-w-xl leading-relaxed"></p>
+                            <div id="ann-pv-btn-wrap" class="w-full sm:w-auto mt-5">
+                                <span id="ann-pv-btn" class="block w-full sm:w-auto text-center glossy-btn text-white px-7 py-3 rounded-full font-bold text-sm border border-white/30">สมัครเลย</span>
+                            </div>
+                        </div>
+
+                        <div id="ann-pv-photo-wrap" class="hidden relative z-10 shrink-0 w-full sm:w-[40%] min-h-[200px] overflow-hidden">
+                            <div id="ann-pv-photo-bg" class="bg-blur-fill"></div>
+                            <span class="pointer-events-none absolute inset-y-0 left-0 w-16 z-20 bg-gradient-to-r from-gray-900 to-transparent hidden sm:block"></span>
+                            <div class="absolute inset-0 flex items-center justify-center p-4">
+                                <img id="ann-pv-photo" src="" alt="ตัวอย่างภาพที่แนบ" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl ring-1 ring-white/15">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 rounded-2xl bg-white/70 border border-gray-200 px-5 py-4">
+                        <p class="text-xs font-bold text-gray-700 mb-1.5 flex items-center gap-1.5"><i class="ph-fill ph-lightbulb text-amber-500"></i> ทิป</p>
+                        <p class="text-xs text-gray-600 leading-relaxed">หน้าเว็บอัปเดตแบบเรียลไทม์ทันทีที่กดบันทึก ไม่ต้องรีเฟรช และถ้าตั้ง “หยุดแสดง” ไว้ แบนเนอร์จะหายไปเองเมื่อถึงเวลา</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== TAB: POSTS ========== -->
+        <section data-panel="posts" class="hidden grid grid-cols-1 lg:grid-cols-5 gap-6">
+            <div class="lg:col-span-2 liquid-glass rounded-2xl p-6 self-start">
+                <h2 class="font-bold text-gray-900 mb-5 flex items-center gap-2">
+                    <i class="ph-fill ph-instagram-logo text-[#E1306C] text-xl"></i> <span id="post-form-title">เพิ่มอัปเดต &amp; IG</span>
+                </h2>
+                <form id="post-form" class="space-y-4">
+                    <input type="hidden" id="post-id">
+                    <div>
+                        <label class="field-label" for="post-title">แคปชัน / หัวข้อโพสต์</label>
+                        <textarea id="post-title" required class="field resize-none" rows="3" placeholder="ใส่แคปชันเหมือนใน IG..."></textarea>
+                    </div>
+                    <div>
+                        <label class="field-label" for="post-images">URL รูปภาพ <span class="text-red-500">*</span> <span class="text-apple-gray font-normal">(บรรทัดละ 1 ลิงก์)</span></label>
+                        <textarea id="post-images" required class="field resize-y font-mono text-xs leading-relaxed" rows="4" placeholder="https://.../1.jpg&#10;https://.../2.jpg&#10;https://.../3.jpg"></textarea>
+                        <p class="text-[10px] text-apple-gray mt-1">ใส่หลายรูปได้ หน้าเว็บจะแสดงเป็นสไลด์เลื่อนเหมือนอัลบั้มใน IG · รูปแรกคือรูปหลัก · พบ <span id="post-img-count" class="font-bold">0</span> รูป</p>
+                    </div>
+                    <div id="post-image-preview" class="hidden grid grid-cols-5 gap-1.5"></div>
+                    <div>
+                        <label class="field-label" for="post-ig-url">ลิงก์โพสต์ Instagram จริง <span class="text-apple-gray font-normal">(ถ้ามี)</span></label>
+                        <input type="url" id="post-ig-url" class="field" placeholder="https://www.instagram.com/p/...">
+                    </div>
+                    <div>
+                        <label class="field-label" for="post-ig-likes">ยอดไลก์จาก Instagram</label>
+                        <div class="flex items-center gap-2">
+                            <span class="w-9 h-9 shrink-0 rounded-lg bg-gradient-to-tr from-yellow-400 via-[#fd1d1d] to-fuchsia-600 text-white flex items-center justify-center">
+                                <i class="ph-fill ph-heart"></i>
+                            </span>
+                            <input type="number" id="post-ig-likes" min="0" step="1" value="0" class="field" placeholder="0">
+                        </div>
+                        <p class="text-[10px] text-apple-gray mt-1">หน้าเว็บจะแสดง <b>ยอดนี้ + ไลก์ที่กดในเว็บ</b> รวมกัน · อัปเดตเลขนี้เองเป็นระยะเพื่อให้ตรงกับ IG</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="submit" id="submit-post-btn" class="btn btn-primary flex-1 py-3">
+                            <i class="ph-bold ph-plus-circle"></i> <span>เพิ่มโพสต์ใหม่</span>
+                        </button>
+                        <button type="button" id="post-cancel" class="hidden btn btn-ghost px-4 py-3">ยกเลิก</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="lg:col-span-3 liquid-glass rounded-2xl p-6 flex flex-col">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                    <h2 class="font-bold text-gray-900 flex items-center gap-2 shrink-0">
+                        <i class="ph-fill ph-list-dashes text-gray-500 text-xl"></i> รายการโพสต์
+                    </h2>
+                    <div class="relative flex-1 max-w-xs">
+                        <i class="ph-bold ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input type="search" id="post-search" class="field pl-9 py-2" placeholder="ค้นหาแคปชัน...">
+                    </div>
+                </div>
+                <div class="scroll-area flex-1 overflow-y-auto pr-2 space-y-3 max-h-[70vh]" id="posts-list">
+                    <div class="h-20 rounded-xl skeleton"></div>
+                    <div class="h-20 rounded-xl skeleton"></div>
+                    <div class="h-20 rounded-xl skeleton"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== TAB: ALBUMS ========== -->
+        <section data-panel="albums" class="hidden grid grid-cols-1 lg:grid-cols-5 gap-6">
+            <div class="lg:col-span-2 liquid-glass rounded-2xl p-6 self-start">
+                <h2 class="font-bold text-gray-900 mb-5 flex items-center gap-2">
+                    <i class="ph-fill ph-images-square text-faculty text-xl"></i> <span id="album-form-title">สร้างอัลบั้มใหม่</span>
+                </h2>
+                <form id="album-form" class="space-y-4">
+                    <input type="hidden" id="album-id">
+                    <div>
+                        <label class="field-label" for="album-title">ชื่ออัลบั้ม <span class="text-red-500">*</span></label>
+                        <input type="text" id="album-title" required class="field" placeholder="เช่น งานพระราชทานปริญญาบัตร สจล.">
+                    </div>
+                    <div>
+                        <label class="field-label" for="album-desc">คำอธิบายอัลบั้ม</label>
+                        <textarea id="album-desc" class="field resize-none" rows="2" placeholder="บรรยายสั้น ๆ เกี่ยวกับงานนี้"></textarea>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="field-label" for="album-date">วันที่จัดงาน <span class="text-apple-gray font-normal">(ข้อความ)</span></label>
+                            <input type="text" id="album-date" class="field" placeholder="เช่น ต.ค. 2568">
+                        </div>
+                        <div>
+                            <label class="field-label" for="album-nas">ลิงก์ NAS ของอัลบั้ม</label>
+                            <input type="url" id="album-nas" class="field" placeholder="https://...">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="field-label" for="album-images">URL รูปภาพ <span class="text-red-500">*</span> <span class="text-apple-gray font-normal">(บรรทัดละ 1 ลิงก์)</span></label>
+                        <textarea id="album-images" required class="field resize-y font-mono text-xs leading-relaxed" rows="7" placeholder="https://.../1.jpg&#10;https://.../2.jpg&#10;https://.../3.jpg"></textarea>
+                        <p class="text-[10px] text-apple-gray mt-1">รูปแรกจะถูกใช้เป็นปกอัลบั้ม · พบ <span id="album-img-count" class="font-bold">0</span> รูป</p>
+                    </div>
+
+                    <div id="album-img-preview" class="hidden grid grid-cols-5 gap-1.5"></div>
+
+                    <div class="flex gap-2">
+                        <button type="submit" id="submit-album-btn" class="btn btn-primary flex-1 py-3">
+                            <i class="ph-bold ph-plus-circle"></i> <span>สร้างอัลบั้ม</span>
+                        </button>
+                        <button type="button" id="album-cancel" class="hidden btn btn-ghost px-4 py-3">ยกเลิก</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="lg:col-span-3 liquid-glass rounded-2xl p-6 flex flex-col">
+                <h2 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <i class="ph-fill ph-folders text-gray-500 text-xl"></i> อัลบั้มทั้งหมด
+                </h2>
+                <div class="mb-4 rounded-xl bg-blue-50 border border-blue-100 px-4 py-3 text-xs text-blue-800 font-medium leading-relaxed">
+                    <i class="ph-fill ph-info"></i> ถ้ายังไม่มีอัลบั้มในระบบ หน้าเว็บจะแสดง “อัลบั้มตัวอย่าง” ที่ฝังไว้ในโค้ดแทน — สร้างอัลบั้มแรกเมื่อไหร่ ระบบจะสลับมาใช้ข้อมูลจริงทันที
+                </div>
+                <div class="scroll-area flex-1 overflow-y-auto pr-2 space-y-3 max-h-[65vh]" id="albums-list">
+                    <div class="h-24 rounded-xl skeleton"></div>
+                    <div class="h-24 rounded-xl skeleton"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== TAB: BOARD ========== -->
+        <section data-panel="board" class="hidden grid grid-cols-1 lg:grid-cols-5 gap-6">
+
+            <!-- ========== ผังลากวาง ========== -->
+            <div class="lg:col-span-5 liquid-glass rounded-2xl p-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <div>
+                        <h2 class="font-bold text-gray-900 flex items-center gap-2">
+                            <i class="ph-fill ph-graph text-faculty text-xl"></i> ผังโครงสร้าง (ลากวางได้)
+                        </h2>
+                        <p class="text-xs text-apple-gray mt-1 leading-relaxed">
+                            ลากกล่องเพื่อย้ายตำแหน่ง · ลากจากจุดวงกลมใต้กล่องไปปล่อยบนอีกกล่องเพื่อกำหนดสายบังคับบัญชา · เส้นเชื่อมขยับตามอัตโนมัติ
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="ed-status" class="text-[11px] font-semibold text-apple-gray"></span>
+                        <select id="ed-frame-level" class="field w-auto py-2 text-xs" title="เลือกยศเพื่อคลุมกรอบ">
+                            <option value="">— คลุมกรอบตามยศ —</option>
+                        </select>
+                        <button type="button" id="ed-frame-clear" class="btn btn-ghost px-3 py-2 text-xs">
+                            <i class="ph-bold ph-x"></i> ล้างกรอบ
+                        </button>
+                        <button type="button" id="ed-auto" class="btn btn-ghost px-3 py-2 text-xs" title="ล้างพิกัดที่ลากไว้ กลับไปใช้ผังอัตโนมัติ">
+                            <i class="ph-bold ph-magic-wand"></i> จัดผังอัตโนมัติ
+                        </button>
+                    </div>
+                </div>
+
+                <details id="ed-frame-picker" class="mb-3 rounded-xl border border-gray-200 bg-white/70">
+                    <summary class="cursor-pointer list-none px-4 py-2.5 text-xs font-bold text-gray-700 flex items-center gap-2">
+                        <i class="ph-bold ph-caret-right transition-transform"></i>
+                        เลือกคนที่จะคลุมกรอบเอง <span id="ed-frame-count" class="text-apple-gray font-medium">(ยังไม่เลือก)</span>
+                    </summary>
+                    <div class="px-4 pb-3 pt-1">
+                        <p class="text-[10px] text-apple-gray mb-2">ติ๊กเลือกได้อิสระ ไม่จำกัดว่าต้องยศเดียวกัน · เลือกจากช่องยศด้านบนเพื่อติ๊กทั้งกลุ่มทีเดียว</p>
+                        <div id="ed-frame-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-1.5 max-h-40 overflow-y-auto scroll-area"></div>
+                    </div>
+                </details>
+
+                <div id="ed-viewport" class="ed-viewport border border-gray-200 rounded-xl">
+                    <div id="ed-stage" class="ed-stage">
+                        <svg id="ed-edges" class="ed-edges" aria-hidden="true"></svg>
+                        <div id="ed-nodes"></div>
+                    </div>
+                </div>
+                <div id="ed-empty" class="hidden text-center text-sm text-apple-gray py-10 font-medium">ยังไม่มีสมาชิกบอร์ด — เพิ่มด้านล่างก่อน</div>
+            </div>
+
+            <div class="lg:col-span-2 liquid-glass rounded-2xl p-6 self-start">
+                <h2 class="font-bold text-gray-900 mb-1.5 flex items-center gap-2">
+                    <i class="ph-fill ph-users-three text-faculty text-xl"></i> <span id="board-form-title">เพิ่มสมาชิกบอร์ด</span>
+                </h2>
+                <p class="text-xs text-apple-gray mb-5 leading-relaxed">ยศกำหนดเองได้ไม่จำกัด · <b>ลำดับชั้น</b> ตัวเลขน้อย = ตำแหน่งสูงกว่า (เช่น ประธาน = 1, รองประธาน = 2, หัวหน้าฝ่าย = 3)</p>
+
+                <form id="board-form" class="space-y-4">
+                    <input type="hidden" id="board-id">
+
+                    <div>
+                        <label class="field-label" for="board-name">ชื่อ-นามสกุล <span class="text-red-500">*</span></label>
+                        <input type="text" id="board-name" required class="field" placeholder="เช่น สมชาย ใจดี">
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="board-parent">ขึ้นตรงกับ <span class="text-apple-gray font-normal">(หัวหน้าโดยตรง)</span></label>
+                        <select id="board-parent" class="field">
+                            <option value="">— ไม่มี (อยู่บนสุดของผัง) —</option>
+                        </select>
+                        <p class="text-[10px] text-apple-gray mt-1">ผังบนหน้าเว็บลากเส้นจากหัวหน้าลงมาหาคนนี้ เช่น เลขาฝ่าย PR ขึ้นตรงกับ รองประธานฝ่าย PR</p>
+                    </div>
+
+                    <label class="flex items-start gap-3 bg-gray-50 p-3.5 rounded-xl border border-gray-200 cursor-pointer">
+                        <input type="checkbox" id="board-footer" class="w-4 h-4 mt-0.5 accent-gray-900 rounded">
+                        <span class="text-sm font-semibold text-gray-700 leading-snug">
+                            แสดงเป็นกล่องท้ายสุด
+                            <span class="block text-[10px] font-medium text-apple-gray mt-0.5">ใช้กับกล่องรวมอย่าง “สมาชิกชุมนุม IE-Photo” จะวางไว้ล่างสุดของผัง</span>
+                        </span>
+                    </label>
+
+                    <div>
+                        <label class="field-label" for="board-photo">URL รูปปก</label>
+                        <input type="url" id="board-photo" class="field" placeholder="https://...">
+                    </div>
+                    <div id="board-photo-preview" class="hidden">
+                        <div class="w-24 h-24 rounded-xl overflow-hidden border border-gray-200 bg-gray-100">
+                            <img src="" alt="ตัวอย่างรูปปก" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                    <!-- ยศ (หลายอันได้) -->
+                    <div class="rounded-xl border border-gray-200 bg-white/60 p-3.5">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="text-xs font-bold text-gray-700"><i class="ph-fill ph-crown-simple text-faculty"></i> ยศ / ตำแหน่ง</span>
+                            <button type="button" id="board-add-rank" class="btn btn-ghost px-2.5 py-1 text-[11px]">
+                                <i class="ph-bold ph-plus"></i> เพิ่มยศ
+                            </button>
+                        </div>
+                        <div id="board-ranks" class="space-y-2"></div>
+                        <p class="text-[10px] text-apple-gray mt-2">ยศแรกสุด (ลำดับชั้นน้อยสุด) ถือเป็นยศหลักที่ใช้จัดชั้นบนหน้าเว็บ</p>
+                    </div>
+
+                    <!-- ลิงก์ประจำตำแหน่ง -->
+                    <div class="rounded-xl border border-gray-200 bg-white/60 p-3.5">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="text-xs font-bold text-gray-700"><i class="ph-fill ph-link-simple text-faculty"></i> ลิงก์ประจำตำแหน่ง</span>
+                            <button type="button" id="board-add-link" class="btn btn-ghost px-2.5 py-1 text-[11px]">
+                                <i class="ph-bold ph-plus"></i> เพิ่มลิงก์
+                            </button>
+                        </div>
+                        <div id="board-links" class="space-y-2"></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="field-label" for="board-order">ลำดับในชั้นเดียวกัน</label>
+                            <input type="number" id="board-order" class="field" value="0" step="1">
+                        </div>
+                        <div>
+                            <label class="field-label" for="board-note">คำอธิบายสั้น</label>
+                            <input type="text" id="board-note" class="field" placeholder="เช่น ดูแลงานถ่ายภาพนิ่ง">
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button type="submit" id="submit-board-btn" class="btn btn-primary flex-1 py-3">
+                            <i class="ph-bold ph-plus-circle"></i> <span>เพิ่มสมาชิก</span>
+                        </button>
+                        <button type="button" id="board-cancel" class="hidden btn btn-ghost px-4 py-3">ยกเลิก</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="lg:col-span-3 liquid-glass rounded-2xl p-6 flex flex-col">
+                <h2 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <i class="ph-fill ph-tree-structure text-gray-500 text-xl"></i> โครงสร้างบอร์ดบริหาร
+                </h2>
+                <div class="mb-4 rounded-xl bg-blue-50 border border-blue-100 px-4 py-3 text-xs text-blue-800 font-medium leading-relaxed">
+                    <i class="ph-fill ph-info"></i> หน้าเว็บจัดชั้นให้อัตโนมัติจากตัวเลขลำดับชั้น ไม่ต้องเรียงเอง — คนที่ลำดับชั้นเท่ากันจะอยู่แถวเดียวกัน เรียงตามช่อง “ลำดับในชั้นเดียวกัน”
+                </div>
+                <div class="scroll-area flex-1 overflow-y-auto pr-2 space-y-4 max-h-[65vh]" id="board-list">
+                    <div class="h-20 rounded-xl skeleton"></div>
+                    <div class="h-20 rounded-xl skeleton"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== TAB: VIDEOS ========== -->
+        <section data-panel="videos" class="hidden grid grid-cols-1 lg:grid-cols-5 gap-6">
+            <div class="lg:col-span-2 liquid-glass rounded-2xl p-6 self-start">
+                <h2 class="font-bold text-gray-900 mb-1.5 flex items-center gap-2">
+                    <i class="ph-fill ph-film-slate text-faculty text-xl"></i> <span id="video-form-title">เพิ่มผลงานวิดีโอ</span>
+                </h2>
+                <p class="text-xs text-apple-gray mb-5 leading-relaxed">ใส่ลิงก์ YouTube/Facebook/TikTok ก็ได้ · ถ้าเป็น YouTube ระบบดึงภาพปกให้อัตโนมัติ</p>
+
+                <form id="video-form" class="space-y-4">
+                    <input type="hidden" id="video-id">
+
+                    <div>
+                        <label class="field-label" for="video-title">ชื่อผลงาน <span class="text-red-500">*</span></label>
+                        <input type="text" id="video-title" required class="field" placeholder="เช่น หนังสั้น: เส้นทางกลับบ้าน">
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="video-url">ลิงก์วิดีโอ <span class="text-red-500">*</span></label>
+                        <input type="url" id="video-url" required class="field" placeholder="https://www.youtube.com/watch?v=...">
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="video-desc">คำอธิบาย</label>
+                        <textarea id="video-desc" class="field resize-none" rows="3" maxlength="300" placeholder="เล่าสั้น ๆ ว่าเป็นงานอะไร ถ่ายให้ใคร"></textarea>
+                        <p class="text-[10px] text-apple-gray mt-1"><span id="video-desc-count">0</span>/300 ตัวอักษร</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="field-label" for="video-duration">ความยาว</label>
+                            <input type="text" id="video-duration" class="field" placeholder="เช่น 5:32">
+                        </div>
+                        <div>
+                            <label class="field-label" for="video-order">ลำดับการแสดง</label>
+                            <input type="number" id="video-order" class="field" value="0" step="1">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="video-cover">URL ภาพปก <span class="text-apple-gray font-normal">(เว้นว่าง = ใช้ปกจาก YouTube)</span></label>
+                        <input type="url" id="video-cover" class="field" placeholder="https://...">
+                    </div>
+
+                    <div id="video-cover-preview" class="hidden rounded-xl overflow-hidden border border-gray-200 bg-gray-900 aspect-video">
+                        <img src="" alt="ตัวอย่างภาพปก" class="w-full h-full object-cover">
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button type="submit" id="submit-video-btn" class="btn btn-primary flex-1 py-3">
+                            <i class="ph-bold ph-plus-circle"></i> <span>เพิ่มผลงาน</span>
+                        </button>
+                        <button type="button" id="video-cancel" class="hidden btn btn-ghost px-4 py-3">ยกเลิก</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="lg:col-span-3 liquid-glass rounded-2xl p-6 flex flex-col">
+                <h2 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <i class="ph-fill ph-list-dashes text-gray-500 text-xl"></i> ผลงานทั้งหมด
+                </h2>
+                <div class="scroll-area flex-1 overflow-y-auto pr-2 space-y-3 max-h-[70vh]" id="videos-list">
+                    <div class="h-20 rounded-xl skeleton"></div>
+                    <div class="h-20 rounded-xl skeleton"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== TAB: ปฏิทินงานชุมนุม ========== -->
+        <section data-panel="events" class="hidden grid grid-cols-1 lg:grid-cols-5 gap-6">
+            <div class="lg:col-span-2 liquid-glass rounded-2xl p-6 self-start">
+                <h2 class="font-bold text-gray-900 mb-1.5 flex items-center gap-2">
+                    <i class="ph-fill ph-calendar-dots text-faculty text-xl"></i> <span id="event-form-title">เพิ่มงานลงปฏิทิน</span>
+                </h2>
+                <p class="text-xs text-apple-gray mb-5 leading-relaxed">
+                    งานจะขึ้นบนหน้าเว็บทันที · ประเภทงานคุมสีและไอคอนในปฏิทิน · เว้นเวลาไว้ = งานตลอดวัน
+                </p>
+
+                <form id="event-form" class="space-y-4">
+                    <input type="hidden" id="event-id">
+
+                    <div>
+                        <label class="field-label" for="event-title">ชื่องาน <span class="text-red-500">*</span></label>
+                        <input type="text" id="event-title" required maxlength="200" class="field" placeholder="เช่น ถ่ายภาพรับปริญญา คณะครุศาสตร์ฯ">
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="event-category">ประเภทงาน</label>
+                        <select id="event-category" class="field">
+                            <option value="shoot">ถ่ายภาพ</option>
+                            <option value="video">วิดีโอ</option>
+                            <option value="live">ไลฟ์สตรีม</option>
+                            <option value="meeting">ประชุม</option>
+                            <option value="workshop">อบรม</option>
+                            <option value="studio">สตูดิโอ</option>
+                            <option value="deadline">กำหนดส่ง</option>
+                            <option value="other">อื่น ๆ</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="field-label" for="event-date">วันเริ่ม <span class="text-red-500">*</span></label>
+                            <input type="date" id="event-date" required class="field">
+                        </div>
+                        <div>
+                            <label class="field-label" for="event-end-date">วันสิ้นสุด <span class="text-apple-gray font-normal">(เว้นว่าง = วันเดียว)</span></label>
+                            <input type="date" id="event-end-date" class="field">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="field-label" for="event-start-time">เวลาเริ่ม</label>
+                            <input type="time" id="event-start-time" class="field">
+                        </div>
+                        <div>
+                            <label class="field-label" for="event-end-time">เวลาสิ้นสุด</label>
+                            <input type="time" id="event-end-time" class="field">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="event-place">สถานที่</label>
+                        <input type="text" id="event-place" maxlength="200" class="field" placeholder="เช่น หอประชุมเจ้าพระยาสุรวงษ์ฯ">
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="event-desc">รายละเอียด</label>
+                        <textarea id="event-desc" class="field resize-none" rows="3" maxlength="1000" placeholder="ใครต้องมาบ้าง เตรียมอะไร นัดรวมพลกี่โมง"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="event-link">ลิงก์เพิ่มเติม <span class="text-apple-gray font-normal">(ฟอร์มลงทะเบียน ฯลฯ)</span></label>
+                        <input type="url" id="event-link" class="field" placeholder="https://...">
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button type="submit" id="submit-event-btn" class="btn btn-primary flex-1 py-3">
+                            <i class="ph-bold ph-plus-circle"></i> <span>เพิ่มงาน</span>
+                        </button>
+                        <button type="button" id="event-cancel" class="hidden btn btn-ghost px-4 py-3">ยกเลิก</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="lg:col-span-3 liquid-glass rounded-2xl p-6 flex flex-col">
+                <div class="flex items-center justify-between mb-4 gap-3 flex-wrap">
+                    <h2 class="font-bold text-gray-900 flex items-center gap-2">
+                        <i class="ph-fill ph-list-dashes text-gray-500 text-xl"></i> งานทั้งหมด
+                    </h2>
+                    <label class="flex items-center gap-2 text-xs font-bold text-gray-600 cursor-pointer">
+                        <input type="checkbox" id="event-show-past" class="w-4 h-4 accent-faculty rounded">
+                        แสดงงานที่ผ่านมาแล้ว
+                    </label>
+                </div>
+                <div class="scroll-area flex-1 overflow-y-auto pr-2 space-y-3 max-h-[70vh]" id="events-list">
+                    <div class="h-20 rounded-xl skeleton"></div>
+                    <div class="h-20 rounded-xl skeleton"></div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<!-- ==================== CONFIRM MODAL ==================== -->
+<div id="confirm-modal" class="hidden fixed inset-0 z-[120] items-center justify-center px-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6">
+        <div class="w-12 h-12 rounded-full bg-red-50 text-red-600 flex items-center justify-center mb-4">
+            <i class="ph-fill ph-warning text-2xl"></i>
+        </div>
+        <h3 id="confirm-title" class="font-bold text-gray-900 text-lg mb-1.5"></h3>
+        <p id="confirm-message" class="text-sm text-gray-600 leading-relaxed mb-6"></p>
+        <div class="flex gap-2">
+            <button type="button" id="confirm-cancel" class="btn btn-ghost flex-1 py-2.5">ยกเลิก</button>
+            <button type="button" id="confirm-ok" class="btn btn-danger flex-1 py-2.5">ยืนยัน</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== TOAST ==================== -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[130] opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+    <div class="liquid-glass-dark rounded-full px-5 py-3 text-sm font-semibold shadow-2xl flex items-center gap-2">
+        <i id="toast-icon" class="ph-fill ph-info text-lg"></i><span id="toast-msg"></span>
+    </div>
+</div>
+
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+        getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+        getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, getDoc, setDoc,
+        serverTimestamp, Timestamp, onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCAeA8wcLYxPDQ1WvVpjGznOwKTKPdE2wE",
+        authDomain: "ie-photo-kmitl.firebaseapp.com",
+        projectId: "ie-photo-kmitl",
+        storageBucket: "ie-photo-kmitl.firebasestorage.app",
+        messagingSenderId: "329182716559",
+        appId: "1:329182716559:web:e79f660aecdb810caec6fa",
+        measurementId: "G-L2BXZCV4G8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    const isPreview = typeof __app_id !== 'undefined';
+    const appId = isPreview ? __app_id : 'ie-photo';
+    const base = isPreview ? `artifacts/${appId}/public/data` : null;
+    const postsPath    = base ? `${base}/posts`    : 'posts';
+    const albumsPath   = base ? `${base}/albums`   : 'albums';
+    const boardPath    = base ? `${base}/board`    : 'board';
+    const videosPath   = base ? `${base}/videos`   : 'videos';
+    const eventsPath   = base ? `${base}/events`   : 'events';
+    const settingsPath = base ? `${base}/settings` : 'settings';
+
+    let currentUser = null;
+    let unsubscribers = [];
+
+    /* ============================ Utilities ============================ */
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+    const safeUrl = (u) => {
+        const s = String(u == null ? '' : u).trim();
+        return /^(https?:\/\/|\/)/i.test(s) ? s : '';
+    };
+
+    let toastTimer;
+    function toast(msg, type) {
+        $('toast-msg').textContent = msg;
+        $('toast-icon').className = type === 'error'
+            ? 'ph-fill ph-warning-circle text-lg text-red-400'
+            : type === 'success'
+            ? 'ph-fill ph-check-circle text-lg text-emerald-400'
+            : 'ph-fill ph-info text-lg text-blue-300';
+        const box = $('toast');
+        box.classList.remove('opacity-0', 'translate-y-3');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.add('opacity-0', 'translate-y-3'), 3200);
+    }
+
+    function askConfirm(title, message) {
+        return new Promise((resolve) => {
+            const modal = $('confirm-modal');
+            $('confirm-title').textContent = title;
+            $('confirm-message').textContent = message;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const done = (result) => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                $('confirm-ok').removeEventListener('click', onOk);
+                $('confirm-cancel').removeEventListener('click', onCancel);
+                resolve(result);
+            };
+            const onOk = () => done(true);
+            const onCancel = () => done(false);
+            $('confirm-ok').addEventListener('click', onOk);
+            $('confirm-cancel').addEventListener('click', onCancel);
+        });
+    }
+
+    const tsToInput = (ts) => {
+        if (!ts) return '';
+        const d = typeof ts.toDate === 'function' ? ts.toDate() : new Date(ts);
+        if (isNaN(d)) return '';
+        return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    };
+    const inputToTs = (v) => {
+        if (!v) return null;
+        const d = new Date(v);
+        return isNaN(d) ? null : Timestamp.fromDate(d);
+    };
+    const toMillis = (t) => (t && typeof t.toMillis === 'function') ? t.toMillis() : 0;
+
+    /* ปุ่มบันทึกถูกแทน innerHTML ด้วยสปินเนอร์ระหว่างบันทึก ทำให้ <span> ข้างในหายไป
+       ห้ามใช้ querySelector('span') กับปุ่มพวกนี้ (จะได้ null แล้ว throw) — เขียนทั้งก้อนใหม่แทน */
+    function setBtnLabel(id, icon, text) {
+        const el = $(id);
+        if (el) el.innerHTML = `<i class="ph-bold ${icon}"></i> <span>${esc(text)}</span>`;
+    }
+
+    function handleWriteError(err) {
+        console.error(err);
+        if (err && err.code === 'permission-denied') {
+            $('perm-warning').classList.remove('hidden');
+            toast('ไม่มีสิทธิ์เขียนข้อมูล — ตรวจสอบ collection admins และ firestore.rules', 'error');
+        } else {
+            toast('เกิดข้อผิดพลาด: ' + (err?.message || err), 'error');
+        }
+    }
+
+    /* ============================ Auth ============================ */
+    const loginScreen = $('login-screen');
+    const dashboard = $('dashboard');
+
+    $('toggle-password').addEventListener('click', () => {
+        const input = $('login-password');
+        const icon = $('toggle-password').querySelector('i');
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        icon.className = show ? 'ph ph-eye-slash text-lg' : 'ph ph-eye text-lg';
+    });
+
+    const AUTH_ERRORS = {
+        'auth/invalid-email': 'รูปแบบอีเมลไม่ถูกต้อง',
+        'auth/user-disabled': 'บัญชีนี้ถูกระงับการใช้งาน',
+        'auth/user-not-found': 'ไม่พบบัญชีนี้ในระบบ',
+        'auth/wrong-password': 'รหัสผ่านไม่ถูกต้อง',
+        'auth/invalid-credential': 'อีเมลหรือรหัสผ่านไม่ถูกต้อง',
+        'auth/too-many-requests': 'พยายามเข้าสู่ระบบบ่อยเกินไป กรุณารอสักครู่แล้วลองใหม่',
+        'auth/network-request-failed': 'เชื่อมต่อเครือข่ายไม่สำเร็จ',
+        'auth/operation-not-allowed': 'ยังไม่ได้เปิดใช้งาน Email/Password ใน Firebase Console → Authentication → Sign-in method'
+    };
+
+    // กรอกแค่รหัสนักศึกษา (เช่น 68030263) แล้วเติมโดเมนให้เอง
+    const EMAIL_DOMAIN = '@kmitl.ac.th';
+    const resolveEmail = (raw) => {
+        const v = String(raw || '').trim();
+        if (!v) return '';
+        return v.includes('@') ? v : v + EMAIL_DOMAIN;
+    };
+
+    // ซ่อนป้ายโดเมนเมื่อผู้ใช้พิมพ์อีเมลเต็มเอง
+    $('login-email').addEventListener('input', () => {
+        $('login-domain').classList.toggle('hidden', $('login-email').value.includes('@'));
+    });
+
+    $('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = $('login-btn');
+        const errBox = $('login-error');
+        errBox.classList.add('hidden');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="ph-bold ph-circle-notch animate-spin"></i> กำลังเข้าสู่ระบบ...';
+        try {
+            await setPersistence(auth, browserLocalPersistence);
+            await signInWithEmailAndPassword(auth, resolveEmail($('login-email').value), $('login-password').value);
+        } catch (err) {
+            errBox.textContent = AUTH_ERRORS[err.code] || ('เข้าสู่ระบบไม่สำเร็จ: ' + err.message);
+            errBox.classList.remove('hidden');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="ph-bold ph-sign-in"></i> เข้าสู่ระบบ';
+        }
+    });
+
+    $('logout-btn').addEventListener('click', async () => {
+        if (!(await askConfirm('ออกจากระบบ', 'ต้องการออกจากระบบผู้ดูแลใช่หรือไม่?'))) return;
+        await signOut(auth);
+    });
+
+    async function copyUid() {
+        if (!currentUser) return;
+        try {
+            await navigator.clipboard.writeText(currentUser.uid);
+            toast('คัดลอก UID แล้ว — เอาไปวางในช่อง Document ID', 'success');
+        } catch (_) {
+            window.prompt('คัดลอกข้อความนี้ไปวางในช่อง Document ID ของ collection admins:', currentUser.uid);
+        }
+    }
+    $('copy-uid').addEventListener('click', copyUid);
+    $('perm-copy').addEventListener('click', copyUid);
+
+    onAuthStateChanged(auth, async (user) => {
+        // ไม่ยอมรับบัญชี Anonymous สำหรับหน้าแอดมิน
+        if (!user || user.isAnonymous) {
+            currentUser = null;
+            unsubscribers.forEach((fn) => { try { fn(); } catch (_) {} });
+            unsubscribers = [];
+            loginScreen.classList.remove('hidden');
+            dashboard.classList.add('hidden');
+            if (user && user.isAnonymous) signOut(auth);
+            return;
+        }
+
+        currentUser = user;
+        loginScreen.classList.add('hidden');
+        dashboard.classList.remove('hidden');
+        $('auth-status').innerHTML =
+            `<span class="text-green-600 font-semibold"><i class="ph-fill ph-check-circle"></i> ${esc(user.email || 'ผู้ดูแลระบบ')}</span>
+             <span class="text-gray-400">· UID ${esc(user.uid.substring(0, 8))}…</span>`;
+
+        // เช็คสิทธิ์แอดมิน (ไม่บล็อก UI — แค่เตือน)
+        $('perm-uid').textContent = user.uid;
+        try {
+            const adminDoc = await getDoc(doc(db, 'admins', user.uid));
+            $('perm-warning').classList.toggle('hidden', adminDoc.exists());
+        } catch (_) {
+            // อ่าน admins ไม่ได้ = ยังไม่ได้ deploy rules ใหม่ ปล่อยผ่าน
+        }
+
+        loadSettings();
+        loadTicker();
+        watchPosts();
+        watchAlbums();
+        watchBoard();
+        watchVideos();
+        watchEvents();
+    });
+
+    /* ============================ Tabs ============================ */
+    document.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-tab]').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('[data-panel]').forEach((p) => {
+                const on = p.dataset.panel === btn.dataset.tab;
+                p.classList.toggle('hidden', !on);
+                p.classList.toggle('grid', on);
+            });
+            // ผังลากวางวัดขนาดจาก offsetLeft/Width ซึ่งเป็น 0 ตอนแท็บถูกซ่อน
+            // ต้องคำนวณใหม่หลังแท็บโผล่จริง ไม่งั้น stage เหลือ 60x60 และเส้นหาย
+            // เรียกตรง ๆ ไม่ผ่าน rAF เพราะบางเบราว์เซอร์ไม่ยิง rAF ตอนแท็บไม่ได้โฟกัส
+            if (btn.dataset.tab === 'board') { relayoutEditor(); setTimeout(relayoutEditor, 120); }
+        });
+    });
+
+    /* ==================================================================
+       ประกาศด่วน
+    ================================================================== */
+    const ANN_VARIANTS = {
+        urgent:  { label: 'ประกาศด่วน / URGENT', badge: 'bg-red-500',     btn: 'glossy-btn--red',   hl: '#fef08a' },
+        news:    { label: 'ข่าวสาร / NEWS',      badge: 'bg-blue-500',    btn: '',                  hl: '#bfdbfe' },
+        recruit: { label: 'เปิดรับสมัคร / OPEN', badge: 'bg-emerald-500', btn: 'glossy-btn--green', hl: '#bbf7d0' },
+        event:   { label: 'กิจกรรม / EVENT',     badge: 'bg-purple-500',  btn: '',                  hl: '#e9d5ff' }
+    };
+
+    const annFields = ['ann-active', 'ann-variant', 'ann-badge', 'ann-title', 'ann-desc', 'ann-image', 'ann-btn-text', 'ann-link', 'ann-start', 'ann-end', 'ann-dismissible'];
+    let savedAnnouncement = null;
+
+    function updateAnnPreview() {
+        const active = $('ann-active').checked;
+        $('ann-preview').classList.toggle('hidden', !active);
+        $('ann-preview-off').classList.toggle('hidden', active);
+
+        const v = ANN_VARIANTS[$('ann-variant').value] || ANN_VARIANTS.urgent;
+        $('ann-pv-badge').className = `text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-md uppercase tracking-wider ${v.badge}`;
+        $('ann-pv-badge').textContent = $('ann-badge').value.trim() || v.label;
+
+        $('ann-pv-title').textContent = $('ann-title').value.trim() || 'หัวข้อประกาศ';
+        $('ann-pv-title').style.backgroundColor = v.hl;
+        $('ann-pv-desc').textContent = $('ann-desc').value.trim();
+
+        const link = safeUrl($('ann-link').value);
+        $('ann-pv-btn-wrap').classList.toggle('hidden', !link);
+        $('ann-pv-btn').textContent = $('ann-btn-text').value.trim() || 'ดูรายละเอียด';
+        $('ann-pv-btn').className = `w-full md:w-auto text-center glossy-btn ${v.btn} text-white px-7 py-3.5 rounded-full font-bold text-base border border-white/30`;
+
+        const img = safeUrl($('ann-image').value);
+        $('ann-pv-media').classList.toggle('hidden', !img);
+        $('ann-pv-photo-wrap').classList.toggle('hidden', !img);
+        if (img) {
+            const css = `url("${img.replace(/"/g, '%22')}")`;
+            $('ann-pv-photo').src = img;
+            $('ann-pv-bg').style.backgroundImage = css;
+            $('ann-pv-photo-bg').style.backgroundImage = css;
+        } else {
+            $('ann-pv-photo').removeAttribute('src');
+            $('ann-pv-bg').style.backgroundImage = '';
+            $('ann-pv-photo-bg').style.backgroundImage = '';
+        }
+
+        const end = $('ann-end').value ? new Date($('ann-end').value).getTime() : 0;
+        const showCd = end > Date.now();
+        $('ann-pv-countdown').classList.toggle('hidden', !showCd);
+        $('ann-pv-countdown').classList.toggle('inline-flex', showCd);
+        if (showCd) {
+            const diff = end - Date.now();
+            const d = Math.floor(diff / 86400000);
+            const h = Math.floor(diff / 3600000) % 24;
+            const m = Math.floor(diff / 60000) % 60;
+            $('ann-pv-countdown-text').textContent = d > 0 ? `เหลืออีก ${d} วัน ${h} ชม.` : `เหลืออีก ${h} ชม. ${m} นาที`;
+        }
+
+        $('ann-title-count').textContent = $('ann-title').value.length;
+        $('ann-desc-count').textContent = $('ann-desc').value.length;
+
+        updateAnnStatus();
+    }
+
+    /* บอกให้ชัดว่า "ตอนนี้" แบนเนอร์ขึ้นบนหน้าเว็บจริงหรือไม่ และถ้าไม่ขึ้นเพราะอะไร
+       — เปิดสวิตช์ไว้แต่ตั้งเวลาเริ่มในอนาคต คือเคสที่สับสนที่สุด */
+    function updateAnnStatus() {
+        const box = $('ann-status'), icon = $('ann-status-icon'), text = $('ann-status-text');
+        const now = Date.now();
+        const start = $('ann-start').value ? new Date($('ann-start').value).getTime() : 0;
+        const end = $('ann-end').value ? new Date($('ann-end').value).getTime() : 0;
+        const fmt = (ms) => new Date(ms).toLocaleString('th-TH', { dateStyle: 'long', timeStyle: 'short' });
+        const inDays = (ms) => {
+            const d = Math.ceil((ms - now) / 86400000);
+            return d <= 0 ? 'วันนี้' : `อีก ${d} วัน`;
+        };
+
+        let tone, ic, msg;
+        if (!$('ann-active').checked) {
+            tone = 'bg-gray-100 border border-gray-200 text-gray-600';
+            ic = 'ph-fill ph-eye-slash';
+            msg = 'ปิดอยู่ — แบนเนอร์จะไม่แสดงบนหน้าเว็บ';
+        } else if (start && now < start) {
+            tone = 'bg-amber-50 border border-amber-200 text-amber-800';
+            ic = 'ph-fill ph-clock-countdown';
+            msg = `ยังไม่แสดงบนหน้าเว็บ — ตั้งเวลาเริ่มไว้ ${fmt(start)} (${inDays(start)}) · ถ้าต้องการให้ขึ้นทันที ให้ล้างช่อง “เริ่มแสดง”`;
+        } else if (end && now > end) {
+            tone = 'bg-red-50 border border-red-200 text-red-700';
+            ic = 'ph-fill ph-calendar-x';
+            msg = `หมดเวลาแสดงแล้วเมื่อ ${fmt(end)} — แก้ช่อง “หยุดแสดง” เพื่อให้กลับมาแสดงอีกครั้ง`;
+        } else {
+            tone = 'bg-emerald-50 border border-emerald-200 text-emerald-800';
+            ic = 'ph-fill ph-check-circle';
+            msg = end ? `กำลังแสดงอยู่บนหน้าเว็บ — จะหยุดอัตโนมัติ ${fmt(end)}` : 'กำลังแสดงอยู่บนหน้าเว็บ';
+        }
+
+        box.className = 'mb-4 rounded-xl px-4 py-3 text-xs font-semibold flex items-start gap-2 leading-relaxed ' + tone;
+        icon.className = ic + ' text-base shrink-0 mt-0.5';
+        text.textContent = msg;
+    }
+    annFields.forEach((id) => $(id).addEventListener('input', updateAnnPreview));
+    $('ann-variant').addEventListener('change', updateAnnPreview);
+
+    function fillAnnouncement(data) {
+        $('ann-active').checked = !!data.isActive;
+        $('ann-variant').value = data.variant || 'urgent';
+        $('ann-badge').value = data.badgeText || '';
+        $('ann-title').value = data.title || '';
+        $('ann-desc').value = data.description || '';
+        $('ann-image').value = data.imageUrl || '';
+        $('ann-link').value = data.linkUrl || '';
+        $('ann-btn-text').value = data.buttonText || 'สมัครเลย';
+        $('ann-start').value = tsToInput(data.startAt);
+        $('ann-end').value = tsToInput(data.endAt);
+        $('ann-dismissible').checked = !!data.dismissible;
+        updateAnnPreview();
+    }
+
+    async function loadSettings() {
+        try {
+            const snap = await getDoc(doc(db, settingsPath, 'announcement'));
+            savedAnnouncement = snap.exists() ? snap.data() : {};
+            fillAnnouncement(savedAnnouncement);
+        } catch (err) {
+            console.error('โหลดประกาศไม่สำเร็จ:', err);
+            updateAnnPreview();
+        }
+    }
+
+    $('ann-show-now').addEventListener('click', () => {
+        $('ann-start').value = '';
+        $('ann-active').checked = true;
+        updateAnnPreview();
+        toast('ล้างเวลาเริ่มแล้ว — กด “บันทึกประกาศ” เพื่อให้ขึ้นหน้าเว็บทันที');
+    });
+
+    $('ann-reset').addEventListener('click', () => {
+        fillAnnouncement(savedAnnouncement || {});
+        toast('โหลดค่าที่บันทึกไว้ล่าสุดกลับมาแล้ว');
+    });
+
+    $('announcement-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!currentUser) return;
+
+        const start = inputToTs($('ann-start').value);
+        const end = inputToTs($('ann-end').value);
+        if (start && end && end.toMillis() <= start.toMillis()) {
+            toast('เวลา “หยุดแสดง” ต้องอยู่หลังเวลา “เริ่มแสดง”', 'error');
+            return;
+        }
+
+        const btn = $('save-ann-btn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="ph-bold ph-circle-notch animate-spin"></i> กำลังบันทึก...';
+        try {
+            const payload = {
+                isActive: $('ann-active').checked,
+                variant: $('ann-variant').value,
+                badgeText: $('ann-badge').value.trim(),
+                title: $('ann-title').value.trim(),
+                description: $('ann-desc').value.trim(),
+                imageUrl: $('ann-image').value.trim(),
+                linkUrl: $('ann-link').value.trim(),
+                buttonText: $('ann-btn-text').value.trim() || 'ดูรายละเอียด',
+                startAt: start,
+                endAt: end,
+                dismissible: $('ann-dismissible').checked,
+                updatedAt: serverTimestamp()
+            };
+            await setDoc(doc(db, settingsPath, 'announcement'), payload);
+            savedAnnouncement = payload;
+            toast('บันทึกประกาศเรียบร้อย — หน้าเว็บอัปเดตแล้ว', 'success');
+        } catch (err) {
+            handleWriteError(err);
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="ph-bold ph-floppy-disk"></i> บันทึกประกาศ';
+        }
+    });
+
+    /* ==================================================================
+       แถบข่าววิ่ง (News Ticker) → settings/ticker
+    ================================================================== */
+    function parseTickerItems(text) {
+        return String(text || '').split('\n')
+            .map((line) => line.trim())
+            .filter(Boolean)
+            .map((line) => {
+                const i = line.lastIndexOf('|');
+                if (i === -1) return { text: line, linkUrl: '' };
+                const label = line.slice(0, i).trim();
+                return label ? { text: label, linkUrl: safeUrl(line.slice(i + 1)) } : null;
+            })
+            .filter(Boolean);
+    }
+
+    function updateTickerPreview() {
+        const items = parseTickerItems($('tk-items').value);
+        $('tk-count').textContent = items.length;
+
+        const speed = Number($('tk-speed').value) || 0;
+        $('tk-speed-label').textContent = speed ? speed + ' วิ/รอบ' : 'อัตโนมัติ';
+
+        const on = $('tk-active').checked && items.length > 0;
+        $('tk-preview').classList.toggle('hidden', !on);
+        if (!on) return;
+
+        const one = items.map((it) =>
+            `<span class="ticker-item"><i class="ph-fill ph-caret-double-right ticker-sep"></i>${esc(it.text)}${
+                it.linkUrl ? ' <i class="ph-bold ph-link text-[10px] opacity-60"></i>' : ''}</span>`
+        ).join('');
+        $('tk-pv-track').innerHTML = one + one;   // ซ้ำ 2 ชุดให้วนต่อเนื่องไร้รอยต่อ
+
+        const chars = items.reduce((n, it) => n + it.text.length, 0);
+        $('tk-pv-track').style.setProperty('--ticker-speed',
+            Math.max(14, Math.min(90, speed || Math.round(chars / 3.2))) + 's');
+    }
+    ['tk-active', 'tk-items', 'tk-speed'].forEach((id) => $(id).addEventListener('input', updateTickerPreview));
+
+    async function loadTicker() {
+        try {
+            const snap = await getDoc(doc(db, settingsPath, 'ticker'));
+            const d = snap.exists() ? snap.data() : {};
+            $('tk-active').checked = !!d.isActive;
+            $('tk-speed').value = Number(d.speed) || 0;
+            $('tk-items').value = (Array.isArray(d.items) ? d.items : [])
+                .map((it) => (typeof it === 'string' ? it : (it.linkUrl ? `${it.text} | ${it.linkUrl}` : it.text)))
+                .join('\n');
+        } catch (err) {
+            console.error('โหลดข่าววิ่งไม่สำเร็จ:', err);
+        }
+        updateTickerPreview();
+    }
+
+    $('ticker-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!currentUser) return;
+
+        const items = parseTickerItems($('tk-items').value);
+        if ($('tk-active').checked && !items.length) {
+            toast('ต้องมีข้อความข่าวอย่างน้อย 1 บรรทัดก่อนเปิดใช้งาน', 'error');
+            return;
+        }
+
+        const btn = $('save-tk-btn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="ph-bold ph-circle-notch animate-spin"></i> กำลังบันทึก...';
+        try {
+            await setDoc(doc(db, settingsPath, 'ticker'), {
+                isActive: $('tk-active').checked,
+                items,
+                speed: Number($('tk-speed').value) || 0,
+                updatedAt: serverTimestamp()
+            });
+            toast('บันทึกแถบข่าววิ่งเรียบร้อย — หน้าเว็บอัปเดตแล้ว', 'success');
+        } catch (err) {
+            handleWriteError(err);
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="ph-bold ph-floppy-disk"></i> บันทึกแถบข่าววิ่ง';
+        }
+    });
+
+    /* ==================================================================
+       โพสต์ IG
+    ================================================================== */
+    let allPosts = [];
+
+    function updatePostImagePreview() {
+        const imgs = parseImages($('post-images').value);
+        $('post-img-count').textContent = imgs.length;
+        const box = $('post-image-preview');
+        box.classList.toggle('hidden', !imgs.length);
+        box.innerHTML = imgs.slice(0, 10).map((u, i) => `
+            <div class="relative aspect-square rounded-lg overflow-hidden bg-gray-100 border ${i === 0 ? 'border-faculty ring-2 ring-faculty/30' : 'border-gray-200'}">
+                <img src="${esc(u)}" alt="" class="w-full h-full object-cover">
+                ${i === 0 ? '<span class="absolute bottom-0 inset-x-0 bg-faculty text-white text-[8px] font-bold text-center py-0.5">รูปหลัก</span>' : ''}
+            </div>`).join('') +
+            (imgs.length > 10 ? `<div class="aspect-square rounded-lg bg-gray-100 border border-gray-200 flex items-center justify-center text-[10px] font-bold text-gray-500">+${imgs.length - 10}</div>` : '');
+    }
+    $('post-images').addEventListener('input', updatePostImagePreview);
+
+    function renderPosts() {
+        const list = $('posts-list');
+        const term = $('post-search').value.trim().toLowerCase();
+        const filtered = term ? allPosts.filter((p) => (p.title || '').toLowerCase().includes(term)) : allPosts;
+
+        $('tab-posts-count').textContent = allPosts.length;
+
+        if (!filtered.length) {
+            list.innerHTML = `<div class="text-center text-sm text-apple-gray py-12 font-medium">
+                <i class="ph-duotone ph-tray text-4xl text-gray-300 block mb-2"></i>${term ? 'ไม่พบโพสต์ที่ค้นหา' : 'ยังไม่มีโพสต์'}</div>`;
+            return;
+        }
+
+        list.innerHTML = filtered.map((p) => {
+            const date = p.createdAt ? new Date(toMillis(p.createdAt)).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' }) : 'เพิ่งโพสต์';
+            const imgs = (Array.isArray(p.images) && p.images.length ? p.images : [p.imageUrl]).map(safeUrl).filter(Boolean);
+            const img = imgs[0];
+            const igLikes = Number(p.igLikes) || 0;
+            const webLikes = (p.likes || []).length;
+            return `
+            <div class="bg-white p-3 rounded-xl border border-gray-100 flex items-center gap-4 shadow-sm hover:shadow-md transition-shadow">
+                <div class="relative w-16 h-16 rounded-lg bg-gray-100 overflow-hidden shrink-0">
+                    ${img ? `<img src="${esc(img)}" alt="" class="w-full h-full object-cover">` : `<div class="w-full h-full flex items-center justify-center text-gray-300"><i class="ph-bold ph-image text-xl"></i></div>`}
+                    ${imgs.length > 1 ? `<span class="absolute top-0.5 right-0.5 bg-black/70 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full flex items-center gap-0.5"><i class="ph-fill ph-copy-simple"></i>${imgs.length}</span>` : ''}
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-[11px] text-gray-500 mb-0.5">${esc(date)}</p>
+                    <p class="text-sm font-semibold text-gray-900 line-clamp-2 leading-snug">${esc(p.title || '(ไม่มีแคปชัน)')}</p>
+                    <div class="flex items-center gap-3 mt-1.5">
+                        <span class="text-[11px] text-[#E1306C] font-semibold" title="ยอดรวมที่แสดงบนหน้าเว็บ">
+                            <i class="ph-fill ph-heart"></i> ${(igLikes + webLikes).toLocaleString('th-TH')}
+                        </span>
+                        <span class="text-[11px] text-gray-400 font-medium">IG ${igLikes.toLocaleString('th-TH')} + เว็บ ${webLikes.toLocaleString('th-TH')}</span>
+                        ${safeUrl(p.igUrl) ? `<a href="${esc(safeUrl(p.igUrl))}" target="_blank" rel="noopener" class="text-[11px] text-gray-400 hover:text-[#E1306C] font-semibold"><i class="ph-fill ph-instagram-logo"></i> IG</a>` : ''}
+                    </div>
+                </div>
+                <div class="flex flex-col gap-1.5 shrink-0">
+                    <button type="button" data-edit-post="${esc(p.id)}" title="แก้ไขโพสต์" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-900 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="ph-bold ph-pencil-simple"></i>
+                    </button>
+                    <button type="button" data-del-post="${esc(p.id)}" title="ลบโพสต์" class="w-8 h-8 rounded-full bg-red-50 text-red-500 hover:bg-red-500 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="ph-bold ph-trash"></i>
+                    </button>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    $('post-search').addEventListener('input', renderPosts);
+
+    function watchPosts() {
+        unsubscribers.push(onSnapshot(collection(db, postsPath), (snap) => {
+            const list = [];
+            snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            list.sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+            allPosts = list;
+            renderPosts();
+        }, (err) => {
+            console.error(err);
+            $('posts-list').innerHTML = `<div class="text-center text-sm text-red-500 py-10 font-medium">โหลดโพสต์ไม่สำเร็จ</div>`;
+        }));
+    }
+
+    function resetPostForm() {
+        $('post-form').reset();
+        $('post-id').value = '';
+        updatePostImagePreview();
+        $('post-form-title').textContent = 'เพิ่มอัปเดต & IG';
+        setBtnLabel('submit-post-btn', 'ph-plus-circle', 'เพิ่มโพสต์ใหม่');
+        $('post-cancel').classList.add('hidden');
+    }
+    $('post-cancel').addEventListener('click', resetPostForm);
+
+    $('post-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!currentUser) return;
+
+        const images = parseImages($('post-images').value);
+        if (!images.length) { toast('ต้องมี URL รูปภาพอย่างน้อย 1 รูป (ขึ้นต้นด้วย https://)', 'error'); return; }
+
+        const btn = $('submit-post-btn');
+        const editing = $('post-id').value;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="ph-bold ph-circle-notch animate-spin"></i> กำลังบันทึก...';
+        try {
+            const payload = {
+                title: $('post-title').value.trim(),
+                images,
+                imageUrl: images[0],          // รูปหลัก — เก็บไว้เพื่อความเข้ากันได้กับโพสต์เดิม
+                igUrl: $('post-ig-url').value.trim(),
+                igLikes: Math.max(0, Math.floor(Number($('post-ig-likes').value) || 0))
+            };
+            if (editing) {
+                await updateDoc(doc(db, postsPath, editing), payload);
+                toast('แก้ไขโพสต์เรียบร้อย', 'success');
+            } else {
+                await addDoc(collection(db, postsPath), {
+                    ...payload,
+                    authorId: currentUser.uid,
+                    likes: [],
+                    createdAt: serverTimestamp()
+                });
+                toast('เพิ่มโพสต์ใหม่เรียบร้อย', 'success');
+            }
+            resetPostForm();
+        } catch (err) {
+            handleWriteError(err);
+        } finally {
+            btn.disabled = false;
+            // อ่านสถานะปัจจุบัน ไม่ใช่ค่าตอนเริ่ม — resetPostForm() อาจเคลียร์โหมดแก้ไขไปแล้ว
+            setBtnLabel('submit-post-btn', 'ph-plus-circle', $('post-id').value ? 'บันทึกการแก้ไข' : 'เพิ่มโพสต์ใหม่');
+        }
+    });
+
+    $('posts-list').addEventListener('click', async (e) => {
+        const editBtn = e.target.closest('[data-edit-post]');
+        if (editBtn) {
+            const p = allPosts.find((x) => x.id === editBtn.dataset.editPost);
+            if (!p) return;
+            $('post-id').value = p.id;
+            $('post-title').value = p.title || '';
+            $('post-images').value = (Array.isArray(p.images) && p.images.length ? p.images : [p.imageUrl].filter(Boolean)).join('\n');
+            $('post-ig-url').value = p.igUrl || '';
+            $('post-ig-likes').value = Number(p.igLikes) || 0;
+            updatePostImagePreview();
+            $('post-form-title').textContent = 'แก้ไขโพสต์';
+            setBtnLabel('submit-post-btn', 'ph-plus-circle', 'บันทึกการแก้ไข');
+            $('post-cancel').classList.remove('hidden');
+            $('post-title').focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+
+        const delBtn = e.target.closest('[data-del-post]');
+        if (delBtn) {
+            const p = allPosts.find((x) => x.id === delBtn.dataset.delPost);
+            const ok = await askConfirm('ลบโพสต์', `ต้องการลบโพสต์ “${(p?.title || '').slice(0, 40)}” ใช่หรือไม่? การลบไม่สามารถย้อนกลับได้`);
+            if (!ok) return;
+            try {
+                await deleteDoc(doc(db, postsPath, delBtn.dataset.delPost));
+                toast('ลบโพสต์แล้ว', 'success');
+                if ($('post-id').value === delBtn.dataset.delPost) resetPostForm();
+            } catch (err) { handleWriteError(err); }
+        }
+    });
+
+    /* ==================================================================
+       อัลบั้มแกลเลอรี่
+    ================================================================== */
+    let allAlbums = [];
+
+    const parseImages = (text) => String(text || '')
+        .split(/[\n,]+/)
+        .map((s) => safeUrl(s))
+        .filter(Boolean);
+
+    function updateAlbumPreview() {
+        const imgs = parseImages($('album-images').value);
+        $('album-img-count').textContent = imgs.length;
+        const box = $('album-img-preview');
+        box.classList.toggle('hidden', !imgs.length);
+        box.innerHTML = imgs.slice(0, 10).map((u, i) => `
+            <div class="relative aspect-square rounded-lg overflow-hidden bg-gray-100 border ${i === 0 ? 'border-faculty ring-2 ring-faculty/30' : 'border-gray-200'}">
+                <img src="${esc(u)}" alt="" class="w-full h-full object-cover">
+                ${i === 0 ? '<span class="absolute bottom-0 inset-x-0 bg-faculty text-white text-[8px] font-bold text-center py-0.5">ปก</span>' : ''}
+            </div>`).join('') + (imgs.length > 10 ? `<div class="aspect-square rounded-lg bg-gray-100 border border-gray-200 flex items-center justify-center text-[10px] font-bold text-gray-500">+${imgs.length - 10}</div>` : '');
+    }
+    $('album-images').addEventListener('input', updateAlbumPreview);
+
+    function renderAlbums() {
+        const list = $('albums-list');
+        $('tab-albums-count').textContent = allAlbums.length;
+
+        if (!allAlbums.length) {
+            list.innerHTML = `<div class="text-center text-sm text-apple-gray py-12 font-medium">
+                <i class="ph-duotone ph-folder-open text-4xl text-gray-300 block mb-2"></i>ยังไม่มีอัลบั้มในระบบ</div>`;
+            return;
+        }
+
+        list.innerHTML = allAlbums.map((a) => {
+            const imgs = (a.images || []).map(safeUrl).filter(Boolean);
+            const thumbs = imgs.slice(0, 4);
+            return `
+            <div class="bg-white p-3 rounded-xl border border-gray-100 flex items-center gap-4 shadow-sm hover:shadow-md transition-shadow">
+                <div class="grid grid-cols-2 gap-0.5 w-16 h-16 rounded-lg overflow-hidden bg-gray-100 shrink-0">
+                    ${thumbs.length
+                        ? thumbs.map((u) => `<img src="${esc(u)}" alt="" class="w-full h-full object-cover">`).join('')
+                        : `<div class="col-span-2 row-span-2 flex items-center justify-center text-gray-300"><i class="ph-bold ph-image text-xl"></i></div>`}
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-gray-900 line-clamp-1">${esc(a.title || '(ไม่มีชื่ออัลบั้ม)')}</p>
+                    <p class="text-xs text-gray-500 line-clamp-1 mt-0.5">${esc(a.description || '—')}</p>
+                    <div class="flex items-center gap-3 mt-1.5 text-[11px] font-semibold">
+                        <span class="text-faculty"><i class="ph-fill ph-images"></i> ${imgs.length} รูป</span>
+                        ${a.eventDate ? `<span class="text-gray-400"><i class="ph-fill ph-calendar-blank"></i> ${esc(a.eventDate)}</span>` : ''}
+                        ${safeUrl(a.nasUrl) ? `<span class="text-gray-400"><i class="ph-fill ph-hard-drives"></i> NAS</span>` : ''}
+                    </div>
+                </div>
+                <div class="flex flex-col gap-1.5 shrink-0">
+                    <button type="button" data-edit-album="${esc(a.id)}" title="แก้ไขอัลบั้ม" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-900 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="ph-bold ph-pencil-simple"></i>
+                    </button>
+                    <button type="button" data-del-album="${esc(a.id)}" title="ลบอัลบั้ม" class="w-8 h-8 rounded-full bg-red-50 text-red-500 hover:bg-red-500 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="ph-bold ph-trash"></i>
+                    </button>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function watchAlbums() {
+        unsubscribers.push(onSnapshot(collection(db, albumsPath), (snap) => {
+            const list = [];
+            snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            list.sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
+            allAlbums = list;
+            renderAlbums();
+        }, (err) => {
+            console.error(err);
+            $('albums-list').innerHTML = `<div class="text-center text-sm text-red-500 py-10 font-medium">โหลดอัลบั้มไม่สำเร็จ</div>`;
+        }));
+    }
+
+    function resetAlbumForm() {
+        $('album-form').reset();
+        $('album-id').value = '';
+        $('album-form-title').textContent = 'สร้างอัลบั้มใหม่';
+        setBtnLabel('submit-album-btn', 'ph-plus-circle', 'สร้างอัลบั้ม');
+        $('album-cancel').classList.add('hidden');
+        updateAlbumPreview();
+    }
+    $('album-cancel').addEventListener('click', resetAlbumForm);
+
+    $('album-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!currentUser) return;
+
+        const images = parseImages($('album-images').value);
+        if (!images.length) { toast('ต้องมี URL รูปภาพอย่างน้อย 1 รูป (ขึ้นต้นด้วย https://)', 'error'); return; }
+
+        const btn = $('submit-album-btn');
+        const editing = $('album-id').value;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="ph-bold ph-circle-notch animate-spin"></i> กำลังบันทึก...';
+        try {
+            const payload = {
+                title: $('album-title').value.trim(),
+                description: $('album-desc').value.trim(),
+                eventDate: $('album-date').value.trim(),
+                nasUrl: $('album-nas').value.trim(),
+                coverUrl: images[0],
+                images
+            };
+            if (editing) {
+                await updateDoc(doc(db, albumsPath, editing), payload);
+                toast('แก้ไขอัลบั้มเรียบร้อย', 'success');
+            } else {
+                await addDoc(collection(db, albumsPath), {
+                    ...payload,
+                    authorId: currentUser.uid,
+                    createdAt: serverTimestamp()
+                });
+                toast('สร้างอัลบั้มเรียบร้อย', 'success');
+            }
+            resetAlbumForm();
+        } catch (err) {
+            handleWriteError(err);
+        } finally {
+            btn.disabled = false;
+            setBtnLabel('submit-album-btn', 'ph-plus-circle', $('album-id').value ? 'บันทึกการแก้ไข' : 'สร้างอัลบั้ม');
+        }
+    });
+
+    $('albums-list').addEventListener('click', async (e) => {
+        const editBtn = e.target.closest('[data-edit-album]');
+        if (editBtn) {
+            const a = allAlbums.find((x) => x.id === editBtn.dataset.editAlbum);
+            if (!a) return;
+            $('album-id').value = a.id;
+            $('album-title').value = a.title || '';
+            $('album-desc').value = a.description || '';
+            $('album-date').value = a.eventDate || '';
+            $('album-nas').value = a.nasUrl || '';
+            $('album-images').value = (a.images || []).join('\n');
+            $('album-form-title').textContent = 'แก้ไขอัลบั้ม';
+            setBtnLabel('submit-album-btn', 'ph-plus-circle', 'บันทึกการแก้ไข');
+            $('album-cancel').classList.remove('hidden');
+            updateAlbumPreview();
+            $('album-title').focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+
+        const delBtn = e.target.closest('[data-del-album]');
+        if (delBtn) {
+            const a = allAlbums.find((x) => x.id === delBtn.dataset.delAlbum);
+            const ok = await askConfirm('ลบอัลบั้ม', `ต้องการลบอัลบั้ม “${(a?.title || '').slice(0, 40)}” พร้อมรูปทั้งหมด ${(a?.images || []).length} รูปใช่หรือไม่?`);
+            if (!ok) return;
+            try {
+                await deleteDoc(doc(db, albumsPath, delBtn.dataset.delAlbum));
+                toast('ลบอัลบั้มแล้ว', 'success');
+                if ($('album-id').value === delBtn.dataset.delAlbum) resetAlbumForm();
+            } catch (err) { handleWriteError(err); }
+        }
+    });
+
+    /* ==================================================================
+       บอร์ดบริหาร
+    ================================================================== */
+    let allBoard = [];
+
+    const ROW_BTN = '<button type="button" data-remove-row class="w-8 h-8 shrink-0 rounded-lg bg-red-50 text-red-500 hover:bg-red-500 hover:text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-minus"></i></button>';
+
+    function addRankRow(title, level) {
+        $('board-ranks').insertAdjacentHTML('beforeend', `
+            <div class="flex gap-2 items-center" data-rank-row>
+                <input type="text" class="field flex-1" placeholder="ชื่อยศ เช่น ประธาน" data-rank-title value="${esc(title || '')}">
+                <input type="number" class="field w-16 text-center" title="ลำดับชั้น" min="1" step="1" data-rank-level value="${Number(level) || 1}">
+                ${ROW_BTN}
+            </div>`);
+    }
+
+    function addLinkRow(label, url) {
+        $('board-links').insertAdjacentHTML('beforeend', `
+            <div class="flex gap-2 items-center" data-link-row>
+                <input type="text" class="field w-24 shrink-0" placeholder="ป้าย" data-link-label value="${esc(label || '')}">
+                <input type="url" class="field flex-1 min-w-0" placeholder="https://..." data-link-url value="${esc(url || '')}">
+                ${ROW_BTN}
+            </div>`);
+    }
+
+    $('board-add-rank').addEventListener('click', () => addRankRow('', ($('board-ranks').children.length || 0) + 1));
+    $('board-add-link').addEventListener('click', () => addLinkRow('', ''));
+    $('board-form').addEventListener('click', (e) => {
+        const rm = e.target.closest('[data-remove-row]');
+        if (rm) rm.closest('[data-rank-row], [data-link-row]').remove();
+    });
+
+    $('board-photo').addEventListener('input', () => {
+        const url = safeUrl($('board-photo').value);
+        const box = $('board-photo-preview');
+        box.classList.toggle('hidden', !url);
+        if (url) box.querySelector('img').src = url;
+    });
+
+    const readRanks = () => [...$('board-ranks').querySelectorAll('[data-rank-row]')]
+        .map((r) => ({
+            title: r.querySelector('[data-rank-title]').value.trim(),
+            level: Math.max(1, Math.floor(Number(r.querySelector('[data-rank-level]').value) || 1))
+        }))
+        .filter((r) => r.title)
+        .sort((a, b) => a.level - b.level);
+
+    const readLinks = () => [...$('board-links').querySelectorAll('[data-link-row]')]
+        .map((r) => ({
+            label: r.querySelector('[data-link-label]').value.trim(),
+            url: r.querySelector('[data-link-url]').value.trim()
+        }))
+        .filter((l) => l.label && safeUrl(l.url));
+
+    // เติมรายชื่อหัวหน้าที่เลือกได้ ตัดตัวเองออกกันชี้หาตัวเอง และตัดกล่องท้ายสุดออก
+    function refreshParentOptions(excludeId) {
+        const sel = $('board-parent');
+        const keep = sel.value;
+        sel.innerHTML = '<option value="">— ไม่มี (อยู่บนสุดของผัง) —</option>' +
+            allBoard
+                .filter((m) => m.id !== excludeId && !m.isFooter)
+                .map((m) => {
+                    const r = (Array.isArray(m.ranks) ? m.ranks : []).slice()
+                        .sort((a, b) => (a.level || 99) - (b.level || 99))[0];
+                    const label = m.name + (r ? ` — ${r.title}` : '');
+                    return `<option value="${esc(m.id)}">${esc(label)}</option>`;
+                }).join('');
+        if (keep && sel.querySelector(`option[value="${CSS.escape(keep)}"]`)) sel.value = keep;
+    }
+
+    function resetBoardForm() {
+        $('board-form').reset();
+        $('board-id').value = '';
+        $('board-ranks').innerHTML = '';
+        $('board-links').innerHTML = '';
+        addRankRow('', 1);
+        refreshParentOptions('');
+        $('board-photo-preview').classList.add('hidden');
+        $('board-form-title').textContent = 'เพิ่มสมาชิกบอร์ด';
+        setBtnLabel('submit-board-btn', 'ph-plus-circle', 'เพิ่มสมาชิก');
+        $('board-cancel').classList.add('hidden');
+    }
+    $('board-cancel').addEventListener('click', resetBoardForm);
+
+    function renderBoardList() {
+        const list = $('board-list');
+        $('tab-board-count').textContent = allBoard.length;
+
+        if (!allBoard.length) {
+            list.innerHTML = `<div class="text-center text-sm text-apple-gray py-12 font-medium">
+                <i class="ph-duotone ph-users-three text-4xl text-gray-300 block mb-2"></i>ยังไม่มีสมาชิกบอร์ด</div>`;
+            return;
+        }
+
+        const byId = new Map(allBoard.map((m) => [m.id, m]));
+
+        // จัดกลุ่มตามชั้นเหมือนหน้าเว็บ เพื่อให้เห็นโครงสร้างจริง
+        const tiers = new Map();
+        allBoard.forEach((m) => {
+            const ranks = (Array.isArray(m.ranks) ? m.ranks : []).slice().sort((a, b) => (a.level || 99) - (b.level || 99));
+            const lv = ranks.length ? (ranks[0].level || 99) : 99;
+            if (!tiers.has(lv)) tiers.set(lv, []);
+            tiers.get(lv).push({ ...m, _ranks: ranks });
+        });
+
+        list.innerHTML = [...tiers.keys()].sort((a, b) => a - b).map((lv) => {
+            const group = tiers.get(lv).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+            return `
+            <div>
+                <p class="text-[11px] font-bold text-faculty uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <i class="ph-fill ph-crown-simple"></i> ลำดับชั้น ${lv} · ${group.length} คน
+                </p>
+                <div class="space-y-2">
+                ${group.map((m) => {
+                    const photo = safeUrl(m.photoUrl);
+                    return `
+                    <div class="bg-white p-3 rounded-xl border border-gray-100 flex items-center gap-3 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-full overflow-hidden bg-gray-100 shrink-0">
+                            ${photo ? `<img src="${esc(photo)}" alt="" class="w-full h-full object-cover">`
+                                    : `<div class="w-full h-full flex items-center justify-center text-gray-300"><i class="ph-fill ph-user text-lg"></i></div>`}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-bold text-gray-900 truncate">${esc(m.name || '(ไม่ระบุชื่อ)')}</p>
+                            <div class="flex flex-wrap gap-1 mt-1">
+                                ${m._ranks.map((r, i) => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${i === 0 ? 'bg-faculty text-white' : 'bg-gray-100 text-gray-600'}">${esc(r.title)} <span class="opacity-70">L${r.level || 99}</span></span>`).join('') || '<span class="text-[10px] text-gray-400">ยังไม่ระบุยศ</span>'}
+                            </div>
+                            <p class="text-[10px] text-gray-400 mt-1">
+                                ${m.isFooter
+                                    ? '<i class="ph-fill ph-flag"></i> กล่องท้ายสุดของผัง'
+                                    : (m.parentId && byId.get(m.parentId)
+                                        ? `<i class="ph-fill ph-arrow-elbow-left-up"></i> ขึ้นตรงกับ ${esc(byId.get(m.parentId).name || '')}`
+                                        : '<i class="ph-fill ph-crown"></i> อยู่บนสุดของผัง')}
+                                ${(m.links || []).length ? ` · <i class="ph-fill ph-link-simple"></i> ${(m.links || []).length} ลิงก์` : ''}
+                            </p>
+                        </div>
+                        <!-- ปุ่มเรียงแนวนอน — เดิมเรียงลง 4 ใบ ดันการ์ดสูงเกือบ 3 เท่าของเนื้อหา -->
+                        <div class="flex gap-1.5 shrink-0">
+                            <button type="button" data-move-board="${esc(m.id)}" data-dir="-1" title="เลื่อนขึ้น (สลับกับคนก่อนหน้าในกลุ่มเดียวกัน)" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-900 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="ph-bold ph-arrow-up"></i>
+                            </button>
+                            <button type="button" data-move-board="${esc(m.id)}" data-dir="1" title="เลื่อนลง" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-900 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="ph-bold ph-arrow-down"></i>
+                            </button>
+                            <button type="button" data-edit-board="${esc(m.id)}" title="แก้ไข" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-900 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="ph-bold ph-pencil-simple"></i>
+                            </button>
+                            <button type="button" data-del-board="${esc(m.id)}" title="ลบ" class="w-8 h-8 rounded-full bg-red-50 text-red-500 hover:bg-red-500 hover:text-white flex items-center justify-center transition-colors">
+                                <i class="ph-bold ph-trash"></i>
+                            </button>
+                        </div>
+                    </div>`;
+                }).join('')}
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function watchBoard() {
+        unsubscribers.push(onSnapshot(collection(db, boardPath), (snap) => {
+            const list = [];
+            snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            allBoard = list;
+            renderBoardList();
+            renderEditor();
+            refreshParentOptions($('board-id').value);
+        }, (err) => {
+            console.error(err);
+            $('board-list').innerHTML = `<div class="text-center text-sm text-red-500 py-10 font-medium">โหลดบอร์ดบริหารไม่สำเร็จ</div>`;
+        }));
+    }
+
+    $('board-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!currentUser) return;
+
+        const ranks = readRanks();
+        if (!ranks.length) { toast('ต้องมียศอย่างน้อย 1 ตำแหน่ง', 'error'); return; }
+
+        const btn = $('submit-board-btn');
+        const editing = $('board-id').value;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="ph-bold ph-circle-notch animate-spin"></i> กำลังบันทึก...';
+        try {
+            const payload = {
+                name: $('board-name').value.trim(),
+                photoUrl: $('board-photo').value.trim(),
+                note: $('board-note').value.trim(),
+                order: Math.floor(Number($('board-order').value) || 0),
+                parentId: $('board-footer').checked ? '' : $('board-parent').value,
+                isFooter: $('board-footer').checked,
+                ranks,
+                links: readLinks()
+            };
+            if (editing) {
+                await updateDoc(doc(db, boardPath, editing), payload);
+                toast('แก้ไขสมาชิกบอร์ดเรียบร้อย', 'success');
+            } else {
+                // คนใหม่ยังไม่มีพิกัด ปล่อยให้ระบบจัดผังอัตโนมัติวางให้
+                await addDoc(collection(db, boardPath), { ...payload, x: null, y: null, authorId: currentUser.uid, createdAt: serverTimestamp() });
+                toast('เพิ่มสมาชิกบอร์ดเรียบร้อย', 'success');
+            }
+            resetBoardForm();
+        } catch (err) {
+            handleWriteError(err);
+        } finally {
+            btn.disabled = false;
+            setBtnLabel('submit-board-btn', 'ph-plus-circle', $('board-id').value ? 'บันทึกการแก้ไข' : 'เพิ่มสมาชิก');
+        }
+    });
+
+    $('board-list').addEventListener('click', async (e) => {
+        // เลื่อนลำดับในกลุ่มเดียวกัน (พ่อคนเดียวกัน) โดยสลับค่า order กับเพื่อนบ้าน
+        const moveBtn = e.target.closest('[data-move-board]');
+        if (moveBtn) {
+            const me = allBoard.find((x) => x.id === moveBtn.dataset.moveBoard);
+            if (!me) return;
+            const dir = Number(moveBtn.dataset.dir) || 1;
+
+            const siblings = allBoard
+                .filter((x) => !!x.isFooter === !!me.isFooter && (x.parentId || '') === (me.parentId || ''))
+                .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)
+                    || String(a.name || '').localeCompare(String(b.name || ''), 'th'));
+
+            const i = siblings.findIndex((x) => x.id === me.id);
+            const j = i + dir;
+            if (i < 0 || j < 0 || j >= siblings.length) { toast('อยู่สุดทางแล้ว'); return; }
+
+            const other = siblings[j];
+            moveBtn.disabled = true;
+            try {
+                // เขียนค่าตามตำแหน่งใหม่ทั้งคู่ ไม่พึ่งค่าเดิมที่อาจซ้ำกันหรือเป็น 0 ทั้งกลุ่ม
+                await updateDoc(doc(db, boardPath, me.id), { order: j });
+                await updateDoc(doc(db, boardPath, other.id), { order: i });
+                toast('สลับลำดับแล้ว', 'success');
+            } catch (err) { handleWriteError(err); }
+            finally { moveBtn.disabled = false; }
+            return;
+        }
+
+        const editBtn = e.target.closest('[data-edit-board]');
+        if (editBtn) {
+            const m = allBoard.find((x) => x.id === editBtn.dataset.editBoard);
+            if (!m) return;
+            $('board-id').value = m.id;
+            $('board-name').value = m.name || '';
+            $('board-photo').value = m.photoUrl || '';
+            $('board-note').value = m.note || '';
+            $('board-order').value = Number(m.order) || 0;
+            $('board-footer').checked = !!m.isFooter;
+            refreshParentOptions(m.id);
+            $('board-parent').value = m.parentId || '';
+
+            $('board-ranks').innerHTML = '';
+            const ranks = (Array.isArray(m.ranks) ? m.ranks : []).slice().sort((a, b) => (a.level || 99) - (b.level || 99));
+            if (ranks.length) ranks.forEach((r) => addRankRow(r.title, r.level));
+            else addRankRow('', 1);
+
+            $('board-links').innerHTML = '';
+            (m.links || []).forEach((l) => addLinkRow(l.label, l.url));
+
+            $('board-photo').dispatchEvent(new Event('input'));
+            $('board-form-title').textContent = 'แก้ไขสมาชิกบอร์ด';
+            setBtnLabel('submit-board-btn', 'ph-plus-circle', 'บันทึกการแก้ไข');
+            $('board-cancel').classList.remove('hidden');
+            $('board-name').focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+
+        const delBtn = e.target.closest('[data-del-board]');
+        if (delBtn) {
+            const m = allBoard.find((x) => x.id === delBtn.dataset.delBoard);
+            const ok = await askConfirm('ลบสมาชิกบอร์ด', `ต้องการลบ “${(m?.name || '').slice(0, 40)}” ออกจากบอร์ดบริหารใช่หรือไม่?`);
+            if (!ok) return;
+            try {
+                await deleteDoc(doc(db, boardPath, delBtn.dataset.delBoard));
+                toast('ลบสมาชิกแล้ว', 'success');
+                if ($('board-id').value === delBtn.dataset.delBoard) resetBoardForm();
+            } catch (err) { handleWriteError(err); }
+        }
+    });
+
+    /* ========== Board canvas: render + auto-layout + drag ========== */
+    /* ==================================================================
+       ผังลากวาง — วางกล่องด้วยพิกัดจริง เส้นวาดด้วย SVG คำนวณใหม่ทุกครั้งที่ขยับ
+       บันทึก x/y ลง Firestore เพื่อให้หน้าเว็บใช้ตำแหน่งเดียวกัน
+    ================================================================== */
+    const edStage = $('ed-stage'), edNodes = $('ed-nodes'), edEdges = $('ed-edges'), edViewport = $('ed-viewport');
+    const ED_W = 150, ED_H_GAP = 34, ED_V_GAP = 78, ED_MEMBER_GAP = 90;
+    let edPos = new Map();      // id -> {x,y}
+    let edSaveTimer = null;
+
+    const edStatus = (msg) => { $('ed-status').textContent = msg || ''; };
+
+    function edTopRank(m) {
+        return (Array.isArray(m.ranks) ? m.ranks : []).slice()
+            .sort((a, b) => (a.level || 99) - (b.level || 99))[0];
+    }
+
+    function edAutoLayout() {
+        const body = allBoard.filter((m) => !m.isFooter);
+        const kids = new Map();
+        const byId = new Map(allBoard.map((m) => [m.id, m]));
+        body.forEach((m) => {
+            const p = byId.get(m.parentId);
+            const key = (p && !p.isFooter && p.id !== m.id) ? m.parentId : '';
+            if (!kids.has(key)) kids.set(key, []);
+            kids.get(key).push(m);
+        });
+        kids.forEach((a) => a.sort((x, y) => (Number(x.order) || 0) - (Number(y.order) || 0)));
+
+        const depth = new Map();
+        const setDepth = (m, d, guard) => {
+            if (guard.has(m.id)) return;
+            guard.add(m.id);
+            depth.set(m.id, d);
+            (kids.get(m.id) || []).forEach((k) => setDepth(k, d + 1, guard));
+        };
+        const guard = new Set();
+        (kids.get('') || []).forEach((m) => setDepth(m, 0, guard));
+        body.filter((m) => !guard.has(m.id)).forEach((m) => setDepth(m, 1, guard));
+
+        const pos = new Map();
+        let cursor = 20;
+        const placed = new Set();
+        const place = (m) => {
+            if (placed.has(m.id)) return;
+            placed.add(m.id);
+            const ch = (kids.get(m.id) || []);
+            let x;
+            if (!ch.length) { x = cursor; cursor += ED_W + ED_H_GAP; }
+            else {
+                ch.forEach(place);
+                const xs = ch.map((c) => pos.get(c.id).x);
+                x = (Math.min(...xs) + Math.max(...xs)) / 2;
+            }
+            pos.set(m.id, { x, y: 20 + (depth.get(m.id) || 0) * ED_V_GAP * 1.35 });
+        };
+        (kids.get('') || []).forEach(place);
+        body.filter((m) => !placed.has(m.id)).forEach(place);
+
+        const maxY = Math.max(0, ...[...pos.values()].map((p) => p.y));
+        const xs = [...pos.values()].map((p) => p.x);
+        allBoard.filter((m) => m.isFooter).forEach((m, i) => {
+            pos.set(m.id, {
+                x: xs.length ? (Math.min(...xs) + Math.max(...xs)) / 2 + i * (ED_W + ED_H_GAP) : 20,
+                y: maxY + ED_MEMBER_GAP + 40
+            });
+        });
+        return pos;
+    }
+
+    function edSyncPositions() {
+        const auto = edAutoLayout();
+        edPos = new Map();
+        allBoard.forEach((m) => {
+            const hasXY = Number.isFinite(Number(m.x)) && Number.isFinite(Number(m.y)) && m.x !== null && m.y !== null && m.x !== '' && m.y !== '';
+            edPos.set(m.id, hasXY ? { x: Number(m.x), y: Number(m.y) } : (auto.get(m.id) || { x: 20, y: 20 }));
+        });
+    }
+
+    function renderEditor() {
+        $('ed-empty').classList.toggle('hidden', allBoard.length > 0);
+        edViewport.classList.toggle('hidden', allBoard.length === 0);
+        if (!allBoard.length) { edNodes.innerHTML = ''; edEdges.innerHTML = ''; return; }
+
+        edSyncPositions();
+
+        edNodes.innerHTML = allBoard.map((m) => {
+            const r = edTopRank(m);
+            const photo = safeUrl(m.photoUrl);
+            return `<div class="ed-node${m.isFooter ? ' ed-node--member' : ''}" data-ed="${esc(m.id)}"
+                        style="left:${Math.round(edPos.get(m.id).x)}px; top:${Math.round(edPos.get(m.id).y)}px">
+                ${photo ? `<img class="ed-avatar" src="${esc(photo)}" alt="">` : ''}
+                <p class="ed-name">${esc(m.name || '(ไม่ระบุชื่อ)')}</p>
+                ${r ? `<p class="ed-role">${esc(r.title)}</p>` : ''}
+                <span class="ed-handle" data-ed-handle="${esc(m.id)}" title="ลากไปปล่อยบนกล่องหัวหน้า"></span>
+            </div>`;
+        }).join('');
+
+        edRefreshFrameOptions();
+        edResize();
+        edDrawEdges();
+        edDrawFrame();
+    }
+
+    /* ---------- กรอบคลุมกลุ่ม: เลือกรายคนได้อิสระ หรือติ๊กทั้งยศทีเดียว ---------- */
+    const edFrameIds = new Set();
+
+    function edRefreshFrameOptions() {
+        const sel = $('ed-frame-level');
+        if (!sel) return;
+        const keep = sel.value;
+        const byLevel = new Map();
+        allBoard.filter((m) => !m.isFooter).forEach((m) => {
+            const r = edTopRank(m);
+            if (!r) return;
+            if (!byLevel.has(r.level)) byLevel.set(r.level, new Set());
+            byLevel.get(r.level).add(r.title);
+        });
+        sel.innerHTML = '<option value="">— ติ๊กทั้งกลุ่มตามยศ —</option>' +
+            [...byLevel.keys()].sort((a, b) => a - b).map((lv) => {
+                const titles = [...byLevel.get(lv)];
+                const label = `ลำดับ ${lv} — ${titles.slice(0, 2).join(' · ')}${titles.length > 2 ? ` +${titles.length - 2}` : ''}`;
+                return `<option value="${lv}">${esc(label)}</option>`;
+            }).join('');
+        if (keep) sel.value = keep;
+
+        // รายชื่อให้ติ๊กเอง
+        const list = $('ed-frame-list');
+        if (list) {
+            list.innerHTML = allBoard.filter((m) => !m.isFooter).map((m) => {
+                const r = edTopRank(m);
+                return `<label class="flex items-center gap-1.5 text-[11px] font-semibold text-gray-700 bg-white border border-gray-200 rounded-lg px-2 py-1.5 cursor-pointer hover:border-faculty">
+                    <input type="checkbox" data-frame-id="${esc(m.id)}" class="w-3.5 h-3.5 accent-[#ef3961]" ${edFrameIds.has(m.id) ? 'checked' : ''}>
+                    <span class="truncate">${esc(m.name)}${r ? ` <span class="text-apple-gray font-medium">· ${esc(r.title)}</span>` : ''}</span>
+                </label>`;
+            }).join('');
+        }
+        edUpdateFrameCount();
+    }
+
+    function edUpdateFrameCount() {
+        const el = $('ed-frame-count');
+        if (el) el.textContent = edFrameIds.size ? `(เลือกไว้ ${edFrameIds.size} คน)` : '(ยังไม่เลือก)';
+    }
+
+    function edDrawFrame() {
+        edStage.querySelectorAll('.ed-frame').forEach((f) => f.remove());
+        if (!edFrameIds.size) return;
+
+        const boxes = [...edFrameIds].map(edBox).filter(Boolean);
+        if (!boxes.length) return;
+
+        const pad = 14;
+        const x1 = Math.min(...boxes.map((b) => b.x)) - pad;
+        const y1 = Math.min(...boxes.map((b) => b.y)) - pad - 12;
+        const x2 = Math.max(...boxes.map((b) => b.x + b.w)) + pad;
+        const y2 = Math.max(...boxes.map((b) => b.y + b.h)) + pad;
+
+        const names = [...edFrameIds]
+            .map((id) => (allBoard.find((m) => m.id === id) || {}).name)
+            .filter(Boolean);
+        const label = names.length <= 2
+            ? names.join(' · ')
+            : `${names[0]} · ${names[1]} +${names.length - 2}`;
+
+        const div = document.createElement('div');
+        div.className = 'ed-frame';
+        div.style.left = x1 + 'px'; div.style.top = y1 + 'px';
+        div.style.width = (x2 - x1) + 'px'; div.style.height = (y2 - y1) + 'px';
+        div.innerHTML = `<span class="ed-frame-label">${esc(label)}</span>`;
+        edStage.insertBefore(div, edNodes);
+    }
+
+    // เลือกยศ = ติ๊กทุกคนในยศนั้นเพิ่มเข้าไป (ไม่ล้างของเดิม จะได้ผสมข้ามยศได้)
+    $('ed-frame-level').addEventListener('change', (e) => {
+        const lv = e.target.value === '' ? null : Number(e.target.value);
+        if (lv !== null) {
+            allBoard.filter((m) => {
+                const r = edTopRank(m);
+                return !m.isFooter && r && r.level === lv;
+            }).forEach((m) => edFrameIds.add(m.id));
+            e.target.value = '';
+            $('ed-frame-picker').open = true;
+        }
+        edRefreshFrameOptions();
+        edDrawFrame();
+    });
+
+    $('ed-frame-list').addEventListener('change', (e) => {
+        const cb = e.target.closest('[data-frame-id]');
+        if (!cb) return;
+        if (cb.checked) edFrameIds.add(cb.dataset.frameId);
+        else edFrameIds.delete(cb.dataset.frameId);
+        edUpdateFrameCount();
+        edDrawFrame();
+    });
+
+    $('ed-frame-clear').addEventListener('click', () => {
+        edFrameIds.clear();
+        $('ed-frame-level').value = '';
+        edRefreshFrameOptions();
+        edDrawFrame();
+    });
+
+    // เรียกหลังแท็บโผล่/หน้าจอเปลี่ยนขนาด เพื่อวัดพิกัดใหม่แล้ววาดเส้นตาม
+    function relayoutEditor() {
+        if (!edNodes.children.length) return;
+        edResize();
+        edDrawEdges();
+        edDrawFrame();
+    }
+    window.addEventListener('resize', relayoutEditor, { passive: true });
+
+    function edResize() {
+        let maxX = 0, maxY = 0;
+        edNodes.querySelectorAll('[data-ed]').forEach((n) => {
+            maxX = Math.max(maxX, n.offsetLeft + n.offsetWidth);
+            maxY = Math.max(maxY, n.offsetTop + n.offsetHeight);
+        });
+        edStage.style.width = (maxX + 60) + 'px';
+        edStage.style.height = (maxY + 60) + 'px';
+        edEdges.setAttribute('width', maxX + 60);
+        edEdges.setAttribute('height', maxY + 60);
+    }
+
+    function edBox(id) {
+        const n = edNodes.querySelector(`[data-ed="${CSS.escape(id)}"]`);
+        if (!n) return null;
+        return { x: n.offsetLeft, y: n.offsetTop, w: n.offsetWidth, h: n.offsetHeight };
+    }
+
+    function edDrawEdges(draft) {
+        const ns = 'http://www.w3.org/2000/svg';
+        edEdges.innerHTML = '';
+        const byId = new Map(allBoard.map((m) => [m.id, m]));
+
+        // เส้นพ่อ→ลูก
+        const groups = new Map();
+        allBoard.filter((m) => !m.isFooter && m.parentId && byId.has(m.parentId)).forEach((m) => {
+            if (!groups.has(m.parentId)) groups.set(m.parentId, []);
+            groups.get(m.parentId).push(m);
+        });
+
+        const seg = [];
+        groups.forEach((ch, pid) => {
+            const p = edBox(pid);
+            const list = ch.map((c) => edBox(c.id)).filter(Boolean);
+            if (!p || !list.length) return;
+            const px = Math.round(p.x + p.w / 2), pb = Math.round(p.y + p.h);
+            const topY = Math.min(...list.map((c) => c.y));
+            const busY = Math.round(pb + Math.max(14, (topY - pb) / 2));
+            seg.push(`M${px} ${pb} V${busY}`);
+            if (list.length > 1) {
+                const xs = list.map((c) => Math.round(c.x + c.w / 2));
+                seg.push(`M${Math.min(...xs)} ${busY} H${Math.max(...xs)}`);
+            }
+            list.forEach((c) => seg.push(`M${Math.round(c.x + c.w / 2)} ${busY} V${Math.round(c.y)}`));
+        });
+        if (seg.length) {
+            const p = document.createElementNS(ns, 'path');
+            p.setAttribute('d', seg.join(' '));
+            edEdges.appendChild(p);
+        }
+
+        // เส้นประจาก leaf ทุกตัวลงกล่องสมาชิก
+        const footer = allBoard.find((m) => m.isFooter);
+        if (footer) {
+            const f = edBox(footer.id);
+            const hasKid = new Set([...groups.keys()]);
+            const leaves = allBoard.filter((m) => !m.isFooter && !hasKid.has(m.id)).map((m) => edBox(m.id)).filter(Boolean);
+            if (f && leaves.length) {
+                const busY = Math.round(f.y - 26);
+                const drops = leaves.filter((c) => c.y + c.h < busY - 2);
+                if (drops.length) {
+                    const fx = Math.round(f.x + f.w / 2);
+                    const xs = drops.map((c) => Math.round(c.x + c.w / 2)).concat([fx]);
+                    const d = drops.map((c) => `M${Math.round(c.x + c.w / 2)} ${Math.round(c.y + c.h)} V${busY}`).join(' ')
+                        + ` M${Math.min(...xs)} ${busY} H${Math.max(...xs)} M${fx} ${busY} V${Math.round(f.y)}`;
+                    const p = document.createElementNS(ns, 'path');
+                    p.setAttribute('d', d); p.setAttribute('class', 'is-member');
+                    edEdges.appendChild(p);
+                }
+            }
+        }
+
+        if (draft) {
+            const p = document.createElementNS(ns, 'path');
+            p.setAttribute('d', `M${draft.x1} ${draft.y1} L${draft.x2} ${draft.y2}`);
+            p.setAttribute('class', 'is-draft');
+            edEdges.appendChild(p);
+        }
+    }
+
+    function edQueueSave(id) {
+        clearTimeout(edSaveTimer);
+        edStatus('กำลังบันทึกตำแหน่ง...');
+        edSaveTimer = setTimeout(async () => {
+            const n = edNodes.querySelector(`[data-ed="${CSS.escape(id)}"]`);
+            if (!n) return;
+            try {
+                await updateDoc(doc(db, boardPath, id), { x: n.offsetLeft, y: n.offsetTop });
+                edStatus('บันทึกตำแหน่งแล้ว');
+                setTimeout(() => edStatus(''), 1500);
+            } catch (err) { edStatus(''); handleWriteError(err); }
+        }, 500);
+    }
+
+    /* ---------- ลากกล่อง / ลากเส้นเชื่อม ---------- */
+    (function edInteractions() {
+        let mode = null, node = null, id = '', dx = 0, dy = 0, handleFrom = null, lastTarget = null;
+
+        const pointInStage = (e) => {
+            const r = edStage.getBoundingClientRect();
+            return { x: e.clientX - r.left, y: e.clientY - r.top };
+        };
+
+        edNodes.addEventListener('pointerdown', (e) => {
+            const handle = e.target.closest('[data-ed-handle]');
+            const box = e.target.closest('[data-ed]');
+            if (!box) return;
+            e.preventDefault();
+            box.setPointerCapture(e.pointerId);
+
+            if (handle) {
+                mode = 'link'; handleFrom = handle.dataset.edHandle;
+            } else {
+                mode = 'move'; node = box; id = box.dataset.ed;
+                const p = pointInStage(e);
+                dx = p.x - box.offsetLeft; dy = p.y - box.offsetTop;
+                box.classList.add('is-dragging');
+                // คลิกกล่องเพื่อเลือกไปแก้ในฟอร์มด้านล่างด้วย
+                edNodes.querySelectorAll('.is-selected').forEach((x) => x.classList.remove('is-selected'));
+                box.classList.add('is-selected');
+            }
+        });
+
+        edNodes.addEventListener('pointermove', (e) => {
+            if (!mode) return;
+            const p = pointInStage(e);
+
+            if (mode === 'move' && node) {
+                node.style.left = Math.max(0, Math.round(p.x - dx)) + 'px';
+                node.style.top = Math.max(0, Math.round(p.y - dy)) + 'px';
+                edResize();
+                edDrawEdges();
+                edDrawFrame();
+                return;
+            }
+
+            if (mode === 'link') {
+                const from = edBox(handleFrom);
+                const el = document.elementFromPoint(e.clientX, e.clientY);
+                const over = el && el.closest('[data-ed]');
+                if (lastTarget && lastTarget !== over) lastTarget.classList.remove('is-target');
+                if (over && over.dataset.ed !== handleFrom) { over.classList.add('is-target'); lastTarget = over; }
+                edDrawEdges(from ? { x1: from.x + from.w / 2, y1: from.y + from.h, x2: p.x, y2: p.y } : null);
+            }
+        });
+
+        const finish = async (e) => {
+            if (!mode) return;
+            const wasMode = mode, movedId = id, from = handleFrom;
+            mode = null;
+
+            if (wasMode === 'move' && node) {
+                node.classList.remove('is-dragging');
+                node = null;
+                edQueueSave(movedId);
+                return;
+            }
+
+            if (wasMode === 'link') {
+                const el = document.elementFromPoint(e.clientX, e.clientY);
+                const over = el && el.closest('[data-ed]');
+                if (lastTarget) { lastTarget.classList.remove('is-target'); lastTarget = null; }
+                handleFrom = null;
+                edDrawEdges();
+
+                if (!over || over.dataset.ed === from) return;
+                const child = allBoard.find((m) => m.id === from);
+                const parent = allBoard.find((m) => m.id === over.dataset.ed);
+                if (!child || !parent || parent.isFooter || child.isFooter) { toast('กล่องสมาชิกชุมนุมเชื่อมอัตโนมัติอยู่แล้ว', 'error'); return; }
+
+                // กันวงวน: พ่อใหม่ต้องไม่ใช่ลูกหลานของตัวเอง
+                let cur = parent, hops = 0;
+                while (cur && hops++ < 50) {
+                    if (cur.id === child.id) { toast('เชื่อมแบบนี้จะเกิดวงวน', 'error'); return; }
+                    cur = allBoard.find((m) => m.id === cur.parentId);
+                }
+                try {
+                    await updateDoc(doc(db, boardPath, child.id), { parentId: parent.id });
+                    toast(`${child.name} ขึ้นตรงกับ ${parent.name} แล้ว`, 'success');
+                } catch (err) { handleWriteError(err); }
+            }
+        };
+        edNodes.addEventListener('pointerup', finish);
+        edNodes.addEventListener('pointercancel', () => { mode = null; handleFrom = null; edDrawEdges(); });
+
+        // ดับเบิลคลิกกล่อง = เปิดในฟอร์มแก้ไข
+        edNodes.addEventListener('dblclick', (e) => {
+            const box = e.target.closest('[data-ed]');
+            if (!box) return;
+            const btn = document.querySelector(`[data-edit-board="${CSS.escape(box.dataset.ed)}"]`);
+            if (btn) btn.click();
+        });
+    })();
+
+    $('ed-auto').addEventListener('click', async () => {
+        const ok = await askConfirm('จัดผังอัตโนมัติ', 'ล้างตำแหน่งที่ลากไว้ทั้งหมด แล้วให้ระบบจัดผังใหม่ตามสายบังคับบัญชา?');
+        if (!ok) return;
+        try {
+            for (const m of allBoard) await updateDoc(doc(db, boardPath, m.id), { x: null, y: null });
+            toast('จัดผังอัตโนมัติแล้ว', 'success');
+        } catch (err) { handleWriteError(err); }
+    });
+
+    /* ==================================================================
+       ผลงานวิดีโอ
+    ================================================================== */
+    let allVideos = [];
+
+    const ytId = (url) => {
+        const m = String(url || '').match(
+            /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);
+        return m ? m[1] : '';
+    };
+    const videoCover = (v) => safeUrl(v.coverUrl)
+        || (ytId(v.url) ? `https://i.ytimg.com/vi/${ytId(v.url)}/hqdefault.jpg` : '');
+
+    function updateVideoPreview() {
+        $('video-desc-count').textContent = $('video-desc').value.length;
+        const cover = videoCover({ coverUrl: $('video-cover').value, url: $('video-url').value });
+        const box = $('video-cover-preview');
+        box.classList.toggle('hidden', !cover);
+        if (cover) box.querySelector('img').src = cover;
+    }
+    ['video-cover', 'video-url', 'video-desc'].forEach((id) => $(id).addEventListener('input', updateVideoPreview));
+
+    function resetVideoForm() {
+        $('video-form').reset();
+        $('video-id').value = '';
+        updateVideoPreview();
+        $('video-form-title').textContent = 'เพิ่มผลงานวิดีโอ';
+        setBtnLabel('submit-video-btn', 'ph-plus-circle', 'เพิ่มผลงาน');
+        $('video-cancel').classList.add('hidden');
+    }
+    $('video-cancel').addEventListener('click', resetVideoForm);
+
+    function renderVideosList() {
+        const list = $('videos-list');
+        $('tab-videos-count').textContent = allVideos.length;
+
+        if (!allVideos.length) {
+            list.innerHTML = `<div class="text-center text-sm text-apple-gray py-12 font-medium">
+                <i class="ph-duotone ph-film-slate text-4xl text-gray-300 block mb-2"></i>ยังไม่มีผลงานวิดีโอ</div>`;
+            return;
+        }
+
+        list.innerHTML = allVideos.map((v) => {
+            const cover = videoCover(v);
+            const url = safeUrl(v.url);
+            let host = '';
+            try { host = new URL(url).hostname.replace(/^www\./, ''); } catch (_) {}
+            return `
+            <div class="bg-white p-3 rounded-xl border border-gray-100 flex items-center gap-3 shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-24 aspect-video rounded-lg overflow-hidden bg-gray-900 shrink-0">
+                    ${cover ? `<img src="${esc(cover)}" alt="" class="w-full h-full object-cover">`
+                            : `<div class="w-full h-full flex items-center justify-center text-white/30"><i class="ph-fill ph-film-slate"></i></div>`}
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-gray-900 line-clamp-1">${esc(v.title || '(ไม่มีชื่อ)')}</p>
+                    ${v.description ? `<p class="text-xs text-gray-500 line-clamp-1 mt-0.5">${esc(v.description)}</p>` : ''}
+                    <div class="flex items-center gap-2 mt-1 text-[10px] font-semibold text-gray-400">
+                        <span><i class="ph-fill ph-sort-ascending"></i> ลำดับ ${Number(v.order) || 0}</span>
+                        ${v.duration ? `<span><i class="ph-fill ph-clock"></i> ${esc(v.duration)}</span>` : ''}
+                        ${host ? `<a href="${esc(url)}" target="_blank" rel="noopener" class="hover:text-faculty"><i class="ph-fill ph-link-simple"></i> ${esc(host)}</a>` : ''}
+                    </div>
+                </div>
+                <div class="flex flex-col gap-1.5 shrink-0">
+                    <button type="button" data-edit-video="${esc(v.id)}" title="แก้ไข" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-900 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="ph-bold ph-pencil-simple"></i>
+                    </button>
+                    <button type="button" data-del-video="${esc(v.id)}" title="ลบ" class="w-8 h-8 rounded-full bg-red-50 text-red-500 hover:bg-red-500 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="ph-bold ph-trash"></i>
+                    </button>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function watchVideos() {
+        unsubscribers.push(onSnapshot(collection(db, videosPath), (snap) => {
+            const list = [];
+            snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            list.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)
+                || toMillis(b.createdAt) - toMillis(a.createdAt));
+            allVideos = list;
+            renderVideosList();
+        }, (err) => {
+            console.error(err);
+            $('videos-list').innerHTML = `<div class="text-center text-sm text-red-500 py-10 font-medium">โหลดผลงานวิดีโอไม่สำเร็จ</div>`;
+        }));
+    }
+
+    $('video-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!currentUser) return;
+        if (!safeUrl($('video-url').value)) { toast('ลิงก์วิดีโอต้องขึ้นต้นด้วย https://', 'error'); return; }
+
+        const btn = $('submit-video-btn');
+        const editing = $('video-id').value;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="ph-bold ph-circle-notch animate-spin"></i> กำลังบันทึก...';
+        try {
+            const payload = {
+                title: $('video-title').value.trim(),
+                url: $('video-url').value.trim(),
+                description: $('video-desc').value.trim(),
+                duration: $('video-duration').value.trim(),
+                coverUrl: $('video-cover').value.trim(),
+                order: Math.floor(Number($('video-order').value) || 0)
+            };
+            if (editing) {
+                await updateDoc(doc(db, videosPath, editing), payload);
+                toast('แก้ไขผลงานเรียบร้อย', 'success');
+            } else {
+                await addDoc(collection(db, videosPath), { ...payload, authorId: currentUser.uid, createdAt: serverTimestamp() });
+                toast('เพิ่มผลงานเรียบร้อย', 'success');
+            }
+            resetVideoForm();
+        } catch (err) {
+            handleWriteError(err);
+        } finally {
+            btn.disabled = false;
+            setBtnLabel('submit-video-btn', 'ph-plus-circle', $('video-id').value ? 'บันทึกการแก้ไข' : 'เพิ่มผลงาน');
+        }
+    });
+
+    $('videos-list').addEventListener('click', async (e) => {
+        const editBtn = e.target.closest('[data-edit-video]');
+        if (editBtn) {
+            const v = allVideos.find((x) => x.id === editBtn.dataset.editVideo);
+            if (!v) return;
+            $('video-id').value = v.id;
+            $('video-title').value = v.title || '';
+            $('video-url').value = v.url || '';
+            $('video-desc').value = v.description || '';
+            $('video-duration').value = v.duration || '';
+            $('video-cover').value = v.coverUrl || '';
+            $('video-order').value = Number(v.order) || 0;
+            updateVideoPreview();
+            $('video-form-title').textContent = 'แก้ไขผลงานวิดีโอ';
+            setBtnLabel('submit-video-btn', 'ph-plus-circle', 'บันทึกการแก้ไข');
+            $('video-cancel').classList.remove('hidden');
+            $('video-title').focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+
+        const delBtn = e.target.closest('[data-del-video]');
+        if (delBtn) {
+            const v = allVideos.find((x) => x.id === delBtn.dataset.delVideo);
+            const ok = await askConfirm('ลบผลงาน', `ต้องการลบ “${(v?.title || '').slice(0, 40)}” ใช่หรือไม่?`);
+            if (!ok) return;
+            try {
+                await deleteDoc(doc(db, videosPath, delBtn.dataset.delVideo));
+                toast('ลบผลงานแล้ว', 'success');
+                if ($('video-id').value === delBtn.dataset.delVideo) resetVideoForm();
+            } catch (err) { handleWriteError(err); }
+        }
+    });
+
+    /* ==================================================================
+       ปฏิทินงานชุมนุม
+       เก็บวันที่เป็นสตริง YYYY-MM-DD ตรงกับค่าที่ <input type="date"> คืนมา
+       จึงไม่ต้องแปลงเขตเวลา และหน้าเว็บฝั่งผู้ชมอ่านค่าเดียวกันได้เลย
+    ================================================================== */
+    const EVENT_CATS = {
+        shoot:    { label: 'ถ่ายภาพ',   color: '#d81b60', icon: 'ph-camera' },
+        video:    { label: 'วิดีโอ',     color: '#1d4ed8', icon: 'ph-film-slate' },
+        live:     { label: 'ไลฟ์สตรีม',  color: '#c2410c', icon: 'ph-broadcast' },
+        meeting:  { label: 'ประชุม',     color: '#3f6212', icon: 'ph-users-three' },
+        workshop: { label: 'อบรม',       color: '#7c3aed', icon: 'ph-chalkboard-teacher' },
+        studio:   { label: 'สตูดิโอ',    color: '#0f766e', icon: 'ph-door-open' },
+        deadline: { label: 'กำหนดส่ง',   color: '#b91c1c', icon: 'ph-flag-banner' },
+        other:    { label: 'อื่น ๆ',     color: '#4b5563', icon: 'ph-dot-outline' }
+    };
+    const EVENT_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.',
+        'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+
+    let allEvents = [];
+
+    const todayKey = (() => {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')
+            + '-' + String(d.getDate()).padStart(2, '0');
+    })();
+
+    function eventDateLabel(ev) {
+        const one = (s) => {
+            const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+            if (!m) return '';
+            return Number(m[3]) + ' ' + EVENT_MONTHS[Number(m[2]) - 1] + ' ' + (Number(m[1]) + 543);
+        };
+        const start = one(ev.date);
+        const end = ev.endDate && ev.endDate !== ev.date ? one(ev.endDate) : '';
+        return end ? start + ' – ' + end : start;
+    }
+
+    function resetEventForm() {
+        $('event-id').value = '';
+        $('event-form').reset();
+        $('event-category').value = 'shoot';
+        $('event-form-title').textContent = 'เพิ่มงานลงปฏิทิน';
+        setBtnLabel('submit-event-btn', 'ph-plus-circle', 'เพิ่มงาน');
+        $('event-cancel').classList.add('hidden');
+    }
+    $('event-cancel').addEventListener('click', resetEventForm);
+    $('event-show-past').addEventListener('change', renderEventsList);
+
+    function renderEventsList() {
+        const list = $('events-list');
+        $('tab-events-count').textContent = allEvents.length;
+
+        const showPast = $('event-show-past').checked;
+        const shown = allEvents.filter((ev) => showPast || (ev.endDate || ev.date) >= todayKey);
+
+        if (!shown.length) {
+            list.innerHTML = `<div class="text-center py-14 text-apple-gray">
+                <i class="ph-duotone ph-calendar-x text-4xl text-gray-300 mb-2 block"></i>
+                <p class="text-sm font-medium">${allEvents.length ? 'ไม่มีงานที่จะถึง — ติ๊ก “แสดงงานที่ผ่านมาแล้ว” เพื่อดูย้อนหลัง' : 'ยังไม่มีงานในปฏิทิน'}</p>
+            </div>`;
+            return;
+        }
+
+        list.innerHTML = shown.map((ev) => {
+            const cat = EVENT_CATS[ev.category] || EVENT_CATS.other;
+            const past = (ev.endDate || ev.date) < todayKey;
+            const time = ev.startTime
+                ? esc(ev.startTime) + (ev.endTime ? ' – ' + esc(ev.endTime) : '') + ' น.'
+                : 'ตลอดวัน';
+            return `
+            <div class="bg-white p-3 rounded-xl border border-gray-100 flex items-center gap-3 shadow-sm hover:shadow-md transition-shadow${past ? ' opacity-60' : ''}"
+                 style="border-left:5px solid ${cat.color}">
+                <div class="flex-1 min-w-0">
+                    <span class="inline-flex items-center gap-1 text-[10px] font-black text-white px-2 py-0.5 rounded-full"
+                          style="background:${cat.color}">
+                        <i class="ph-fill ${cat.icon}"></i> ${esc(cat.label)}
+                    </span>
+                    <p class="text-sm font-bold text-gray-900 line-clamp-1 mt-1">${esc(ev.title || '(ไม่มีชื่องาน)')}</p>
+                    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1 text-[10px] font-semibold text-gray-500">
+                        <span><i class="ph-fill ph-calendar-blank"></i> ${esc(eventDateLabel(ev))}</span>
+                        <span><i class="ph-fill ph-clock"></i> ${time}</span>
+                        ${ev.place ? `<span class="truncate max-w-[12rem]"><i class="ph-fill ph-map-pin"></i> ${esc(ev.place)}</span>` : ''}
+                        ${past ? '<span class="text-gray-400"><i class="ph-fill ph-check-circle"></i> ผ่านมาแล้ว</span>' : ''}
+                    </div>
+                </div>
+                <div class="flex flex-col gap-1.5 shrink-0">
+                    <button type="button" data-edit-event="${esc(ev.id)}" title="แก้ไข" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-900 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="ph-bold ph-pencil-simple"></i>
+                    </button>
+                    <button type="button" data-del-event="${esc(ev.id)}" title="ลบ" class="w-8 h-8 rounded-full bg-red-50 text-red-500 hover:bg-red-500 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="ph-bold ph-trash"></i>
+                    </button>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function watchEvents() {
+        unsubscribers.push(onSnapshot(collection(db, eventsPath), (snap) => {
+            const list = [];
+            snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+            list.sort((a, b) => String(a.date || '').localeCompare(String(b.date || ''))
+                || String(a.startTime || '99:99').localeCompare(String(b.startTime || '99:99')));
+            allEvents = list;
+            renderEventsList();
+        }, (err) => {
+            console.error(err);
+            $('events-list').innerHTML = `<div class="text-center text-sm text-red-500 py-10 font-medium">
+                โหลดปฏิทินไม่สำเร็จ — ตรวจว่า deploy firestore.rules ที่มี collection <code>events</code> แล้วหรือยัง
+            </div>`;
+        }));
+    }
+
+    $('event-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!currentUser) return;
+
+        const date = $('event-date').value;
+        const endDate = $('event-end-date').value;
+        if (endDate && endDate < date) { toast('วันสิ้นสุดต้องไม่ก่อนวันเริ่ม', 'error'); return; }
+        const startTime = $('event-start-time').value;
+        const endTime = $('event-end-time').value;
+        if (endTime && !startTime) { toast('ใส่เวลาเริ่มด้วย ถ้าจะกำหนดเวลาสิ้นสุด', 'error'); return; }
+        const link = $('event-link').value.trim();
+        if (link && !/^https:\/\//i.test(link)) { toast('ลิงก์ต้องขึ้นต้นด้วย https://', 'error'); return; }
+
+        const btn = $('submit-event-btn');
+        const editing = $('event-id').value;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="ph-bold ph-circle-notch animate-spin"></i> กำลังบันทึก...';
+        try {
+            const payload = {
+                title: $('event-title').value.trim(),
+                category: $('event-category').value,
+                date: date,
+                endDate: endDate || date,
+                startTime: startTime,
+                endTime: endTime,
+                place: $('event-place').value.trim(),
+                description: $('event-desc').value.trim(),
+                link: link
+            };
+            if (editing) {
+                await updateDoc(doc(db, eventsPath, editing), payload);
+                toast('แก้ไขงานเรียบร้อย', 'success');
+            } else {
+                await addDoc(collection(db, eventsPath), { ...payload, authorId: currentUser.uid, createdAt: serverTimestamp() });
+                toast('เพิ่มงานลงปฏิทินแล้ว', 'success');
+            }
+            resetEventForm();
+        } catch (err) {
+            handleWriteError(err);
+        } finally {
+            btn.disabled = false;
+            setBtnLabel('submit-event-btn', 'ph-plus-circle', $('event-id').value ? 'บันทึกการแก้ไข' : 'เพิ่มงาน');
+        }
+    });
+
+    $('events-list').addEventListener('click', async (e) => {
+        const editBtn = e.target.closest('[data-edit-event]');
+        if (editBtn) {
+            const ev = allEvents.find((x) => x.id === editBtn.dataset.editEvent);
+            if (!ev) return;
+            $('event-id').value = ev.id;
+            $('event-title').value = ev.title || '';
+            $('event-category').value = EVENT_CATS[ev.category] ? ev.category : 'other';
+            $('event-date').value = ev.date || '';
+            $('event-end-date').value = (ev.endDate && ev.endDate !== ev.date) ? ev.endDate : '';
+            $('event-start-time').value = ev.startTime || '';
+            $('event-end-time').value = ev.endTime || '';
+            $('event-place').value = ev.place || '';
+            $('event-desc').value = ev.description || '';
+            $('event-link').value = ev.link || '';
+            $('event-form-title').textContent = 'แก้ไขงานในปฏิทิน';
+            setBtnLabel('submit-event-btn', 'ph-plus-circle', 'บันทึกการแก้ไข');
+            $('event-cancel').classList.remove('hidden');
+            $('event-title').focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+
+        const delBtn = e.target.closest('[data-del-event]');
+        if (delBtn) {
+            const ev = allEvents.find((x) => x.id === delBtn.dataset.delEvent);
+            const ok = await askConfirm('ลบงานในปฏิทิน', `ต้องการลบ “${(ev?.title || '').slice(0, 40)}” ใช่หรือไม่?`);
+            if (!ok) return;
+            try {
+                await deleteDoc(doc(db, eventsPath, delBtn.dataset.delEvent));
+                toast('ลบงานแล้ว', 'success');
+                if ($('event-id').value === delBtn.dataset.delEvent) resetEventForm();
+            } catch (err) { handleWriteError(err); }
+        }
+    });
+
+    // เริ่มต้น
+    resetBoardForm();
+    resetVideoForm();
+    resetEventForm();
+    updateAnnPreview();
+    updateTickerPreview();
+    updatePostImagePreview();
+    updateAlbumPreview();
+</script>
+</body>
+</html>

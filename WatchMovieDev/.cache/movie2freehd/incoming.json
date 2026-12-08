@@ -1,0 +1,80 @@
+[
+  {
+    "id": "spider-man-brand-new-day",
+    "type": "movie",
+    "title": "Spider-Man: Brand New Day",
+    "thaiTitle": "สไปเดอร์แมน แบรนด์ นิว เดย์",
+    "year": "2026",
+    "releaseDate": "2026-07-29",
+    "rating": "8.1",
+    "ratingSource": "ตามหน้า Movie2FreeHD ที่ตรวจ (8.1 / TMDb 7.9)",
+    "maturity": "PG-13",
+    "duration": "145 นาที",
+    "quality": "HD 720p ตามต้นทาง",
+    "hasThaiDub": true,
+    "featured": true,
+    "director": "เดสติน แดเนียล เครตตัน",
+    "cast": [
+      "ทอม ฮอลแลนด์ (Peter Parker / Spider-Man)",
+      "เซ็นเดยา (MJ)",
+      "มาร์ก รัฟฟาโล (Bruce Banner / Hulk)",
+      "จอน เบิร์นธัล (Frank Castle / Punisher)",
+      "Jacob Batalon (Ned Leeds)",
+      "เซดี ซิงก์",
+      "ฟลอเรนซ์ พิว (Yelena Belova)"
+    ],
+    "poster": "assets/posters/spider-man-brand-new-day.jpg",
+    "backdrop": "assets/backdrops/spider-man-brand-new-day.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=Ac7C7JCm_zg",
+    "trailerLabel": "ตัวอย่างทางการ · Sony Pictures Thailand (ซับไทย)",
+    "tags": [
+      "Action",
+      "Adventure",
+      "Sci-Fi",
+      "พากย์ไทย"
+    ],
+    "status": "ภาพยนตร์เต็มเรื่อง 145 นาที · พากย์ไทย (Native HLS 720p และตัวเล่นสำรอง)",
+    "synopsis": "สี่ปีผ่านไปนับตั้งแต่เหตุการณ์ใน Spider-Man: No Way Home ปีเตอร์ พาร์คเกอร์ เติบโตเป็นผู้ใหญ่เต็มตัวและใช้ชีวิตเพียงลำพังโดยสมบูรณ์ หลังจากเลือกที่จะลบตัวเองออกจากชีวิตและความทรงจำของคนที่เขารักทั้งหมด ด้วยการต่อสู้กับอาชญากรรมในมหานครนิวยอร์กที่ไม่มีใครจดจำชื่อของเขาได้อีกต่อไป เขาทุ่มเททุกอย่างให้กับการปกป้องเมืองของเขาในฐานะสไปเดอร์-แมนเต็มตัว แต่เมื่อภาระหน้าที่ทวีความหนักหน่วง แรงกดดันกลับจุดชนวนให้เกิดการเปลี่ยนแปลงทางร่างกายอย่างคาดไม่ถึง ขณะเดียวกัน รูปแบบอาชญากรรมปริศนาแบบใหม่ก็เริ่มปรากฏ นำไปสู่ภัยคุกคามที่ทรงพลังที่สุดครั้งหนึ่งเท่าที่เขาเคยเผชิญ",
+    "sourceUrl": "https://movie2freehd.com/movies/%E0%B8%AA%E0%B9%84%E0%B8%9B%E0%B9%80%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B9%8C-%E0%B9%81%E0%B8%A1%E0%B8%99-%E0%B9%81%E0%B8%9A%E0%B8%A3%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%99%E0%B8%B4%E0%B8%A7-%E0%B9%80/",
+    "sources": [
+      {
+        "provider": "movie2freehd.com",
+        "url": "https://movie2freehd.com/movies/%E0%B8%AA%E0%B9%84%E0%B8%9B%E0%B9%80%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B9%8C-%E0%B9%81%E0%B8%A1%E0%B8%99-%E0%B9%81%E0%B8%9A%E0%B8%A3%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%99%E0%B8%B4%E0%B8%A7-%E0%B9%80/",
+        "verifiedAt": "2026-11-14T12:15:00+00:00",
+        "status": "playable"
+      }
+    ],
+    "seasons": [
+      {
+        "seasonNumber": 1,
+        "seasonName": "ภาพยนตร์ · พากย์ไทย",
+        "sourceUrl": "https://movie2freehd.com/movies/%E0%B8%AA%E0%B9%84%E0%B8%9B%E0%B9%80%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B9%8C-%E0%B9%81%E0%B8%A1%E0%B8%99-%E0%B9%81%E0%B8%9A%E0%B8%A3%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%99%E0%B8%B4%E0%B8%A7-%E0%B9%80/",
+        "episodes": [
+          {
+            "epNumber": 1,
+            "title": "สไปเดอร์แมน แบรนด์ นิว เดย์ (ภาพยนตร์เต็มเรื่อง)",
+            "thumbnail": "assets/backdrops/spider-man-brand-new-day.jpg",
+            "sourceUrl": "https://movie2freehd.com/movies/%E0%B8%AA%E0%B9%84%E0%B8%9B%E0%B9%80%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B9%8C-%E0%B9%81%E0%B8%A1%E0%B8%99-%E0%B9%81%E0%B8%9A%E0%B8%A3%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%99%E0%B8%B4%E0%B8%A7-%E0%B9%80/",
+            "playerUrl": "https://movie2freehd.com/movies/%E0%B8%AA%E0%B9%84%E0%B8%9B%E0%B9%80%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B9%8C-%E0%B9%81%E0%B8%A1%E0%B8%99-%E0%B9%81%E0%B8%9A%E0%B8%A3%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%99%E0%B8%B4%E0%B8%A7-%E0%B9%80/",
+            "mediaUrl": "proxy.php?action=mee&uid=39ad4310d4c439c9dc7fa485aae16e7b6bf",
+            "servers": [
+              {
+                "name": "พากย์ไทย · Native HLS 720p",
+                "mediaUrl": "proxy.php?action=mee&uid=39ad4310d4c439c9dc7fa485aae16e7b6bf",
+                "type": "hls",
+                "sourceUrl": "https://movie2freehd.com/movies/%E0%B8%AA%E0%B9%84%E0%B8%9B%E0%B9%80%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B9%8C-%E0%B9%81%E0%B8%A1%E0%B8%99-%E0%B9%81%E0%B8%9A%E0%B8%A3%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%99%E0%B8%B4%E0%B8%A7-%E0%B9%80/",
+                "language": "th"
+              },
+              {
+                "name": "พากย์ไทย · ตัวเล่นสำรอง (MeePlayer)",
+                "embedUrl": "https://meeplayer.com/play/39ad4310d4c439c9dc7fa485aae16e7b6bf",
+                "sourceUrl": "https://movie2freehd.com/movies/%E0%B8%AA%E0%B9%84%E0%B8%9B%E0%B9%80%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B9%8C-%E0%B9%81%E0%B8%A1%E0%B8%99-%E0%B9%81%E0%B8%9A%E0%B8%A3%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%99%E0%B8%B4%E0%B8%A7-%E0%B9%80/",
+                "language": "th"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

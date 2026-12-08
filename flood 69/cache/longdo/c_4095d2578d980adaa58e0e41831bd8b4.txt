@@ -1,0 +1,1 @@
+{"road":"ถนนมหาไชย","dir":"forward","speed":8,"source":"predicted","lon":100.504265,"lat":13.751191}

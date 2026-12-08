@@ -1,0 +1,1 @@
+{"road":"ถนนเลี่ยงเมืองชะอำ-หัวหิน","dir":"forward","speed":20,"source":"predicted","lon":99.944916,"lat":12.605181}

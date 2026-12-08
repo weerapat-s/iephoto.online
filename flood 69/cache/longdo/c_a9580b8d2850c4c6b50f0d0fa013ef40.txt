@@ -1,0 +1,1 @@
+{"road":"ถนนหน้าพระธาตุ","dir":"forward","speed":10,"source":"predicted","lon":100.492065,"lat":13.755278}

@@ -1,0 +1,1 @@
+{"road":"ซอยนวลจันทร์ 52","dir":"reverse","speed":6,"source":"predicted","lon":100.638496,"lat":13.831540}

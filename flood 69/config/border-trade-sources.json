@@ -1,0 +1,615 @@
+{
+ "_note": "แหล่งข้อมูลการค้ารายด่าน/รายจังหวัดจากชุดข้อมูลเปิดของจังหวัดชายแดน (data.go.th และ <จังหวัด>.gdcatalog.go.th) — แต่ละจังหวัดจัดตารางต่างกัน จึงต้องบอกคอลัมน์ทีละแหล่ง · cols = ข้อความที่อยู่ในหัวคอลัมน์ · unit: mbaht = ล้านบาท, baht = บาท (ตามตัวเลขจริง ไม่ใช่ตามป้ายในไฟล์) · พิกัดมาจากชุดข้อมูลของจังหวัดหรือ OpenStreetMap เท่านั้น (lat null = ไม่ปักหมุด) · approx = ตำแหน่งแทนพื้นที่ที่กว้างกว่าจุดนั้น",
+ "skipped": [
+  {
+   "province": "บุรีรัมย์",
+   "why": "หน่วยของตัวเลขไม่สอดคล้องกันระหว่างปี"
+  },
+  {
+   "province": "อำนาจเจริญ",
+   "why": "มีเฉพาะมูลค่านำเข้า"
+  },
+  {
+   "province": "นครพนม · บึงกาฬ (ฉบับวิเคราะห์)",
+   "why": "เผยแพร่เป็น PDF หรือ Power BI เท่านั้น"
+  }
+ ],
+ "missing": "ยังไม่พบชุดข้อมูลเปิดแบบตารางของจังหวัดที่มีด่านใหญ่: สงขลา (สะเดา ปาดังเบซาร์) ตาก (แม่สอด) นครพนม กาญจนบุรี ระนอง จันทบุรี สุรินทร์ น่าน เชียงใหม่ ยะลา",
+ "sources": [
+  {
+   "id": "sakaeo",
+   "province": "สระแก้ว",
+   "neighbor": [
+    "KH"
+   ],
+   "org": "สำนักงานพาณิชย์จังหวัดสระแก้ว",
+   "scope": "checkpoint",
+   "yearType": "calendar",
+   "unit": "mbaht",
+   "resources": [
+    {
+     "package": "moc_11",
+     "id": "4ced8dba-4f23-4817-a825-985e166bd6d5",
+     "url": "https://sakaeo.gdcatalog.go.th/dataset/86ff2913-3ad2-471d-9748-f4c66cd66e00/resource/4ced8dba-4f23-4817-a825-985e166bd6d5/download/dataset-41_03.csv",
+     "title": "มูลค่าการค้าชายแดน จำแนกตามด่าน"
+    }
+   ],
+   "cols": {
+    "year": "year",
+    "place": "station",
+    "type": "type",
+    "value": "value",
+    "lat": "Latitude",
+    "lng": "Longitude"
+   },
+   "placeDefault": {
+    "coord": "พิกัดจากชุดข้อมูลของจังหวัด"
+   }
+  },
+  {
+   "id": "trat",
+   "province": "ตราด",
+   "neighbor": [
+    "KH"
+   ],
+   "org": "สำนักงานพาณิชย์จังหวัดตราด",
+   "scope": "checkpoint",
+   "yearType": "fiscal",
+   "unit": "mbaht",
+   "resources": [
+    {
+     "package": "value_of_border_trade",
+     "id": "bbaad49e-552f-41a0-8375-ee64d521fbf3",
+     "url": "https://trat.gdcatalog.go.th/dataset/16095592-1a90-4943-943e-6751aaa32166/resource/bbaad49e-552f-41a0-8375-ee64d521fbf3/download/value-of-border-trade.csv",
+     "title": "มูลค่าการค้าชายแดน จำแนกตามช่องทางการค้า"
+    }
+   ],
+   "cols": {
+    "year": "ปีงบประมาณ",
+    "place": "ช่องการค้า",
+    "value": "มูลค่า"
+   },
+   "places": {
+    "จุดผ่านแดนถาวรบ้านหาดเล็ก": {
+     "lat": 11.6514,
+     "lng": 102.909,
+     "coord": "พิกัดจากชุดข้อมูล \"ช่องทางการค้าชายแดน\" ของจังหวัดตราด"
+    },
+    "จุดผ่อนปรนบ้านมะม่วง/ท่าเส้น": {
+     "lat": 12.5392,
+     "lng": 102.6322,
+     "approx": true,
+     "coord": "พิกัดของจุดผ่อนปรนบ้านมะม่วงจากชุดข้อมูลของจังหวัดตราด — ตัวเลขรวมบ้านท่าเส้นด้วย"
+    },
+    "ท่าเรือ (เอกชน)": {
+     "lat": null,
+     "lng": null,
+     "coord": "ไม่มีพิกัดในข้อมูลเปิด"
+    }
+   },
+   "note": "มีเฉพาะมูลค่ารวม ไม่แยกส่งออก/นำเข้า"
+  },
+  {
+   "id": "ubon",
+   "province": "อุบลราชธานี",
+   "neighbor": [
+    "LA"
+   ],
+   "org": "สำนักงานพาณิชย์จังหวัดอุบลราชธานี",
+   "scope": "checkpoint",
+   "yearType": "calendar",
+   "unit": "mbaht",
+   "resources": [
+    {
+     "package": "2_2569_18",
+     "id": "281ebe3a-e77b-462e-9283-6816b9ee0bb9",
+     "url": "https://ubonratchathani.gdcatalog.go.th/dataset/de3eda65-ecbe-4f3d-92ad-690c617470cf/resource/281ebe3a-e77b-462e-9283-6816b9ee0bb9/download/untitled.csv",
+     "title": "มูลค่าการค้าชายแดน จำแนกตามด่านชายแดน"
+    }
+   ],
+   "cols": {
+    "year": "ปี",
+    "place": "ด่านศุลกากร",
+    "total": "มูลค่าการค้ารวม",
+    "export": "มูลค่าการส่งออก",
+    "import": "มูลค่าการนำเข้า"
+   },
+   "places": {
+    "ด่านศุลกากรช่องเม็ก": {
+     "lat": 15.13361,
+     "lng": 105.46739,
+     "coord": "OpenStreetMap way/1462037370"
+    },
+    "ด่านศุลกากรเขมราฐ": {
+     "lat": 16.04303,
+     "lng": 105.21996,
+     "approx": true,
+     "coord": "ตำแหน่งตัวอำเภอเขมราฐ (OpenStreetMap) — ไม่พบตัวด่านในแผนที่"
+    }
+   }
+  },
+  {
+   "id": "satun",
+   "province": "สตูล",
+   "neighbor": [
+    "MY"
+   ],
+   "org": "สำนักงานพาณิชย์จังหวัดสตูล · ด่านศุลกากรสตูลและวังประจัน",
+   "scope": "checkpoint",
+   "yearType": "calendar",
+   "unit": "baht",
+   "resources": [
+    {
+     "package": "border-trade-value",
+     "id": "bd2e0e5c-4e2a-4cdc-b541-ac8079c411ce",
+     "url": "https://satun.gdcatalog.go.th/dataset/3353159f-69b3-48cc-acd9-41d9c9def880/resource/bd2e0e5c-4e2a-4cdc-b541-ac8079c411ce/download/untitled.csv",
+     "title": "มูลค่าการค้าชายแดน"
+    }
+   ],
+   "cols": {
+    "year": "ปี",
+    "month": "เดือน",
+    "place": "ด่าน",
+    "type": "ประเภท",
+    "value": "ค่าข้อมูล"
+   },
+   "places": {
+    "ด่านศุลกากรวังประจัน": {
+     "lat": 6.69675,
+     "lng": 100.17831,
+     "coord": "OpenStreetMap way/574723407"
+    },
+    "ด่านศุลกากรสตูล": {
+     "lat": null,
+     "lng": null,
+     "coord": "ไม่พบตัวด่านในแผนที่"
+    }
+   }
+  },
+  {
+   "id": "sisaket",
+   "province": "ศรีสะเกษ",
+   "neighbor": [
+    "KH"
+   ],
+   "org": "สำนักงานพาณิชย์จังหวัดศรีสะเกษ",
+   "scope": "checkpoint",
+   "yearType": "calendar",
+   "unit": "mbaht",
+   "resources": [
+    {
+     "package": "commercial-dataset33",
+     "id": "2e121e32-5469-49b5-a14d-1ed28d6b4986",
+     "url": "https://sisaket.gdcatalog.go.th/dataset/780235b0-7073-4475-82a5-2ab7e63fbf37/resource/2e121e32-5469-49b5-a14d-1ed28d6b4986/download/.csv",
+     "title": "มูลค่าการค้าชายแดน"
+    }
+   ],
+   "cols": {
+    "year": "ปี",
+    "place": "ช่องทาง",
+    "type": "รายการ",
+    "value": "มูลค่า"
+   },
+   "places": {
+    "จุดผ่านแดนช่องสะงำ": {
+     "lat": 14.36224,
+     "lng": 104.06721,
+     "coord": "OpenStreetMap node/11760470263"
+    }
+   },
+   "note": "มีเฉพาะมูลค่ารวม"
+  },
+  {
+   "id": "chiangrai",
+   "province": "เชียงราย",
+   "neighbor": [
+    "MM",
+    "LA",
+    "CN"
+   ],
+   "org": "สำนักงานพาณิชย์จังหวัดเชียงราย",
+   "scope": "checkpoint",
+   "yearType": "calendar",
+   "unit": "baht",
+   "resources": [
+    {
+     "package": "dataset40_08",
+     "id": "c66bc9eb-3901-4b1c-8fb1-29bd897ab88d",
+     "url": "https://chiangrai.gdcatalog.go.th/dataset/9af1e8e0-2af0-4326-a33b-b243772a7689/resource/c66bc9eb-3901-4b1c-8fb1-29bd897ab88d/download/dataset_40_08_03.csv",
+     "title": "มูลค่าสินค้านำเข้า ณ อำเภอแม่สาย",
+     "type": "import",
+     "place": "อำเภอแม่สาย"
+    },
+    {
+     "package": "dataset40_08",
+     "id": "794bd7cb-1392-466b-830f-e6b80d6f3435",
+     "url": "https://chiangrai.gdcatalog.go.th/dataset/9af1e8e0-2af0-4326-a33b-b243772a7689/resource/794bd7cb-1392-466b-830f-e6b80d6f3435/download/dataset_40_08_01.csv",
+     "title": "มูลค่าสินค้านำเข้า ณ อำเภอเชียงแสน",
+     "type": "import",
+     "place": "อำเภอเชียงแสน"
+    },
+    {
+     "package": "dataset40_08",
+     "id": "e929e6a2-511a-4a76-9ecb-114c4a9687ce",
+     "url": "https://chiangrai.gdcatalog.go.th/dataset/9af1e8e0-2af0-4326-a33b-b243772a7689/resource/e929e6a2-511a-4a76-9ecb-114c4a9687ce/download/dataset_40_08_02.csv",
+     "title": "มูลค่าสินค้านำเข้า ณ อำเภอเชียงของ",
+     "type": "import",
+     "place": "อำเภอเชียงของ"
+    }
+   ],
+   "cols": {
+    "year": "ปี",
+    "value": "ค่าข้อมูล"
+   },
+   "places": {
+    "อำเภอแม่สาย": {
+     "name": "ด่านแม่สาย (อ.แม่สาย)",
+     "lat": 20.44483,
+     "lng": 99.90638,
+     "approx": true,
+     "neighbor": [
+      "MM"
+     ],
+     "coord": "ด่านศุลกากรแม่สาย OpenStreetMap way/1533406568 — ตัวเลขเป็นของทั้งอำเภอ"
+    },
+    "อำเภอเชียงแสน": {
+     "name": "ท่าเรือเชียงแสน (อ.เชียงแสน)",
+     "lat": 20.23895,
+     "lng": 100.13741,
+     "approx": true,
+     "neighbor": [
+      "LA",
+      "MM",
+      "CN"
+     ],
+     "coord": "ท่าเรือพาณิชย์เชียงแสน OpenStreetMap way/549579469 — ตัวเลขเป็นของทั้งอำเภอ"
+    },
+    "อำเภอเชียงของ": {
+     "name": "ด่านเชียงของ (อ.เชียงของ)",
+     "lat": 20.21727,
+     "lng": 100.43614,
+     "approx": true,
+     "neighbor": [
+      "LA",
+      "CN"
+     ],
+     "coord": "ด่านพรมแดนเชียงของ OpenStreetMap way/421423281 — ตัวเลขเป็นของทั้งอำเภอ"
+    }
+   },
+   "note": "ชุดข้อมูลรายอำเภอมีเฉพาะมูลค่านำเข้า · ไฟล์ระบุหน่วยว่าล้านบาทแต่ตัวเลขเป็นบาท"
+  },
+  {
+   "id": "chiangrai-all",
+   "province": "เชียงราย",
+   "neighbor": [
+    "MM",
+    "LA",
+    "CN"
+   ],
+   "org": "สำนักงานพาณิชย์จังหวัดเชียงราย",
+   "scope": "province",
+   "yearType": "calendar",
+   "unit": "mbaht",
+   "resources": [
+    {
+     "package": "dataset40_08",
+     "id": "173cf4d7-ad81-4512-b89f-bf4b8ebd7bc1",
+     "url": "https://chiangrai.gdcatalog.go.th/dataset/9af1e8e0-2af0-4326-a33b-b243772a7689/resource/173cf4d7-ad81-4512-b89f-bf4b8ebd7bc1/download/dataset_40_08_04.csv",
+     "title": "มูลค่าการค้าชายแดน นำเข้า-ส่งออก"
+    }
+   ],
+   "cols": {
+    "year": "ปี",
+    "type": "ประเภททางการค้า",
+    "value": "รวม"
+   },
+   "places": {
+    "*": {
+     "name": "จังหวัดเชียงราย (ทุกด่าน)",
+     "lat": null,
+     "lng": null,
+     "coord": "ตัวเลขทั้งจังหวัด — ดูหมุดรายอำเภอ"
+    }
+   },
+   "note": "ค่าปี 2567 ในไฟล์นี้ต่ำกว่าชุดข้อมูลอื่นของจังหวัดเดียวกันมาก (น่าจะเป็นยอดไม่ครบปี) — การเปลี่ยนแปลงเทียบปีก่อนของปี 2568 จึงสูงเกินจริง",
+   "noYoy": true
+  },
+  {
+   "id": "nongkhai",
+   "province": "หนองคาย",
+   "neighbor": [
+    "LA"
+   ],
+   "org": "สำนักงานพาณิชย์จังหวัดหนองคาย",
+   "scope": "province",
+   "yearType": "calendar",
+   "unit": "mbaht",
+   "resources": [
+    {
+     "package": "exim",
+     "id": "6da204ab-ed38-4d0a-9da1-35b165d56805",
+     "url": "https://nongkhai.gdcatalog.go.th/dataset/a3f29b77-230b-4de8-854c-0024de5ce6a1/resource/6da204ab-ed38-4d0a-9da1-35b165d56805/download/untitled.csv",
+     "title": "มูลค่าการค้าชายแดนและการค้าผ่านแดน"
+    }
+   ],
+   "cols": {
+    "year": "ปี",
+    "month": "เดือน",
+    "cat": "ประเภทการค้า",
+    "type": "ประเภท",
+    "value": "มูลค่า"
+   },
+   "places": {
+    "*": {
+     "name": "ด่านศุลกากรหนองคาย (ทั้งจังหวัด)",
+     "lat": 17.86734,
+     "lng": 102.72026,
+     "approx": true,
+     "coord": "ด่านตรวจคนเข้าเมืองสะพานมิตรภาพ 1 OpenStreetMap node/3256823843 — ตัวเลขเป็นของทั้งจังหวัด"
+    }
+   }
+  },
+  {
+   "id": "mukdahan",
+   "province": "มุกดาหาร",
+   "neighbor": [
+    "LA"
+   ],
+   "org": "สำนักงานพาณิชย์จังหวัดมุกดาหาร",
+   "scope": "province",
+   "yearType": "fiscal",
+   "unit": "mbaht",
+   "resources": [
+    {
+     "package": "dataset_12_251",
+     "id": "08be998e-9267-4b68-98d6-0f26785e16a5",
+     "url": "https://mukdahan.gdcatalog.go.th/dataset/c3f21c56-8bca-4598-bca6-094e4650aed2/resource/08be998e-9267-4b68-98d6-0f26785e16a5/download/dataset_12_15.csv",
+     "title": "มูลค่าสินค้าผ่านแดน ขาเข้า ขาออก"
+    }
+   ],
+   "cols": {
+    "year": "ปีงบประมาณ",
+    "type": "ประเภท",
+    "value": "มูลค่า"
+   },
+   "places": {
+    "*": {
+     "name": "ด่านศุลกากรมุกดาหาร (ทั้งจังหวัด)",
+     "lat": 16.60373,
+     "lng": 104.72634,
+     "approx": true,
+     "coord": "ด่านศุลกากรมุกดาหาร OpenStreetMap way/1458308630 — ตัวเลขเป็นของทั้งจังหวัด"
+    }
+   },
+   "note": "ชุดข้อมูลนี้มีเฉพาะการค้าผ่านแดน (สินค้าไป/มาจากประเทศที่สาม) ไม่รวมการค้าชายแดนกับลาว"
+  },
+  {
+   "id": "buengkan",
+   "province": "บึงกาฬ",
+   "neighbor": [
+    "LA"
+   ],
+   "org": "ด่านศุลกากรบึงกาฬ · สำนักงานจังหวัดบึงกาฬ",
+   "scope": "province",
+   "yearType": "fiscal",
+   "unit": "baht",
+   "resources": [
+    {
+     "package": "bk68_be_02",
+     "id": "916f4cb1-f1ad-49ba-8f9e-9472d3c4b8f7",
+     "url": "https://buengkan.gdcatalog.go.th/dataset/59a6f5af-60e6-4b25-80d7-c9e7dad5dd4e/resource/916f4cb1-f1ad-49ba-8f9e-9472d3c4b8f7/download/untitled-1.csv",
+     "title": "มูลค่าสินค้านำเข้า - ส่งออก"
+    }
+   ],
+   "cols": {
+    "year": "ปีงบประมาณ",
+    "month": "เดือน",
+    "type": "นำเข้าส่งออก",
+    "value": "มูลค่า"
+   },
+   "places": {
+    "*": {
+     "name": "ด่านศุลกากรบึงกาฬ (ทั้งจังหวัด)",
+     "lat": 18.38503,
+     "lng": 103.63376,
+     "approx": true,
+     "coord": "ท่าเรือ–ด่านตรวจคนเข้าเมืองบึงกาฬ OpenStreetMap node/912500722 — ตัวเลขเป็นของทั้งจังหวัด"
+    }
+   }
+  },
+  {
+   "id": "loei",
+   "province": "เลย",
+   "neighbor": [
+    "LA"
+   ],
+   "org": "ด่านศุลกากรท่าลี่และเชียงคาน · สำนักงานพาณิชย์จังหวัดเลย",
+   "scope": "province",
+   "yearType": "calendar",
+   "unit": "mbaht",
+   "resources": [
+    {
+     "package": "mocloei_valueimportexportdata",
+     "id": "71780623-e11b-4ce5-9a3e-85d4c501f54e",
+     "url": "https://loei.gdcatalog.go.th/dataset/11e1a727-dfb9-4302-a851-5b57b8fc73a7/resource/71780623-e11b-4ce5-9a3e-85d4c501f54e/download/value_export_by_month.csv",
+     "title": "มูลค่าการส่งออกจำแนกรายเดือน",
+     "type": "export"
+    },
+    {
+     "package": "mocloei_valueimportexportdata",
+     "id": "122b7750-10a9-4460-bac1-7b94a270973e",
+     "url": "https://loei.gdcatalog.go.th/dataset/11e1a727-dfb9-4302-a851-5b57b8fc73a7/resource/122b7750-10a9-4460-bac1-7b94a270973e/download/value_import_by_month.csv",
+     "title": "มูลค่าการนำเข้าจำแนกรายเดือน",
+     "type": "import"
+    }
+   ],
+   "cols": {
+    "year": "ปี",
+    "month": "เดือน",
+    "value": "มูลค่า"
+   },
+   "places": {
+    "*": {
+     "name": "ด่านท่าลี่และเชียงคาน (ทั้งจังหวัด)",
+     "lat": 17.68919,
+     "lng": 101.39371,
+     "approx": true,
+     "coord": "ด่านศุลกากรท่าลี่ OpenStreetMap node/2674330653 — ตัวเลขรวมด่านเชียงคาน"
+    }
+   }
+  },
+  {
+   "id": "narathiwat",
+   "province": "นราธิวาส",
+   "neighbor": [
+    "MY"
+   ],
+   "org": "สำนักงานพาณิชย์จังหวัดนราธิวาส",
+   "scope": "province",
+   "yearType": "calendar",
+   "unit": "mbaht",
+   "resources": [
+    {
+     "package": "02_05",
+     "id": "d6f2137e-fee7-468a-8053-b8f0fc84a73c",
+     "url": "https://narathiwat.gdcatalog.go.th/dataset/4ed6f235-70c0-45c3-82da-c3a655aaaa19/resource/d6f2137e-fee7-468a-8053-b8f0fc84a73c/download/untitled.csv",
+     "title": "มูลค่าการค้าชายแดน"
+    }
+   ],
+   "cols": {
+    "year": "ปี",
+    "month": "เดือน",
+    "value": "จำนวน"
+   },
+   "places": {
+    "*": {
+     "name": "ด่านสุไหงโก-ลก ตากใบ บูเก๊ะตา (ทั้งจังหวัด)",
+     "lat": 6.02427,
+     "lng": 101.97305,
+     "approx": true,
+     "coord": "ด่านศุลกากรสุไหงโก-ลก OpenStreetMap node/5339903022 — ตัวเลขรวมสามด่านของจังหวัด"
+    }
+   },
+   "note": "มีเฉพาะมูลค่ารวม"
+  },
+  {
+   "id": "uttaradit",
+   "province": "อุตรดิตถ์",
+   "neighbor": [
+    "LA"
+   ],
+   "org": "สำนักงานจังหวัดอุตรดิตถ์",
+   "scope": "province",
+   "yearType": "calendar",
+   "unit": "baht",
+   "resources": [
+    {
+     "package": "y5_1_1_03",
+     "id": "de5959f6-2840-4805-8a81-49053e533b18",
+     "url": "https://uttaradit.gdcatalog.go.th/dataset/7ecc8db9-9b23-42d5-b123-0432f50b7605/resource/de5959f6-2840-4805-8a81-49053e533b18/download/untitled.csv",
+     "title": "มูลค่าการค้ารวม",
+     "type": "total"
+    },
+    {
+     "package": "y5_1_1_01",
+     "id": "cafbef30-1458-4b72-976d-5e54309eb4d1",
+     "url": "https://uttaradit.gdcatalog.go.th/dataset/73fb554b-6b42-417e-bcc8-2bebdcfbb6d2/resource/cafbef30-1458-4b72-976d-5e54309eb4d1/download/untitled.csv",
+     "title": "มูลค่าการนำเข้าการค้าชายแดน",
+     "type": "import"
+    },
+    {
+     "package": "y5_1_1_02",
+     "id": "b8d4bc3c-23d6-4fa9-87a4-52897129bad1",
+     "url": "https://uttaradit.gdcatalog.go.th/dataset/23a0fc47-9293-4f5c-a674-76e5c4320e27/resource/b8d4bc3c-23d6-4fa9-87a4-52897129bad1/download/untitled.csv",
+     "title": "มูลค่าการส่งออกการค้าชายแดน",
+     "type": "export"
+    }
+   ],
+   "cols": {
+    "year": "ปี",
+    "value": "ค่าข้อมูล"
+   },
+   "places": {
+    "*": {
+     "name": "จุดผ่านแดนถาวรภูดู่ (ทั้งจังหวัด)",
+     "lat": null,
+     "lng": null,
+     "coord": "ไม่พบตัวด่านในแผนที่"
+    }
+   }
+  },
+  {
+   "id": "maehongson",
+   "province": "แม่ฮ่องสอน",
+   "neighbor": [
+    "MM"
+   ],
+   "org": "สำนักงานจังหวัดแม่ฮ่องสอน",
+   "scope": "province",
+   "yearType": "calendar",
+   "unit": "baht",
+   "resources": [
+    {
+     "package": "dataset_61_012",
+     "id": "390fa0ad-0ed2-40f6-a29f-50db1566a775",
+     "url": "https://maehongson.gdcatalog.go.th/dataset/11c64efd-a222-4db8-8aae-74b24747071b/resource/390fa0ad-0ed2-40f6-a29f-50db1566a775/download/.csv",
+     "title": "มูลค่าการค้าชายแดน"
+    }
+   ],
+   "cols": {
+    "year": "ปี",
+    "total": "มูลค่ารวม",
+    "export": "ส่งออก",
+    "import": "นำเข้า"
+   },
+   "places": {
+    "*": {
+     "name": "จังหวัดแม่ฮ่องสอน (ทุกช่องทาง)",
+     "lat": null,
+     "lng": null,
+     "coord": "หลายช่องทางการค้าทั่วจังหวัด ไม่ปักหมุด"
+    }
+   }
+  },
+  {
+   "id": "prachuap",
+   "province": "ประจวบคีรีขันธ์",
+   "neighbor": [
+    "MM"
+   ],
+   "org": "ด่านศุลกากรประจวบคีรีขันธ์",
+   "scope": "checkpoint",
+   "yearType": "calendar",
+   "unit": "baht",
+   "resources": [
+    {
+     "package": "0003",
+     "id": "12a42906-58ae-4c7e-bc92-c7da86e6c630",
+     "url": "https://prachuapkhirikhan.gdcatalog.go.th/dataset/6e883df9-1c76-4f2a-841a-25335b9da28a/resource/12a42906-58ae-4c7e-bc92-c7da86e6c630/download/.csv",
+     "title": "มูลค่าการส่งออกการค้าชายแดน",
+     "type": "export"
+    },
+    {
+     "package": "00021",
+     "id": "3ad9119e-442c-4e79-8226-ac0f305d7560",
+     "url": "https://prachuapkhirikhan.gdcatalog.go.th/dataset/433c80cc-de7c-4289-98f7-896387afb3ec/resource/3ad9119e-442c-4e79-8226-ac0f305d7560/download/.csv",
+     "title": "มูลค่าการนำเข้าการค้าชายแดน",
+     "type": "import"
+    }
+   ],
+   "cols": {
+    "year": "ปี",
+    "month": "เดือน",
+    "value": "ค่าข้อมูล"
+   },
+   "places": {
+    "*": {
+     "name": "ด่านสิงขร",
+     "lat": 11.78606,
+     "lng": 99.6459,
+     "coord": "OpenStreetMap way/240135961"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Application: WatchMovie (Netflix-Style Streaming & Cloud Sync)
+//
+// 1. Collection: users/{userId}
+//    Document ID: Firebase Auth UID (must match request.auth.uid)
+//    Fields:
+//      - uid: string (required, immutable) - Auth user ID
+//      - displayName: string (optional) - User's display name (max 120 chars)
+//      - email: string (optional) - User's Google email
+//      - photoURL: string (optional) - User's Google profile picture URL
+//      - phoneNumber: string or null (optional)
+//      - providerId: string (optional) - E.g. "google.com"
+//      - lastLoginAt: timestamp (optional) - Server login timestamp
+//      - lastLoginLocal: string (optional) - ISO local timestamp
+//      - userAgent: string (optional) - Client user agent
+//      - platform: string (optional) - Client platform
+//      - language: string (optional) - Client language
+//      - screenResolution: string (optional) - Display resolution
+//      - updatedAt: timestamp (optional) - Last update timestamp
+//      - watchData: map (optional) - User's sync data (myList, watchHistory, watchedEpisodes, watchProgress)
+//
+// 2. Subcollection: users/{userId}/login_history/{historyId}
+//    Document ID: Auto-generated
+//    Fields:
+//      - timestamp: timestamp (required) - Login time
+//      - loginLocal: string (optional) - Local timestamp string
+//      - email: string (optional) - Login email
+//      - displayName: string (optional) - User name
+//      - deviceType: string (optional) - "desktop" or "mobile"
+//      - userAgent: string (optional) - User agent string
+//
+// 3. Collection: login_sessions/{sessionId}
+//    Document ID: Auto-generated
+//    Fields:
+//      - uid: string (required) - Auth user ID matching request.auth.uid
+//      - displayName: string (optional)
+//      - email: string (optional)
+//      - timestamp: timestamp (required)
+//      - loginLocal: string (optional)
+//      - userAgent: string (optional)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request is from an authenticated user
+    function isAuthenticated() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    // Check if the authenticated user is the document owner
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Ensure UID cannot be forged or tampered with
+    function uidMatches(userId) {
+      return !('uid' in request.resource.data) || request.resource.data.uid == userId;
+    }
+
+    // Ensure UID is not modified during an update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+             !('uid' in resource.data) ||
+             request.resource.data.uid == resource.data.uid;
+    }
+
+    // Validate email format if provided
+    function isValidOptionalEmail(data) {
+      return !('email' in data) ||
+             (data.email is string && data.email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"));
+    }
+
+    // Validate string length if present
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) ||
+             (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    // Validate user profile schema
+    function isValidUserProfile(userId) {
+      return uidMatches(userId) &&
+             isValidOptionalEmail(request.resource.data) &&
+             isValidOptionalString(request.resource.data, 'displayName', 120) &&
+             isValidOptionalString(request.resource.data, 'providerId', 50) &&
+             (!('watchData' in request.resource.data) || request.resource.data.watchData is map);
+    }
+
+    // Validate login history entry
+    function isValidLoginHistory(userId) {
+      return isOwner(userId) &&
+             isValidOptionalEmail(request.resource.data) &&
+             isValidOptionalString(request.resource.data, 'deviceType', 20);
+    }
+
+    // Validate global login session entry
+    function isValidLoginSession() {
+      return isAuthenticated() &&
+             request.resource.data.uid == request.auth.uid &&
+             isValidOptionalEmail(request.resource.data);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Users Collection & User Watch Data
+    match /users/{userId} {
+      // Only the user themselves can read and manage their account profile & watch data
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUserProfile(userId);
+      allow update: if isOwner(userId) && uidNotModified() && isValidUserProfile(userId);
+      allow delete: if isOwner(userId);
+
+      // Audit Log: User login history (Append-only by owner, cannot be modified or deleted)
+      match /login_history/{historyId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidLoginHistory(userId);
+        allow update, delete: if false;
+      }
+
+      // Allow any subcollections belonging to this user (e.g. user_data, custom settings)
+      match /{allSubcollections=**} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // Global Login Sessions Collection (Audit Trail)
+    match /login_sessions/{sessionId} {
+      // Users can record their own login session
+      allow create: if isValidLoginSession();
+      // Sessions cannot be read publicly or modified/deleted
+      allow read, update, delete: if false;
+    }
+
+    // Default Deny: Block all other unauthorized access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

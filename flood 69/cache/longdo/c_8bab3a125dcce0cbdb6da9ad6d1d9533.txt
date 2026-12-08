@@ -1,0 +1,1 @@
+{"road":"ถนนสุขุมวิท","dir":"forward","speed":16,"source":"real-time","lon":100.929459,"lat":13.029298}

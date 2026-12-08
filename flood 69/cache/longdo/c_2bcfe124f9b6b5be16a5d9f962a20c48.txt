@@ -1,0 +1,1 @@
+{"road":"ทางหลวงชนบทหมายเลข มค.4069","dir":"forward","speed":12,"source":"predicted","lon":103.244156,"lat":16.244616}

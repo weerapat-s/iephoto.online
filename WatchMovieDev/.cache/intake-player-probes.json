@@ -1,0 +1,167 @@
+[
+  {
+    "url": "https://www.overmovies.com/movies/merry-christmas-mr-lawrence-%E0%B9%80%E0%B8%A1%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%A3%E0%B8%B5%E0%B9%88%E0%B8%84%E0%B8%A3%E0%B8%B4%E0%B8%AA%E0%B8%95%E0%B9%8C%E0%B8%A1%E0%B8%B2%E0%B8%AA-%E0%B8%A1/",
+    "results": [
+      {
+        "option": {
+          "post": "103334",
+          "number": "1",
+          "type": "movie",
+          "title": "พากย์ไทย"
+        },
+        "status": 200,
+        "body": "{\"embed_url\":\"https:\\/\\/overmovies.nanaplayer.net\\/mv\\/658107\",\"type\":\"nanaplayer\"}"
+      }
+    ]
+  },
+  {
+    "url": "https://xn--62c1aesu6a0cxa4bdu9d.com/movie/to-the-hashira-training/",
+    "results": [
+      {
+        "option": {
+          "post": null,
+          "number": null,
+          "type": null,
+          "title": ""
+        },
+        "status": 200,
+        "body": "{\"embed_url\":\"\",\"type\":null}"
+      }
+    ]
+  },
+  {
+    "url": "https://xn--62c1aesu6a0cxa4bdu9d.com/movie/mugen-train/",
+    "results": [
+      {
+        "option": {
+          "post": null,
+          "number": null,
+          "type": null,
+          "title": ""
+        },
+        "status": 200,
+        "body": "{\"embed_url\":\"\",\"type\":null}"
+      }
+    ]
+  },
+  {
+    "url": "https://xn--62c1aesu6a0cxa4bdu9d.com/episodes/%E0%B8%94%E0%B8%B2%E0%B8%9A%E0%B8%9E%E0%B8%B4%E0%B8%86%E0%B8%B2%E0%B8%95%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B8%A3-5x1/",
+    "results": [
+      {
+        "option": {
+          "post": null,
+          "number": null,
+          "type": null,
+          "title": ""
+        },
+        "status": 200,
+        "body": "{\"embed_url\":\"\",\"type\":null}"
+      }
+    ]
+  },
+  {
+    "url": "https://xn--62c1aesu6a0cxa4bdu9d.com/episodes/%E0%B8%94%E0%B8%B2%E0%B8%9A%E0%B8%9E%E0%B8%B4%E0%B8%86%E0%B8%B2%E0%B8%95%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B8%A3-4x1/",
+    "results": [
+      {
+        "option": {
+          "post": null,
+          "number": null,
+          "type": null,
+          "title": ""
+        },
+        "status": 200,
+        "body": "{\"embed_url\":\"\",\"type\":null}"
+      }
+    ]
+  },
+  {
+    "url": "https://xn--62c1aesu6a0cxa4bdu9d.com/episodes/%E0%B8%94%E0%B8%B2%E0%B8%9A%E0%B8%9E%E0%B8%B4%E0%B8%86%E0%B8%B2%E0%B8%95%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B8%A3-3x1/",
+    "results": [
+      {
+        "option": {
+          "post": null,
+          "number": null,
+          "type": null,
+          "title": ""
+        },
+        "status": 200,
+        "body": "{\"embed_url\":\"\",\"type\":null}"
+      }
+    ]
+  },
+  {
+    "url": "https://xn--62c1aesu6a0cxa4bdu9d.com/episodes/%E0%B8%94%E0%B8%B2%E0%B8%9A%E0%B8%9E%E0%B8%B4%E0%B8%86%E0%B8%B2%E0%B8%95%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B8%A3-2x1/",
+    "results": [
+      {
+        "option": {
+          "post": null,
+          "number": null,
+          "type": null,
+          "title": ""
+        },
+        "status": 200,
+        "body": "{\"embed_url\":\"\",\"type\":null}"
+      }
+    ]
+  },
+  {
+    "url": "https://xn--62c1aesu6a0cxa4bdu9d.com/episodes/%E0%B8%94%E0%B8%B2%E0%B8%9A%E0%B8%9E%E0%B8%B4%E0%B8%86%E0%B8%B2%E0%B8%95%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B8%A3-1x1/",
+    "results": [
+      {
+        "option": {
+          "post": null,
+          "number": null,
+          "type": null,
+          "title": ""
+        },
+        "status": 200,
+        "body": "{\"embed_url\":\"\",\"type\":null}"
+      }
+    ]
+  },
+  {
+    "url": "https://animeruka.com/ep/mushoku-tensei-isekai-ittara-honki-dasu-season-3-ep-1/",
+    "results": [
+      {
+        "option": {
+          "post": "42816",
+          "number": "1",
+          "type": "tv",
+          "title": "หลัก"
+        },
+        "status": 404,
+        "body": "{\"code\":\"rest_no_route\",\"message\":\"\\u0e44\\u0e21\\u0e48\\u0e1e\\u0e1a route \\u0e17\\u0e35\\u0e48\\u0e40\\u0e01\\u0e35\\u0e48\\u0e22\\u0e27\\u0e02\\u0e49\\u0e2d\\u0e07\\u0e01\\u0e31\\u0e1a URL \\u0e41\\u0e25\\u0e30 request method\",\"data\":{\"status\":404}}"
+      }
+    ]
+  },
+  {
+    "url": "https://animeruka.com/ep/mushoku-tensei-ii-isekai-ittara-honki-dasu-part-2-ep-1/",
+    "results": [
+      {
+        "option": {
+          "post": "20806",
+          "number": "1",
+          "type": "tv",
+          "title": "หลัก"
+        },
+        "status": 404,
+        "body": "{\"code\":\"rest_no_route\",\"message\":\"\\u0e44\\u0e21\\u0e48\\u0e1e\\u0e1a route \\u0e17\\u0e35\\u0e48\\u0e40\\u0e01\\u0e35\\u0e48\\u0e22\\u0e27\\u0e02\\u0e49\\u0e2d\\u0e07\\u0e01\\u0e31\\u0e1a URL \\u0e41\\u0e25\\u0e30 request method\",\"data\":{\"status\":404}}"
+      }
+    ]
+  },
+  {
+    "url": "https://animeruka.com/ep/94665/",
+    "results": [
+      {
+        "option": {
+          "post": "14164",
+          "number": "1",
+          "type": "tv",
+          "title": "หลัก"
+        },
+        "status": 404,
+        "body": "{\"code\":\"rest_no_route\",\"message\":\"\\u0e44\\u0e21\\u0e48\\u0e1e\\u0e1a route \\u0e17\\u0e35\\u0e48\\u0e40\\u0e01\\u0e35\\u0e48\\u0e22\\u0e27\\u0e02\\u0e49\\u0e2d\\u0e07\\u0e01\\u0e31\\u0e1a URL \\u0e41\\u0e25\\u0e30 request method\",\"data\":{\"status\":404}}"
+      }
+    ]
+  }
+]

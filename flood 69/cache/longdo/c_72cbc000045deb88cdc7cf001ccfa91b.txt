@@ -1,0 +1,1 @@
+{"road":"ถนนรัชดาภิเษก","dir":"forward","speed":15,"source":"real-time","lon":100.560326,"lat":13.725359}

@@ -1,0 +1,354 @@
+{
+  "version": 1,
+  "timeZone": "Asia/Bangkok",
+  "leadDays": 10,
+  "reviewedAt": "2026-10-20",
+  "notes": "วันที่ตามจันทรคติใช้เฉพาะปีที่ตรวจสอบแล้ว ห้ามเดาวันปีถัดไป ภาพยนตร์ที่แนะนำคัดจากแนวเรื่อง ไม่ได้อ้างว่ามีเนื้อหาเกี่ยวกับเทศกาลโดยตรง",
+  "festivals": [
+    {
+      "id": "new-year",
+      "name": "วันขึ้นปีใหม่",
+      "rule": {
+        "kind": "fixed",
+        "monthDay": "01-01",
+        "durationDays": 2
+      },
+      "palette": [
+        "#b6adff",
+        "#84c7f5"
+      ],
+      "motif": "stars",
+      "tagline": "เริ่มปีใหม่กับเรื่องราวที่อยากจดจำ",
+      "tags": [
+        "Adventure",
+        "Comedy",
+        "Family"
+      ],
+      "featuredIds": [],
+      "sourceUrl": "https://www.set.or.th/th/about/event-calendar/holiday?year=2027"
+    },
+    {
+      "id": "children-day",
+      "name": "วันเด็กแห่งชาติ",
+      "rule": {
+        "kind": "weekday",
+        "month": 1,
+        "weekday": 6,
+        "nth": 2
+      },
+      "palette": [
+        "#f1ce78",
+        "#8cc8f3"
+      ],
+      "motif": "stars",
+      "tagline": "โลกแห่งจินตนาการสำหรับวันหยุด",
+      "tags": [
+        "Family"
+      ],
+      "featuredIds": [
+        "harry-potter"
+      ],
+      "sourceUrl": "https://www.thailand.go.th/events"
+    },
+    {
+      "id": "lunar-new-year",
+      "name": "ตรุษจีน",
+      "rule": {
+        "kind": "dated",
+        "dates": {
+          "2026": "2026-02-17",
+          "2027": "2027-02-06"
+        },
+        "durationDays": 3
+      },
+      "palette": [
+        "#efb85a",
+        "#f2797e"
+      ],
+      "motif": "lantern",
+      "tagline": "เรื่องราวการพบกันและการเริ่มต้นใหม่",
+      "tags": [
+        "Family",
+        "Historical",
+        "Comedy"
+      ],
+      "featuredIds": [
+        "kusuriya-no-hitorigoto"
+      ],
+      "sourceUrl": "https://www.labour.gov.hk/eng/news/latest_holidays2027.htm",
+      "dateSources": {
+        "2026": "https://www.hko.gov.hk/en/gts/astron2026/files/2026cal02.pdf",
+        "2027": "https://www.labour.gov.hk/eng/news/latest_holidays2027.htm"
+      }
+    },
+    {
+      "id": "valentine",
+      "name": "วาเลนไทน์",
+      "rule": {
+        "kind": "fixed",
+        "monthDay": "02-14"
+      },
+      "palette": [
+        "#f9a2c0",
+        "#c7a0ef"
+      ],
+      "motif": "heart",
+      "tagline": "เรื่องรักที่อยากแบ่งปัน",
+      "tags": [
+        "Romance"
+      ],
+      "featuredIds": [
+        "twenty-five-twenty-one",
+        "the-angel-next-door"
+      ],
+      "sourceUrl": "https://www.thailand.go.th/events"
+    },
+    {
+      "id": "makha-bucha",
+      "name": "วันมาฆบูชา",
+      "rule": {
+        "kind": "dated",
+        "dates": {
+          "2027": "2027-02-21"
+        }
+      },
+      "palette": [
+        "#e6c991",
+        "#b1b5cd"
+      ],
+      "motif": "lotus",
+      "tagline": "เรื่องเบา ๆ สำหรับช่วงพักใจ",
+      "tags": [
+        "Slice of Life",
+        "Family"
+      ],
+      "featuredIds": [],
+      "sourceUrl": "https://www.set.or.th/th/about/event-calendar/holiday?year=2027"
+    },
+    {
+      "id": "easter",
+      "name": "อีสเตอร์",
+      "rule": {
+        "kind": "easter"
+      },
+      "palette": [
+        "#bba9ed",
+        "#98d9bc"
+      ],
+      "motif": "bloom",
+      "tagline": "จินตนาการและการเริ่มต้นใหม่",
+      "tags": [
+        "Family",
+        "Magic"
+      ],
+      "featuredIds": [
+        "harry-potter"
+      ],
+      "sourceUrl": "https://www.timeanddate.com/holidays/common/easter-sunday"
+    },
+    {
+      "id": "songkran",
+      "name": "สงกรานต์",
+      "rule": {
+        "kind": "fixed",
+        "monthDay": "04-13",
+        "durationDays": 3
+      },
+      "palette": [
+        "#80d7e7",
+        "#9ab7f6"
+      ],
+      "motif": "water",
+      "tagline": "วันหยุดสดใส เรื่องสนุกที่ดูด้วยกัน",
+      "tags": [
+        "Comedy",
+        "Family",
+        "Adventure"
+      ],
+      "featuredIds": [
+        "spy-x-family",
+        "rick-and-morty"
+      ],
+      "sourceUrl": "https://www.set.or.th/th/about/event-calendar/holiday?year=2027"
+    },
+    {
+      "id": "vesak",
+      "name": "วันวิสาขบูชา",
+      "rule": {
+        "kind": "dated",
+        "dates": {
+          "2027": "2027-05-20"
+        }
+      },
+      "palette": [
+        "#e6c991",
+        "#b1b5cd"
+      ],
+      "motif": "lotus",
+      "tagline": "เรื่องเบา ๆ สำหรับช่วงพักใจ",
+      "tags": [
+        "Slice of Life",
+        "Family"
+      ],
+      "featuredIds": [],
+      "sourceUrl": "https://www.set.or.th/th/about/event-calendar/holiday?year=2027"
+    },
+    {
+      "id": "asalha-bucha",
+      "name": "วันอาสาฬหบูชา",
+      "rule": {
+        "kind": "dated",
+        "dates": {
+          "2027": "2027-07-18"
+        }
+      },
+      "palette": [
+        "#e6c991",
+        "#b1b5cd"
+      ],
+      "motif": "lotus",
+      "tagline": "เรื่องเบา ๆ สำหรับช่วงพักใจ",
+      "tags": [
+        "Slice of Life",
+        "Family"
+      ],
+      "featuredIds": [],
+      "sourceUrl": "https://www.set.or.th/th/about/event-calendar/holiday?year=2027"
+    },
+    {
+      "id": "mothers-day",
+      "name": "วันแม่แห่งชาติ",
+      "rule": {
+        "kind": "fixed",
+        "monthDay": "08-12"
+      },
+      "palette": [
+        "#a3c8fa",
+        "#bddedf"
+      ],
+      "motif": "bloom",
+      "tagline": "เรื่องราวของความผูกพัน",
+      "tags": [
+        "Family",
+        "Drama"
+      ],
+      "featuredIds": [],
+      "sourceUrl": "https://www.set.or.th/th/about/event-calendar/holiday?year=2027"
+    },
+    {
+      "id": "halloween",
+      "name": "ฮาโลวีน",
+      "rule": {
+        "kind": "fixed",
+        "monthDay": "10-31"
+      },
+      "palette": [
+        "#f3a35d",
+        "#b29be8"
+      ],
+      "motif": "moon",
+      "tagline": "ค่ำคืนลึกลับ กำลังใกล้เข้ามา",
+      "tags": [
+        "Mystery",
+        "Supernatural",
+        "Dark Fantasy",
+        "Magic"
+      ],
+      "featuredIds": [
+        "wednesday",
+        "jigokuraku",
+        "harry-potter",
+        "kaiju-no-8"
+      ],
+      "sourceUrl": "https://countdownhalloween.com/"
+    },
+    {
+      "id": "loy-krathong",
+      "name": "ลอยกระทง",
+      "rule": {
+        "kind": "dated",
+        "dates": {
+          "2026": "2026-11-24"
+        }
+      },
+      "palette": [
+        "#e8c78c",
+        "#8bc5db"
+      ],
+      "motif": "lotus",
+      "tagline": "แสงไฟและเรื่องราวในค่ำคืนพิเศษ",
+      "tags": [
+        "Romance",
+        "Fantasy"
+      ],
+      "featuredIds": [
+        "twenty-five-twenty-one"
+      ],
+      "sourceUrl": "https://thai.tourismthailand.org/Search-result/event?keyword=%E0%B8%A5%E0%B8%AD%E0%B8%A2%E0%B8%81%E0%B8%A3%E0%B8%97%E0%B8%87&menu=event&page=1&perpage=15&sort_by=datetime_updated_desc"
+    },
+    {
+      "id": "fathers-day",
+      "name": "วันพ่อแห่งชาติ",
+      "rule": {
+        "kind": "fixed",
+        "monthDay": "12-05"
+      },
+      "palette": [
+        "#efd08c",
+        "#b2c6e6"
+      ],
+      "motif": "stars",
+      "tagline": "เรื่องราวของครอบครัวและการเดินทาง",
+      "tags": [
+        "Family",
+        "Adventure"
+      ],
+      "featuredIds": [],
+      "sourceUrl": "https://www.set.or.th/th/about/event-calendar/holiday?year=2027"
+    },
+    {
+      "id": "christmas",
+      "name": "คริสต์มาส",
+      "rule": {
+        "kind": "fixed",
+        "monthDay": "12-25",
+        "durationDays": 2
+      },
+      "palette": [
+        "#90d1af",
+        "#e5c78b"
+      ],
+      "motif": "stars",
+      "tagline": "เรื่องมหัศจรรย์สำหรับค่ำคืนอบอุ่น",
+      "tags": [
+        "Family",
+        "Magic"
+      ],
+      "featuredIds": [
+        "harry-potter"
+      ],
+      "sourceUrl": "https://yourchristmascountdown.com/"
+    },
+    {
+      "id": "new-years-eve",
+      "name": "ส่งท้ายปีเก่า",
+      "rule": {
+        "kind": "fixed",
+        "monthDay": "12-31"
+      },
+      "palette": [
+        "#c3b3f3",
+        "#e5ce92"
+      ],
+      "motif": "stars",
+      "tagline": "คืนสุดท้ายของปี กับเรื่องที่ยังอยากดู",
+      "tags": [
+        "Adventure",
+        "Comedy",
+        "Family"
+      ],
+      "featuredIds": [],
+      "sourceUrl": "https://www.set.or.th/th/about/event-calendar/holiday?year=2027"
+    }
+  ]
+}

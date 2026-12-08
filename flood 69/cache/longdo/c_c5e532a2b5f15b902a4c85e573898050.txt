@@ -1,0 +1,1 @@
+{"road":"ทางพิเศษบูรพาวิถี","dir":"forward","speed":13,"source":"real-time","lon":100.703468,"lat":13.638040}

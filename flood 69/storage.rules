@@ -1,0 +1,36 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isUnder5MB() {
+      return request.resource.size < 5 * 1024 * 1024;
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+
+    // 1. Alert Evidence Snapshots (ภาพหลักฐานขณะเกิด Warning หรือ Critical)
+    match /snapshots/{allPaths=**} {
+      // อนุญาตให้ทุกคนเปิดดูภาพหลักฐานใน Gallery ได้
+      allow read: if true;
+      // ระบบสามารถอัปโหลดภาพ Snapshot ได้เมื่อเป็นไฟล์รูปภาพและขนาดไม่เกิน 5MB
+      allow create: if isImage() && isUnder5MB();
+      // ลบภาพหลักฐานได้เฉพาะ Admin ที่ Login แล้วเท่านั้น
+      allow delete: if isAuthenticated();
+      // ไม่อนุญาตให้อัปเดตไฟล์เดิมทับ (Immutability)
+      allow update: if false;
+    }
+
+    // ป้องกันโฟลเดอร์อื่นทั้งหมด
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

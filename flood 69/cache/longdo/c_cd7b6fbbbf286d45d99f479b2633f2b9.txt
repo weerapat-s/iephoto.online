@@ -1,0 +1,1 @@
+{"road":"ถนนเชื่อมต่อ","dir":"forward","speed":6,"source":"predicted","lon":100.462959,"lat":13.780238}

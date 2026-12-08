@@ -1,0 +1,125 @@
+{
+  "default": "pathumthani",
+  "stations": [
+    {
+      "id": "pathumthani",
+      "name": {
+        "th": "สวนเทพปทุม (เทศบาลเมืองปทุมธานี)",
+        "en": "Thep Pathum Park (Pathum Thani)"
+      },
+      "short_name": {
+        "th": "สวนเทพปทุม",
+        "en": "Pathumthani"
+      },
+      "waterway": "แม่น้ำเจ้าพระยา",
+      "source": "http://101.109.253.60:8999",
+      "stream_url": "http://101.109.253.60:8999/playlist.m3u8",
+      "has_stream": true,
+      "stream_type": "hls",
+      "detection_mode": "gauge",
+      "staff_paint": "yellow",
+      "still_water": false,
+      "warning_level": 2.20,
+      "critical_level": 2.50,
+      "ground_truth": 2.36,
+      "lat": 14.0208,
+      "lng": 100.5250,
+      "roi": {
+        "x_start": 264,
+        "x_end": 330,
+        "y_start": 0,
+        "y_end": 480
+      }
+    },
+    {
+      "id": "rangsit",
+      "name": {
+        "th": "รังสิต (ประตูระบายน้ำจุฬาลงกรณ์)",
+        "en": "Rangsit (Chulalongkorn Water Gate)"
+      },
+      "short_name": {
+        "th": "รังสิต",
+        "en": "Rangsit"
+      },
+      "waterway": "คลองรังสิตประยูรศักดิ์",
+      "source": "https://ipcamlive.com/6ab688b9f0f7d",
+      "stream_url": null,
+      "has_stream": false,
+      "stream_type": "photo",
+      "detection_mode": "none",
+      "staff_paint": "yellow",
+      "still_water": false,
+      "warning_level": 1.50,
+      "critical_level": 1.70,
+      "ground_truth": 1.94,
+      "lat": 13.9875,
+      "lng": 100.6150,
+      "roi": {
+        "x_start": 786,
+        "x_end": 966,
+        "y_start": 0,
+        "y_end": 1080
+      }
+    },
+    {
+      "id": "pathumbridge1",
+      "name": {
+        "th": "สะพานปทุมธานี 1 (โทรมาตร DWR TA100219)",
+        "en": "Pathum Thani Bridge 1 (DWR Telemetry)"
+      },
+      "short_name": {
+        "th": "สะพานปทุมธานี 1",
+        "en": "Pathum Bridge 1"
+      },
+      "waterway": "แม่น้ำเจ้าพระยา",
+      "source": "https://telemetry.dwr.go.th/reportCctv",
+      "stream_url": "./api/cctv-proxy.php?action=snapshot&stnId=67113bac-7195-4acb-8476-a5c746995e26",
+      "has_stream": false,
+      "stream_type": "photo",
+      "detection_mode": "blind",
+      "staff_paint": "none",
+      "still_water": false,
+      "warning_level": 13.0,
+      "critical_level": 14.0,
+      "ground_truth": 12.46,
+      "lat": 14.0195,
+      "lng": 100.5372,
+      "roi": {
+        "x_start": 600,
+        "x_end": 740,
+        "y_start": 401,
+        "y_end": 1080
+      }
+    },
+    {
+      "id": "pathumbridge2",
+      "name": {
+        "th": "สะพานปทุมธานี 2 (โทรมาตร DWR TC100224)",
+        "en": "Pathum Thani Bridge 2 (DWR Telemetry)"
+      },
+      "short_name": {
+        "th": "สะพานปทุมธานี 2",
+        "en": "Pathum Bridge 2"
+      },
+      "waterway": "แม่น้ำเจ้าพระยา",
+      "source": "https://telemetry.dwr.go.th/reportCctv",
+      "stream_url": "./api/cctv-proxy.php?action=snapshot&stnId=11ab94b3-acd2-41c1-8969-9de1ad240dac",
+      "has_stream": false,
+      "stream_type": "photo",
+      "detection_mode": "none",
+      "staff_paint": "none",
+      "still_water": false,
+      "warning_level": 11.5,
+      "critical_level": 12.0,
+      "ground_truth": 10.80,
+      "lat": 13.9930,
+      "lng": 100.5520,
+      "roi": {
+        "x_start": 943,
+        "x_end": 1083,
+        "y_start": 190,
+        "y_end": 1080
+      }
+    }
+  ]
+}

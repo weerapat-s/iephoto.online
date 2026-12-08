@@ -1,0 +1,1 @@
+{"road":"ถนนรามอินทรา","dir":"forward","speed":16,"source":"real-time","lon":100.597603,"lat":13.873899}

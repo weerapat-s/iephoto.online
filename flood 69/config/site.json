@@ -1,0 +1,12 @@
+{
+    "_readme": [
+        "ชื่อและค่าตั้งของเว็บ — แก้ไฟล์นี้แล้วมีผลทันที",
+        "googleMapsKey: Google Maps JavaScript API key (จำกัด HTTP referrer เป็นโดเมนของเว็บนี้ใน Google Cloud Console) — ใส่แล้วจะมีแผนที่ฐาน 'จราจร (Google)' แสดงสีความติดขัดของถนน · เว้นว่าง = ไม่แสดงตัวเลือกนี้",
+        "windy: false = ซ่อนปุ่ม Windy"
+    ],
+    "name": "Disaster Watch 69",
+    "tagline": "ศูนย์เฝ้าระวังภัยพิบัติ ไทยและประเทศรอบข้าง",
+    "owner": "เทศบาลเมืองปทุมธานี",
+    "googleMapsKey": "",
+    "windy": true
+}

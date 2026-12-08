@@ -1,0 +1,7 @@
+# Large video files (>100MB, unsupported by standard GitHub push)
+WatchMovieDev/assets/local-media/*.mp4
+
+# OS / editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini

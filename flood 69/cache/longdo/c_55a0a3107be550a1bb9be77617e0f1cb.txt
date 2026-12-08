@@ -1,0 +1,1 @@
+{"road":"ถนนสมเด็จพระปิ่นเกล้า","dir":"forward","speed":34,"source":"predicted","lon":100.481888,"lat":13.773258}

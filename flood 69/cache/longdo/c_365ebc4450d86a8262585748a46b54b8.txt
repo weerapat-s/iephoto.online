@@ -1,0 +1,1 @@
+{"road":"ถนนพระราม 4","dir":"reverse","speed":13,"source":"predicted","lon":100.559425,"lat":13.720161}

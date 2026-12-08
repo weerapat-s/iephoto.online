@@ -1,0 +1,1 @@
+{"road":"ถนนบรมราชชนนี","dir":"forward","speed":23,"source":"real-time","lon":100.243294,"lat":13.782386}

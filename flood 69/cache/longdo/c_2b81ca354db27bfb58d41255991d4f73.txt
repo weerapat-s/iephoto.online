@@ -1,0 +1,1 @@
+{"road":"ถนนอามีนาอุทิศ","dir":"forward","speed":9,"source":"predicted","lon":98.569672,"lat":16.721264}

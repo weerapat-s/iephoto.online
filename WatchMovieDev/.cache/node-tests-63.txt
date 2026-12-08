@@ -1,0 +1,514 @@
+TAP version 13
+# Subtest: repeated Firebase notification for current account keeps the player open
+ok 1 - repeated Firebase notification for current account keeps the player open
+  ---
+  duration_ms: 1.964292
+  type: 'test'
+  ...
+# Subtest: sign-in and account switch still return to home
+ok 2 - sign-in and account switch still return to home
+  ---
+  duration_ms: 1.299625
+  type: 'test'
+  ...
+# Subtest: sign-out stops playback and locks the page
+ok 3 - sign-out stops playback and locks the page
+  ---
+  duration_ms: 0.475833
+  type: 'test'
+  ...
+# Subtest: new arrivals deep link survives sign-in and is consumed once
+ok 4 - new arrivals deep link survives sign-in and is consumed once
+  ---
+  duration_ms: 0.482417
+  type: 'test'
+  ...
+# Subtest: failed hero image retries once then uses poster, without stale slides overwriting it
+ok 5 - failed hero image retries once then uses poster, without stale slides overwriting it
+  ---
+  duration_ms: 0.754041
+  type: 'test'
+  ...
+# Subtest: tile image recovery retries and falls back without an error loop
+ok 6 - tile image recovery retries and falls back without an error loop
+  ---
+  duration_ms: 0.61475
+  type: 'test'
+  ...
+# Subtest: episode pop-out opens the exact episode page before the series page
+ok 7 - episode pop-out opens the exact episode page before the series page
+  ---
+  duration_ms: 0.491959
+  type: 'test'
+  ...
+# Subtest: blocked episode pop-out opens the exact source in the current tab
+ok 8 - blocked episode pop-out opens the exact source in the current tab
+  ---
+  duration_ms: 0.546292
+  type: 'test'
+  ...
+# Subtest: native Nano source ID cannot absorb the following server JSON
+ok 9 - native Nano source ID cannot absorb the following server JSON
+  ---
+  duration_ms: 1.031875
+  type: 'test'
+  ...
+# Subtest: ANCC skips empty link and unwraps encoded proxy URLs
+ok 10 - ANCC skips empty link and unwraps encoded proxy URLs
+  ---
+  duration_ms: 0.851958
+  type: 'test'
+  ...
+# Subtest: YouTube sources resolve to embed player and popout options
+ok 11 - YouTube sources resolve to embed player and popout options
+  ---
+  duration_ms: 0.52225
+  type: 'test'
+  ...
+# Subtest: opening the source preserves the selected language variant
+ok 12 - opening the source preserves the selected language variant
+  ---
+  duration_ms: 0.498
+  type: 'test'
+  ...
+# Subtest: new catalog cards never invent a score when the source has none
+ok 13 - new catalog cards never invent a score when the source has none
+  ---
+  duration_ms: 0.981833
+  type: 'test'
+  ...
+# Subtest: initial cloud sync preserves newer remote progress and tags the returned account
+ok 14 - initial cloud sync preserves newer remote progress and tags the returned account
+  ---
+  duration_ms: 14.910125
+  type: 'test'
+  ...
+# Subtest: transaction rereads a concurrent bookmark instead of committing the earlier fetch
+ok 15 - transaction rereads a concurrent bookmark instead of committing the earlier fetch
+  ---
+  duration_ms: 1.326917
+  type: 'test'
+  ...
+# Subtest: account switch during initial read never writes or publishes the previous account
+ok 16 - account switch during initial read never writes or publishes the previous account
+  ---
+  duration_ms: 0.553542
+  type: 'test'
+  ...
+# Subtest: progress writes capture their payload and merge newer remote bookmarks atomically
+ok 17 - progress writes capture their payload and merge newer remote bookmarks atomically
+  ---
+  duration_ms: 0.721833
+  type: 'test'
+  ...
+# Subtest: queued writes cannot follow a changed account or report cloud success after failure
+ok 18 - queued writes cannot follow a changed account or report cloud success after failure
+  ---
+  duration_ms: 0.469
+  type: 'test'
+  ...
+# Subtest: trailers accept supported YouTube links and reject lookalike hosts and malformed IDs
+ok 19 - trailers accept supported YouTube links and reject lookalike hosts and malformed IDs
+  ---
+  duration_ms: 1.553125
+  type: 'test'
+  ...
+# Subtest: opening a trailer pauses the film and closing unloads the iframe and restores focus
+ok 20 - opening a trailer pauses the film and closing unloads the iframe and restores focus
+  ---
+  duration_ms: 0.9215
+  type: 'test'
+  ...
+# Subtest: missing trailers and signed-out users never create an external player
+ok 21 - missing trailers and signed-out users never create an external player
+  ---
+  duration_ms: 0.362
+  type: 'test'
+  ...
+# Subtest: new arrivals sort by import dates and saved legacy dates, without changing catalog order
+ok 22 - new arrivals sort by import dates and saved legacy dates, without changing catalog order
+  ---
+  duration_ms: 0.688917
+  type: 'test'
+  ...
+# Subtest: new badges expire after 30 days and never label undated or future items as new
+ok 23 - new badges expire after 30 days and never label undated or future items as new
+  ---
+  duration_ms: 0.421042
+  type: 'test'
+  ...
+# Subtest: legacy dates are labelled as first seen and displayed in Bangkok time
+ok 24 - legacy dates are labelled as first seen and displayed in Bangkok time
+  ---
+  duration_ms: 15.615167
+  type: 'test'
+  ...
+# Subtest: preview starts muted, confirms playback from YouTube and controls real audio
+ok 25 - preview starts muted, confirms playback from YouTube and controls real audio
+  ---
+  duration_ms: 1.632375
+  type: 'test'
+  ...
+# Subtest: changing slides while API loads cannot resurrect a stale iframe
+ok 26 - changing slides while API loads cannot resurrect a stale iframe
+  ---
+  duration_ms: 0.286167
+  type: 'test'
+  ...
+# Subtest: leaving the page before ready keeps the late player paused and rejects late playing
+ok 27 - leaving the page before ready keeps the late player paused and rejects late playing
+  ---
+  duration_ms: 0.202709
+  type: 'test'
+  ...
+# Subtest: blocked autoplay and provider errors retain a poster fallback and ignore old callbacks
+ok 28 - blocked autoplay and provider errors retain a poster fallback and ignore old callbacks
+  ---
+  duration_ms: 0.337042
+  type: 'test'
+  ...
+# Subtest: completed preview loops but stopped preview never reloads
+ok 29 - completed preview loops but stopped preview never reloads
+  ---
+  duration_ms: 0.692333
+  type: 'test'
+  ...
+# Subtest: carousel alternates trailer and artwork and wraps back with only one timer
+ok 30 - carousel alternates trailer and artwork and wraps back with only one timer
+  ---
+  duration_ms: 1.793
+  type: 'test'
+  ...
+# Subtest: paused, offscreen, hidden, modal and non-home states never keep an active carousel
+ok 31 - paused, offscreen, hidden, modal and non-home states never keep an active carousel
+  ---
+  duration_ms: 4.587792
+  type: 'test'
+  ...
+# Subtest: sign-out unloads the background trailer and clears its timer
+ok 32 - sign-out unloads the background trailer and clears its timer
+  ---
+  duration_ms: 0.75475
+  type: 'test'
+  ...
+# Subtest: rejects spoofed iframe events and old episode sessions
+ok 33 - rejects spoofed iframe events and old episode sessions
+  ---
+  duration_ms: 2.601083
+  type: 'test'
+  ...
+# Subtest: relative seek uses current absolute position and clamps to duration
+ok 34 - relative seek uses current absolute position and clamps to duration
+  ---
+  duration_ms: 1.533333
+  type: 'test'
+  ...
+# Subtest: volume uses 0..1 units and speed is sent to the current origin
+ok 35 - volume uses 0..1 units and speed is sent to the current origin
+  ---
+  duration_ms: 0.72475
+  type: 'test'
+  ...
+# Subtest: native pause and play are confirmed from video events
+ok 36 - native pause and play are confirmed from video events
+  ---
+  duration_ms: 0.660791
+  type: 'test'
+  ...
+# Subtest: no duration means playback controls remain unavailable
+ok 37 - no duration means playback controls remain unavailable
+  ---
+  duration_ms: 0.551917
+  type: 'test'
+  ...
+# Subtest: completed video triggers auto next exactly once per load
+ok 38 - completed video triggers auto next exactly once per load
+  ---
+  duration_ms: 0.483541
+  type: 'test'
+  ...
+# Subtest: stopping an embed rejects late state messages
+ok 39 - stopping an embed rejects late state messages
+  ---
+  duration_ms: 0.560291
+  type: 'test'
+  ...
+# Subtest: provider preference uses hls.js when native HLS and MediaSource are both available
+ok 40 - provider preference uses hls.js when native HLS and MediaSource are both available
+  ---
+  duration_ms: 1.270833
+  type: 'test'
+  ...
+# Subtest: HLS preference keeps native playback on devices without MediaSource support
+ok 41 - HLS preference keeps native playback on devices without MediaSource support
+  ---
+  duration_ms: 0.840333
+  type: 'test'
+  ...
+# Subtest: YouTube watch and youtu.be URLs are normalized to embed URL in MoviePlayer.load
+ok 42 - YouTube watch and youtu.be URLs are normalized to embed URL in MoviePlayer.load
+  ---
+  duration_ms: 0.873958
+  type: 'test'
+  ...
+# Subtest: resume handshake ignores initial zero and stale seek state until saved time is reached
+ok 43 - resume handshake ignores initial zero and stale seek state until saved time is reached
+  ---
+  duration_ms: 0.51575
+  type: 'test'
+  ...
+# Subtest: ghosts appear for eight seconds with at least 65 seconds between appearances and cycle corners
+ok 44 - ghosts appear for eight seconds with at least 65 seconds between appearances and cycle corners
+  ---
+  duration_ms: 1.22825
+  type: 'test'
+  ...
+# Subtest: snow stays bounded, grows gradually and cannot capture input or accessibility focus
+ok 45 - snow stays bounded, grows gradually and cannot capture input or accessibility focus
+  ---
+  duration_ms: 0.365083
+  type: 'test'
+  ...
+# Subtest: account preference and system reduced motion retain static corners only
+ok 46 - account preference and system reduced motion retain static corners only
+  ---
+  duration_ms: 0.818792
+  type: 'test'
+  ...
+# Subtest: playback, dialogs and hidden pages stop timers and conceal effects until safe to resume
+ok 47 - playback, dialogs and hidden pages stop timers and conceal effects until safe to resume
+  ---
+  duration_ms: 0.316541
+  type: 'test'
+  ...
+# Subtest: turning a theme off removes all particles and rejects pending ghost callbacks
+ok 48 - turning a theme off removes all particles and rejects pending ghost callbacks
+  ---
+  duration_ms: 0.252167
+  type: 'test'
+  ...
+# Subtest: reapplying an unchanged theme does not restart the ghost schedule
+ok 49 - reapplying an unchanged theme does not restart the ghost schedule
+  ---
+  duration_ms: 0.137667
+  type: 'test'
+  ...
+# Subtest: Halloween begins exactly ten Bangkok calendar days before October 31
+ok 50 - Halloween begins exactly ten Bangkok calendar days before October 31
+  ---
+  duration_ms: 12.058458
+  type: 'test'
+  ...
+# Subtest: theme grows monotonically, using Thai midnight even when UTC is still yesterday
+ok 51 - theme grows monotonically, using Thai midnight even when UTC is still yesterday
+  ---
+  duration_ms: 3.53175
+  type: 'test'
+  ...
+# Subtest: current festival wins overlapping preparation windows and resets after its last day
+ok 52 - current festival wins overlapping preparation windows and resets after its last day
+  ---
+  duration_ms: 1.239083
+  type: 'test'
+  ...
+# Subtest: Songkran lasts April 13–15 and second Saturday rule follows the year
+ok 53 - Songkran lasts April 13–15 and second Saturday rule follows the year
+  ---
+  duration_ms: 0.105875
+  type: 'test'
+  ...
+# Subtest: Gregorian Easter follows calendar rules; lunar festivals never guess unknown years
+ok 54 - Gregorian Easter follows calendar rules; lunar festivals never guess unknown years
+  ---
+  duration_ms: 0.237583
+  type: 'test'
+  ...
+# Subtest: festival tracking rolls into next year but reports unknown lunar dates honestly
+ok 55 - festival tracking rolls into next year but reports unknown lunar dates honestly
+  ---
+  duration_ms: 0.994333
+  type: 'test'
+  ...
+# Subtest: date-only countdown does not invent hours; unknown dates do not count down
+ok 56 - date-only countdown does not invent hours; unknown dates do not count down
+  ---
+  duration_ms: 0.227333
+  type: 'test'
+  ...
+# Subtest: exact countdown interprets explicit time as Bangkok and never becomes negative
+ok 57 - exact countdown interprets explicit time as Bangkok and never becomes negative
+  ---
+  duration_ms: 0.136334
+  type: 'test'
+  ...
+# Subtest: invalid dates, times and unsupported source schemes are rejected
+ok 58 - invalid dates, times and unsupported source schemes are rejected
+  ---
+  duration_ms: 0.68075
+  type: 'test'
+  ...
+# Subtest: source URLs are canonicalized without fetching pages or executing content
+ok 59 - source URLs are canonicalized without fetching pages or executing content
+  ---
+  duration_ms: 0.4845
+  type: 'test'
+  ...
+# Subtest: saved schedules and appearance preferences never cross account keys
+ok 60 - saved schedules and appearance preferences never cross account keys
+  ---
+  duration_ms: 0.800917
+  type: 'test'
+  ...
+# Subtest: corrupt or blocked storage cannot crash countdown startup
+ok 61 - corrupt or blocked storage cannot crash countdown startup
+  ---
+  duration_ms: 0.236083
+  type: 'test'
+  ...
+# Subtest: recommendations use existing tagged catalog content and avoid franchise duplicates
+ok 62 - recommendations use existing tagged catalog content and avoid franchise duplicates
+  ---
+  duration_ms: 5.860875
+  type: 'test'
+  ...
+# Subtest: calendar export keeps day-only dates and explicit Thai times distinct
+ok 63 - calendar export keeps day-only dates and explicit Thai times distinct
+  ---
+  duration_ms: 0.640708
+  type: 'test'
+  ...
+# Subtest: calendar export escapes content and folds UTF-8 lines within 75 bytes
+ok 64 - calendar export escapes content and folds UTF-8 lines within 75 bytes
+  ---
+  duration_ms: 0.303334
+  type: 'test'
+  ...
+# Subtest: every shipped festival has a unique ID, source and supported rule
+ok 65 - every shipped festival has a unique ID, source and supported rule
+  ---
+  duration_ms: 0.442792
+  type: 'test'
+  ...
+# Subtest: resume follows stable episode number after catalog reorder, not stale array index
+ok 66 - resume follows stable episode number after catalog reorder, not stale array index
+  ---
+  duration_ms: 0.942917
+  type: 'test'
+  ...
+# Subtest: legacy bookmarks without episode number still resolve and missing episode is safe
+ok 67 - legacy bookmarks without episode number still resolve and missing episode is safe
+  ---
+  duration_ms: 0.701167
+  type: 'test'
+  ...
+# Subtest: actual completion selects next available season; final completion leaves Continue Watching
+ok 68 - actual completion selects next available season; final completion leaves Continue Watching
+  ---
+  duration_ms: 0.191542
+  type: 'test'
+  ...
+# Subtest: near-end playback remains resumable until actual ended; legacy completion migrates
+ok 69 - near-end playback remains resumable until actual ended; legacy completion migrates
+  ---
+  duration_ms: 0.088417
+  type: 'test'
+  ...
+# Subtest: metadata at zero, invalid duration and unready events cannot erase progress
+ok 70 - metadata at zero, invalid duration and unready events cannot erase progress
+  ---
+  duration_ms: 0.165459
+  type: 'test'
+  ...
+# Subtest: switching episodes keeps independent bookmarks and preserves legacy entry
+ok 71 - switching episodes keeps independent bookmarks and preserves legacy entry
+  ---
+  duration_ms: 0.104125
+  type: 'test'
+  ...
+# Subtest: rewatching a completed episode creates fresh progress rather than resuming credits
+ok 72 - rewatching a completed episode creates fresh progress rather than resuming credits
+  ---
+  duration_ms: 0.146208
+  type: 'test'
+  ...
+# Subtest: cloud merge selects latest timestamp even if older progress is further along
+ok 73 - cloud merge selects latest timestamp even if older progress is further along
+  ---
+  duration_ms: 0.157584
+  type: 'test'
+  ...
+# Subtest: cloud merge retains newer per-episode progress from both devices
+ok 74 - cloud merge retains newer per-episode progress from both devices
+  ---
+  duration_ms: 0.425458
+  type: 'test'
+  ...
+# Subtest: app does not write metadata zero, saves paused position and completion under scoped key
+ok 75 - app does not write metadata zero, saves paused position and completion under scoped key
+  ---
+  duration_ms: 1.704917
+  type: 'test'
+  ...
+# Subtest: signed-out app never persists a previous account playback
+ok 76 - signed-out app never persists a previous account playback
+  ---
+  duration_ms: 0.8675
+  type: 'test'
+  ...
+# Subtest: storage failure preserves in-memory progress and does not throw
+ok 77 - storage failure preserves in-memory progress and does not throw
+  ---
+  duration_ms: 1.3205
+  type: 'test'
+  ...
+# Subtest: legacy array-only bookmark keeps its saved time during migration
+ok 78 - legacy array-only bookmark keeps its saved time during migration
+  ---
+  duration_ms: 0.057708
+  type: 'test'
+  ...
+# Subtest: repeated unchanged media events do not create extra progress writes
+ok 79 - repeated unchanged media events do not create extra progress writes
+  ---
+  duration_ms: 0.0425
+  type: 'test'
+  ...
+# Subtest: empty seasons are skipped when advancing after completion
+ok 80 - empty seasons are skipped when advancing after completion
+  ---
+  duration_ms: 0.055292
+  type: 'test'
+  ...
+# Subtest: ending with autoplay disabled offers next episode without scheduling playback
+ok 81 - ending with autoplay disabled offers next episode without scheduling playback
+  ---
+  duration_ms: 0.937959
+  type: 'test'
+  ...
+# Subtest: opted-in autoplay waits ten seconds before advancing
+ok 82 - opted-in autoplay waits ten seconds before advancing
+  ---
+  duration_ms: 1.336291
+  type: 'test'
+  ...
+# Subtest: pagehide flushes recent local progress even when playback time has not changed
+ok 83 - pagehide flushes recent local progress even when playback time has not changed
+  ---
+  duration_ms: 1.025917
+  type: 'test'
+  ...
+# Subtest: opening an external-only episode stops the previous video and clears playing UI
+ok 84 - opening an external-only episode stops the previous video and clears playing UI
+  ---
+  duration_ms: 1.662084
+  type: 'test'
+  ...
+1..84
+# tests 84
+# suites 0
+# pass 84
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 82.927708

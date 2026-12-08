@@ -1,0 +1,1 @@
+{"road":"กรุงเทพฯ-นนทบุรี 31","dir":"forward","speed":6,"source":"predicted","lon":100.532173,"lat":13.823501}

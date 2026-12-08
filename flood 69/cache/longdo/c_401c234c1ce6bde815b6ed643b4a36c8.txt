@@ -1,0 +1,1 @@
+{"meta":{"hasmore":false,"start":0,"end":-1,"keyword":"ถนนคนเดินหน้าจวนผู้ว่าฯ","lon":100.062,"lat":15.186},"data":[]}

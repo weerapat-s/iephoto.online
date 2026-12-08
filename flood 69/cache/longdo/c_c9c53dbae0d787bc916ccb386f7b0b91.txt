@@ -1,0 +1,1 @@
+{"road":"ซอยลาดพร้าว 94 (ซอยปัญจมิตร)","dir":"forward","speed":6,"source":"predicted","lon":100.611160,"lat":13.780107}

@@ -1,0 +1,21 @@
+# WatchMovie — Web Hosting URL Rewrites (Apache / Litespeed / DirectAdmin / cPanel)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /WatchMovieDev/
+
+    # Health API
+    RewriteRule ^api/health$ proxy.php?action=health [QSA,L]
+    RewriteRule ^api/ping$ proxy.php?action=health [QSA,L]
+
+    # Video stream proxies
+    RewriteRule ^nano-proxy/proxy\.php$ proxy.php [QSA,L]
+    RewriteRule ^yt-proxy/proxy\.php$ proxy.php [QSA,L]
+    RewriteRule ^nano-proxy/(.*)$ proxy.php?action=nano&sub=$1 [QSA,L]
+    RewriteRule ^yt-proxy/(.*)$ proxy.php?action=yt&sub=$1 [QSA,L]
+    RewriteRule ^media-proxy$ proxy.php?action=media [QSA,L]
+    RewriteRule ^proxy-player$ proxy.php?action=player [QSA,L]
+    RewriteRule ^source/player-bridge\.js$ player-bridge.js [QSA,L]
+    RewriteRule ^video/player-bridge\.js$ player-bridge.js [QSA,L]
+    RewriteRule ^source/(.*)$ proxy.php?action=source&sub=$1 [QSA,L]
+    RewriteRule ^video/(.*)$ proxy.php?action=video&sub=$1 [QSA,L]
+</IfModule>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+    <defs>
+        <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="50%" stop-color="#1e293b"/>
+            <stop offset="100%" stop-color="#090d16"/>
+        </linearGradient>
+        <linearGradient id="camGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#0284c7"/>
+        </linearGradient>
+        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+        </filter>
+    </defs>
+    <!-- Background -->
+    <rect width="640" height="360" fill="url(#bgGrad)"/>
+    
+    <!-- Subtle Grid Lines -->
+    <path d="M0 60 H640 M0 120 H640 M0 180 H640 M0 240 H640 M0 300 H640" stroke="#334155" stroke-width="0.5" stroke-opacity="0.25"/>
+    <path d="M80 0 V360 M160 0 V360 M240 0 V360 M320 0 V360 M400 0 V360 M480 0 V360 M560 0 V360" stroke="#334155" stroke-width="0.5" stroke-opacity="0.25"/>
+
+    <!-- Radar / Camera Circle -->
+    <circle cx="320" cy="140" r="48" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+    <circle cx="320" cy="140" r="56" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.6"/>
+
+    <!-- Camera Icon -->
+    <g transform="translate(296, 116)" fill="url(#camGrad)" filter="url(#glow)">
+        <path d="M4 10 C4 7.79 5.79 6 8 6 H28 C30.21 6 32 7.79 32 10 V26 C32 28.21 30.21 30 28 30 H8 C5.79 30 4 28.21 4 26 Z M36 12 L44 6 V30 L36 24 Z"/>
+        <!-- Slanted slash / offline signal indicator -->
+        <circle cx="18" cy="18" r="4" fill="#0f172a"/>
+        <line x1="2" y1="34" x2="46" y2="2" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Status Badge -->
+    <g transform="translate(240, 215)">
+        <rect width="160" height="24" rx="12" fill="rgba(239, 68, 68, 0.15)" stroke="#ef4444" stroke-width="1"/>
+        <circle cx="18" cy="12" r="4" fill="#ef4444"/>
+        <text x="32" y="16" fill="#f87171" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700">CAMERA OFFLINE</text>
+    </g>
+
+    <!-- Text Messages -->
+    <text x="320" y="265" fill="#f1f5f9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="600" text-anchor="middle">สัญญาณภาพออฟไลน์ชั่วคราว</text>
+    <text x="320" y="292" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" text-anchor="middle">กำลังพยายามเชื่อมต่อสัญญาณภาพ หรือกดปุ่มเปิดสตรีมสดด้านล่างเพื่อเรียกดู</text>
+</svg>

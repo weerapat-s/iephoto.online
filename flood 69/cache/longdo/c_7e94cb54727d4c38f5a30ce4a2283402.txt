@@ -1,0 +1,1 @@
+{"road":"ถนนจรัญสนิทวงศ์","dir":"forward","speed":14,"source":"real-time","lon":100.473473,"lat":13.731026}

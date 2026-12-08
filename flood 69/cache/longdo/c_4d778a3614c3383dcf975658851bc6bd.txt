@@ -1,0 +1,1 @@
+{"meta":{"hasmore":false,"start":0,"end":-1,"keyword":"องค์พระสมุทรเจดีย์","lon":100.596,"lat":13.598},"data":[]}

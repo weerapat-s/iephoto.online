@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "kind": "baseline",
+      "itemId": "rick-and-morty",
+      "title": "ริค แอนด์ มอร์ตี้",
+      "type": "anime",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T07:12:16+00:00",
+      "sources": [
+        "https://animegojos.com/list/2003/",
+        "https://animegojos.com/list/2004/",
+        "https://animegojos.com/list/2005/",
+        "https://animegojos.com/list/2006/",
+        "https://animegojos.com/list/2007/",
+        "https://animegojos.com/list/2008/",
+        "https://animegojos.com/list/2009/"
+      ],
+      "episodeCount": 71,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "a0fbacc50b1bbd60728f"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "kaiju-no-8",
+      "title": "ไคจูหมายเลข 8 (Kaijuu 8-gou)",
+      "type": "anime",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T07:12:16+00:00",
+      "sources": [
+        "https://animegojos.com/list/2019/",
+        "https://animegojos.com/list/2548/"
+      ],
+      "episodeCount": 23,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "f3ae633235ccfa613eef"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "jigokuraku",
+      "title": "สุขาวดีอเวจี",
+      "type": "anime",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T07:12:16+00:00",
+      "sources": [
+        "https://animegojos.com/list/2678/",
+        "https://animegojos.com/list/2774/"
+      ],
+      "episodeCount": 25,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "fff12f39c62cee2348f1"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "spy-x-family",
+      "title": "สปาย × แฟมิลี",
+      "type": "anime",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T07:12:16+00:00",
+      "sources": [
+        "https://animegojos.com/list/2665/",
+        "https://animegojos.com/list/2666/",
+        "https://animegojos.com/list/2667/"
+      ],
+      "episodeCount": 50,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "c8a3a7ff3c90bf88e541"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "kusuriya-no-hitorigoto",
+      "title": "สืบคดีปริศนา หมอยาตำรับโคมแดง",
+      "type": "anime",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T07:12:16+00:00",
+      "sources": [
+        "https://animegojos.com/list/2197/",
+        "https://animegojos.com/list/2579/",
+        "https://animegojos.com/list/3121/"
+      ],
+      "episodeCount": 49,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "0e3b57ee630c448dc941"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "chainsmoker-cat",
+      "title": "แมวสาวอมควัน (Chainsmoker Cat)",
+      "type": "anime",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T07:12:16+00:00",
+      "sources": [
+        "https://animegojos.com/list/3081/"
+      ],
+      "episodeCount": 11,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "ce5d134b2ed42faba545"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "hanaori-san",
+      "title": "คุณฮานาโอริเกิดใหม่ครั้งนี้ก็ขอมีเรื่อง",
+      "type": "anime",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T07:12:16+00:00",
+      "sources": [
+        "https://animegojos.com/list/3067/"
+      ],
+      "episodeCount": 12,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "9f18360053c56cdd3b9b"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "twenty-five-twenty-one",
+      "title": "ยี่สิบห้า ยี่สิบเอ็ด (Twenty Five Twenty One)",
+      "type": "series",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T19:43:31+00:00",
+      "sources": [
+        "https://www.seriedayz.com/twenty-five-twenty-one/"
+      ],
+      "episodeCount": 16,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "9190882139f75b1e44d1"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "oh-boy-was-i-wrong-about-her",
+      "title": "เพื่อนสมัยเด็กที่เคยคิดว่าเป็นผู้ชายดันกลายเป็นสาวสวยในโรงเรียนใหม่",
+      "type": "anime",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T19:43:31+00:00",
+      "sources": [
+        "https://animegojos.com/list/3098/"
+      ],
+      "episodeCount": 11,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "4f7ff0cadb5a3ec00f21"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "rich-girl-caretaker",
+      "title": "ผู้ดูแลเด็กสาว: ผมกลายเป็นผู้ดูแลแบบลับ ๆ ของคุณหนู ฯ",
+      "type": "anime",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T19:43:31+00:00",
+      "sources": [
+        "https://animegojos.com/list/3027/"
+      ],
+      "episodeCount": 12,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "22b5c1ae4587aa509117"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "the-angel-next-door",
+      "title": "ขาดคุณนางฟ้าข้างห้องไป ผมคงมีชีวิตต่อไปไม่ได้อีกแล้ว",
+      "type": "anime",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T19:43:31+00:00",
+      "sources": [
+        "https://animegojos.com/list/2135/",
+        "https://animegojos.com/list/2875/"
+      ],
+      "episodeCount": 24,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "806f0ce05dc579487d12"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "oroka-na-tenshi-wa-akuma-to-odoru",
+      "title": "นางฟ้าที่แสนโง่เขลา ผู้ร่ายรำกับปีศาจ (Oroka na Tenshi wa Akuma to Odoru)",
+      "type": "anime",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-11T20:45:31+00:00",
+      "sources": [],
+      "episodeCount": 12,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "6957f425113cb8625d4a"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "gate-jieitai",
+      "title": "GATE หน่วยรบตะลุยโลกต่างมิติ",
+      "type": "anime",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T19:43:31+00:00",
+      "sources": [
+        "https://anifume.com/907"
+      ],
+      "episodeCount": 24,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "c064c08863a46ba7ec46"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "wednesday",
+      "title": "เวนส์เดย์ (Wednesday)",
+      "type": "series",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T19:43:31+00:00",
+      "sources": [
+        "https://hubserieshds.com/title/2729/",
+        "https://hubserieshds.com/title/4083/"
+      ],
+      "episodeCount": 16,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "1314f7a7269e51dc73f3"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "harry-potter",
+      "title": "แฮร์รี่ พอตเตอร์ (ภาค 1 - 7.2 ครบทุกภาค)",
+      "type": "movie",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T07:12:16+00:00",
+      "sources": [],
+      "episodeCount": 8,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "c0cfa9af16f2a46d9cc2"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "harry-potter-1",
+      "title": "ภาค 1: แฮร์รี่ พอตเตอร์กับศิลาอาถรรพ์ (2001)",
+      "type": "movie",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T07:12:16+00:00",
+      "sources": [],
+      "episodeCount": 1,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "217eda1c8218e885190f"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "harry-potter-2",
+      "title": "ภาค 2: แฮร์รี่ พอตเตอร์กับห้องแห่งความลับ (2002)",
+      "type": "movie",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T07:12:16+00:00",
+      "sources": [],
+      "episodeCount": 1,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "c50ee58675c910b3debd"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "harry-potter-3",
+      "title": "ภาค 3: แฮร์รี่ พอตเตอร์กับนักโทษแห่งอัซคาบัน (2004)",
+      "type": "movie",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T07:12:16+00:00",
+      "sources": [],
+      "episodeCount": 1,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "fe6eded5d7e8e9af1854"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "harry-potter-4",
+      "title": "ภาค 4: แฮร์รี่ พอตเตอร์กับถ้วยอัคนี (2005)",
+      "type": "movie",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T07:12:16+00:00",
+      "sources": [],
+      "episodeCount": 1,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "b225df26eff86a9baace"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "harry-potter-5",
+      "title": "ภาค 5: แฮร์รี่ พอตเตอร์กับภาคีนกฟีนิกซ์ (2007)",
+      "type": "movie",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T07:12:16+00:00",
+      "sources": [],
+      "episodeCount": 1,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "a2dd45b98d28d61d07b6"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "harry-potter-6",
+      "title": "ภาค 6: แฮร์รี่ พอตเตอร์กับเจ้าชายเลือดผสม (2009)",
+      "type": "movie",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T07:12:16+00:00",
+      "sources": [],
+      "episodeCount": 1,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "d72b07889a9334fdd59a"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "harry-potter-7",
+      "title": "ภาค 7.1: แฮร์รี่ พอตเตอร์กับเครื่องรางยมทูต ภาค 1 (2010)",
+      "type": "movie",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T07:12:16+00:00",
+      "sources": [],
+      "episodeCount": 1,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "a8c42637776e2dac4401"
+    },
+    {
+      "kind": "baseline",
+      "itemId": "harry-potter-8",
+      "title": "ภาค 7.2: แฮร์รี่ พอตเตอร์กับเครื่องรางยมทูต ภาค 2 (2011)",
+      "type": "movie",
+      "recordedAt": "2026-10-19",
+      "addedAt": null,
+      "catalogedAt": "2026-10-09T07:12:16+00:00",
+      "sources": [],
+      "episodeCount": 1,
+      "reason": "Initial catalog snapshot; original import date is unknown unless addedAt exists.",
+      "id": "ee8b1d01abe6dc389cd4"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"road":"ถนนอิสรภาพ","dir":"reverse","speed":11,"source":"real-time","lon":100.480820,"lat":13.744411}

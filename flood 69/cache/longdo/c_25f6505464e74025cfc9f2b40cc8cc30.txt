@@ -1,0 +1,1 @@
+{"road":"ทางหลวงแผ่นดินหมายเลข 3375","dir":"reverse","speed":22,"source":"predicted","lon":101.102135,"lat":12.888443}

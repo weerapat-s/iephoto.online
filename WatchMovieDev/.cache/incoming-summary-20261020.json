@@ -1,0 +1,59 @@
+[
+  {
+    "id": "merry-christmas-mr-lawrence",
+    "seasons": 1,
+    "episodes": 1,
+    "languages": [
+      "th"
+    ]
+  },
+  {
+    "id": "sasaki-to-pii-chan",
+    "seasons": 1,
+    "episodes": 12,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "one-punch-man",
+    "seasons": 3,
+    "episodes": 49,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "demon-slayer",
+    "seasons": 5,
+    "episodes": 63,
+    "languages": [
+      "th"
+    ]
+  },
+  {
+    "id": "mushoku-tensei",
+    "seasons": 3,
+    "episodes": 62,
+    "languages": [
+      "ja",
+      "th"
+    ]
+  },
+  {
+    "id": "demon-slayer-mugen-train",
+    "seasons": 1,
+    "episodes": 1,
+    "languages": [
+      "th"
+    ]
+  },
+  {
+    "id": "demon-slayer-to-the-hashira-training",
+    "seasons": 1,
+    "episodes": 1,
+    "languages": [
+      "th-cam"
+    ]
+  }
+]

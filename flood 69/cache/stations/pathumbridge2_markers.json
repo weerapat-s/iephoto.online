@@ -1,0 +1,19 @@
+{
+  "markers": [
+    {
+      "label": "วิกฤต",
+      "level": 12.0,
+      "color": "red"
+    },
+    {
+      "label": "อันตราย",
+      "level": 11.5,
+      "color": "orange"
+    },
+    {
+      "label": "เฝ้าระวัง",
+      "level": 11.0,
+      "color": "yellow"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"meta":{"hasmore":false,"start":0,"end":-1,"keyword":"สภ.คูคต","lon":100.538,"lat":13.995},"data":[]}

@@ -1,0 +1,1 @@
+{"road":"สายไหม 7","dir":"reverse","speed":6,"source":"predicted","lon":100.638542,"lat":13.922240}

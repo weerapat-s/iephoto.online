@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://overmovies.nanaplayer.net/mv/658107",
+    "status": 200,
+    "final": "https://overmovies.nanaplayer.net/mv/658107",
+    "type": "text/html; charset=UTF-8",
+    "xfo": null,
+    "csp": null,
+    "size": 14377,
+    "key": "5fbb5f795721ae28",
+    "snippets": [
+      "pt\" src=\"https://ssl.p.jwpcdn.com/player/v/8.39.2/jwplayer.js\"></script>\n    <script type=\"text/javascript\">jwplayer.key=\"Fk2cFp/M1ZB+9ZMkFMSRizFMxQ9lPVBj8CSP2ofpCTQ6ZQ6opsofhA==\";</script>\n</head>\n<body>\n\n    <div class=\"modal fade modal-error\" id=\"pop-error\" tabindex=\"-1\" role=\"dialog\" a",
+      ".js\"></script>\n    <script type=\"text/javascript\">jwplayer.key=\"Fk2cFp/M1ZB+9ZMkFMSRizFMxQ9lPVBj8CSP2ofpCTQ6ZQ6opsofhA==\";</script>\n</head>\n<body>\n\n    <div class=\"modal fade modal-error\" id=\"pop-error\" tabindex=\"-1\" role=\"dialog\" aria-hidden=\"true\">\n        <div class=\"modal-dialog\">\n    "
+    ]
+  },
+  {
+    "url": "https://animemami.xyz/v/Xv1mddiM4Wzf5fr",
+    "status": 200,
+    "final": "https://animemami.xyz/v/Xv1mddiM4Wzf5fr",
+    "type": "text/html; charset=UTF-8",
+    "xfo": null,
+    "csp": "frame-ancestors 'self' localhost animemami.xyz animeruka.com",
+    "size": 3815,
+    "key": "b0f8f99f9824001e",
+    "snippets": [
+      "0e35\\u0e48 1 \\u0e0b\\u0e31\\u0e1a\\u0e44\\u0e17\\u0e22.mp4&quot;,&quot;slug&quot;:&quot;Xv1mddiM4Wzf5fr&quot;,&quot;url&quot;:&quot;https:\\/\\/cdn2.maimeorder.com\\/hls\\/WUZBVmZ2cFllcnA5Um9vNlBJOTlodz09xxxxaXU0OHFnWTk5ZFk0SnFmTmZTZUFuNWkrK1Zjd09yNTBxM2NHbjZQOVdnN2V1V0lxS0xCMklNQUtuWGYvRkhZNw==.tx"
+    ]
+  },
+  {
+    "url": "https://meeplayer.com/play/af6d1c1113742f78196887448ec0adf4",
+    "status": 200,
+    "final": "https://finplayer.meeplayer.com/p2p/af6d1c1113742f78196887448ec0adf4",
+    "type": "text/html; charset=utf-8",
+    "xfo": null,
+    "csp": "frame-ancestors 'self' *;",
+    "size": 6743,
+    "key": "ce155c7542b2bbd3",
+    "snippets": []
+  },
+  {
+    "url": "https://streaming.tonytonychopper.com/playback/f/m7V0BpC6/",
+    "status": 200,
+    "final": "https://streaming.tonytonychopper.com/playback/f/m7V0BpC6/",
+    "type": "text/html; charset=UTF-8",
+    "xfo": null,
+    "csp": null,
+    "size": 4476,
+    "key": "5ae4c5d242b747d4",
+    "snippets": [
+      "=\"https://streaming.tonytonychopper.com/assets/js/jwplayer.js\"></script> <script src=\"https://streaming.tonytonychopper.com/assets/js/detector.js\"></script> <script src=\"https://streaming.tonytonychopper.com/assets/js/custom.js\"></script> <script type=\"text/javascript\"> var vid = \"m7V0BpC6",
+      "onfig = \"https://streaming.tonytonychopper.com/\"; jwplayer.key = \"64HPbvSQorQcd52B8XFuhMtEoitbvY/EXJmMBfKcXZQU2Rnn\"; document.addEventListener(\"contextmenu\", function(e){ e.preventDefault(); }, false); </script></head><body> <div id=\"video-container\"> <div class=\"pl-loader\" id=\"pl-loader\" "
+    ]
+  }
+]

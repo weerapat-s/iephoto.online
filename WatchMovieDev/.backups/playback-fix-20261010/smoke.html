@@ -1,0 +1,9 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><title>ทดสอบการเล่นวิดีโอ WatchMovie</title>
+<style>body{background:#0b1018;color:white;font:18px system-ui;margin:30px}video{width:100%;max-height:65vh;background:black}button{padding:12px;margin:8px}iframe{width:100%;height:65vh}</style>
+<h1>ทดสอบการเล่นวิดีโอ WatchMovie</h1><button id="ancc">Rick and Morty — ตอน 1</button><button id="nano">Wednesday — ตอน 1</button><button id="play">เล่น / หยุด</button><button id="seek">ข้าม 60 วินาที</button><p id="status">เลือกวิดีโอเพื่อทดสอบ</p><p id="time"></p><video id="video" playsinline hidden></video><iframe id="frame" style="display:none"></iframe>
+<script src="/vendor/hls.min.js"></script><script src="/player.js"></script><script>
+const player=new MoviePlayer({video:document.querySelector('video'),iframe:document.querySelector('iframe'),onState(s){document.getElementById('time').textContent=`${s.currentTime.toFixed(1)} / ${s.duration.toFixed(1)} วินาที`;},onStatus(s,m){document.getElementById('status').textContent=s+' '+m;},onEnded(){}});
+document.getElementById('ancc').onclick=()=>player.load('/proxy.php?action=yt&sub=playg.php&uid=l2hyi5Wdt5hw1aOFeVrXk3OVaZtvi2Wdh2pwp6ZVrVU',{hls:true});
+document.getElementById('nano').onclick=()=>player.load('/proxy.php?action=nano&sub=play2.php&uid=ZKCvX5XBrWmq2YZZjZKlpLmFgImsd5uxh5yQv7eWqY-6',{hls:true});
+document.getElementById('play').onclick=()=>player.toggle();document.getElementById('seek').onclick=()=>player.relative(60);
+</script></html>

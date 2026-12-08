@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siam Crazy Slots V8 - รุ่น ALL IN วัดใจ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #2e0228;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 0, 150, 0.2) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 200, 0, 0.2) 0%, transparent 20%);
+            overflow-x: hidden;
+        }
+        
+        .reel-container {
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.9);
+            background: linear-gradient(180deg, #f0f0f0 0%, #ffffff 50%, #e0e0e0 100%);
+        }
+        
+        .blur-motion {
+            filter: blur(8px);
+            transform: translateY(50px) scale(0.9);
+            opacity: 0.8;
+        }
+
+        .gold-text {
+            background: linear-gradient(to bottom, #fff700 0%, #ffcc00 40%, #ff9900 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.5);
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+        }
+
+        /* Suspense Effect */
+        .reel-suspense {
+            border: 4px solid red;
+            box-shadow: 0 0 20px red;
+            animation: suspense-pulse 0.2s infinite;
+            filter: blur(2px) !important;
+        }
+
+        @keyframes suspense-pulse {
+            0% { transform: scale(1); border-color: red; }
+            50% { transform: scale(1.05); border-color: yellow; }
+            100% { transform: scale(1); border-color: red; }
+        }
+
+        /* Money Rain Effect */
+        .money-rain {
+            position: fixed;
+            top: -50px;
+            z-index: 50;
+            animation: fall linear forwards;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Jackpot Effects */
+        .shake-screen {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both infinite;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0) rotate(-1deg); }
+            20%, 80% { transform: translate3d(4px, 0, 0) rotate(2deg); }
+            30%, 50%, 70% { transform: translate3d(-8px, 0, 0) rotate(-2deg); }
+            40%, 60% { transform: translate3d(8px, 0, 0) rotate(1deg); }
+        }
+
+        .disco-bg {
+            animation: disco 0.5s infinite;
+        }
+
+        @keyframes disco {
+            0% { background-color: #ff0000; }
+            25% { background-color: #00ff00; }
+            50% { background-color: #0000ff; }
+            75% { background-color: #ffff00; }
+            100% { background-color: #ff00ff; }
+        }
+
+        .confetti-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 9999;
+            display: none;
+            background-color: rgba(0,0,0,0.9);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .win-text-glow {
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff00de, 0 0 30px #ff00de;
+        }
+
+        .multiplier-box {
+            background: conic-gradient(from 0deg, #ff4545, #ffa600, #ffff00, #6aff00, #00fff2, #4545ff, #c300ff, #ff4545);
+            animation: spin-bg 2s linear infinite;
+        }
+
+        @keyframes spin-bg {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Custom Select Style */
+        select option {
+            background-color: #1e293b;
+            color: white;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-white flex flex-col items-center justify-center p-2 relative transition-colors duration-200" id="main-body">
+
+    <!-- Confetti / Jackpot Overlay -->
+    <div id="confetti-container" class="confetti-overlay pointer-events-auto cursor-pointer">
+        <h1 class="text-6xl md:text-9xl font-black text-yellow-300 drop-shadow-[0_10px_10px_rgba(0,0,0,1)] animate-bounce text-center leading-tight win-text-glow">
+            JACKPOT<br>แตกยับ!!!
+        </h1>
+        <div id="jackpot-amount-show" class="text-4xl md:text-6xl font-mono text-green-400 font-bold mt-4">
+            +50,000.00
+        </div>
+        <p class="text-white text-xl mt-8 animate-pulse border border-white px-4 py-2 rounded-full">แตะหน้าจอเพื่อรับเงิน</p>
+    </div>
+
+    <!-- Header -->
+    <div class="w-full max-w-lg mb-2 text-center z-10">
+        <h1 class="text-5xl md:text-6xl font-black gold-text mb-1 tracking-tighter transform -rotate-2">
+            🎰 สล็อตสายฮา 🎰
+        </h1>
+        <div class="flex justify-center gap-2 mt-2">
+            <div class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg border border-blue-400">
+                หมุนไปแล้ว: <span id="spin-counter-display" class="text-yellow-300 text-lg">0</span> รอบ
+            </div>
+            <div class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded transform rotate-3 border border-red-400 shadow-lg">
+                Win Rate 10%
+            </div>
+        </div>
+        
+        <!-- Grand Jackpot Display -->
+        <div class="mt-4 bg-black/50 border-4 border-yellow-500 rounded-2xl p-2 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-[shimmer_2s_infinite]"></div>
+            <p class="text-yellow-400 text-xs font-bold uppercase tracking-widest">รางวัลใหญ่ไฟกระพริบ</p>
+            <p id="jackpot-display" class="text-4xl font-mono font-black text-white drop-shadow-md">50,000.00</p>
+        </div>
+    </div>
+
+    <!-- Main Game Area -->
+    <div class="bg-indigo-950 p-4 md:p-6 rounded-3xl border-[6px] border-pink-500 shadow-[0_0_50px_rgba(236,72,153,0.6)] w-full max-w-lg relative z-10">
+        
+        <!-- Multiplier Section -->
+        <div class="absolute -top-6 -right-4 w-24 h-24 z-20">
+            <div class="multiplier-box rounded-full w-full h-full p-1 shadow-xl animate-none">
+                <div class="bg-black w-full h-full rounded-full flex flex-col items-center justify-center border-4 border-white">
+                    <span class="text-[10px] text-gray-400 font-bold">BONUS</span>
+                    <span id="multiplier-display" class="text-3xl font-black text-yellow-400">x1</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reels Display -->
+        <div class="flex gap-2 mb-4 bg-black p-3 pb-8 rounded-xl border-4 border-purple-600 relative overflow-hidden h-48 items-center shadow-[0_0_20px_#a855f7]">
+            <!-- Win Line -->
+            <div class="absolute w-full h-2 bg-red-600 top-1/2 left-0 transform -translate-y-1/2 z-0 opacity-50"></div>
+            <div class="absolute w-full top-1/2 left-0 transform -translate-y-1/2 flex justify-between px-2 z-0">
+                <span class="text-red-600 font-bold text-xl">◀</span>
+                <span class="text-red-600 font-bold text-xl">▶</span>
+            </div>
+
+            <!-- Reel 1 -->
+            <div class="flex-1 bg-white h-36 rounded-lg reel-container flex items-center justify-center z-10 border-r-2 border-gray-300">
+                <div id="reel1" class="text-7xl select-none transform transition-transform filter drop-shadow-lg">💩</div>
+            </div>
+            <!-- Reel 2 -->
+            <div class="flex-1 bg-white h-36 rounded-lg reel-container flex items-center justify-center z-10 border-r-2 border-gray-300">
+                <div id="reel2" class="text-7xl select-none transform transition-transform filter drop-shadow-lg">👽</div>
+            </div>
+            <!-- Reel 3 -->
+            <div class="flex-1 bg-white h-36 rounded-lg reel-container flex items-center justify-center z-10">
+                <div id="reel3" class="text-7xl select-none transform transition-transform filter drop-shadow-lg">🧦</div>
+            </div>
+        </div>
+
+        <!-- Message Box -->
+        <div class="text-center mb-4 min-h-[3rem] flex items-center justify-center bg-black/40 rounded-lg p-1 border border-slate-600">
+            <p id="message" class="text-white font-bold text-lg md:text-xl animate-pulse">
+                พร้อมจะรวย(ทิพย์)รึยัง? กดเลย! 👇
+            </p>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="grid grid-cols-2 gap-2 mb-4 bg-slate-900 p-2 rounded-xl border border-slate-700 shadow-inner">
+            <div class="text-center border-r border-slate-700 pr-2">
+                <p class="text-blue-300 text-[10px] uppercase font-bold">กระเป๋าตังค์ (บาท)</p>
+                <p id="credits" class="text-lg md:text-xl font-mono text-green-400 font-bold">1,000.00</p>
+            </div>
+            <div class="text-center">
+                <p class="text-purple-300 text-[10px] uppercase font-bold">ชนะล่าสุด</p>
+                <p id="last-win" class="text-lg md:text-xl font-mono text-yellow-400 font-bold">0.00</p>
+            </div>
+        </div>
+
+        <!-- Betting Controls -->
+        <div class="bg-slate-800 p-2 rounded-xl mb-4 border border-slate-600">
+            <p class="text-orange-300 text-[10px] uppercase font-bold mb-1 text-center">เลือกจำนวนเดิมพัน</p>
+            <div class="flex items-center gap-2">
+                <div class="relative flex-1">
+                    <select id="bet-selector" onchange="updateBetFromSelector()" class="w-full bg-slate-900 text-white font-bold py-2 px-3 rounded-lg border border-slate-500 focus:outline-none focus:border-yellow-500 appearance-none text-center">
+                        <option value="5">5 บาท</option>
+                        <option value="10" selected>10 บาท</option>
+                        <option value="20">20 บาท</option>
+                        <option value="50">50 บาท</option>
+                        <option value="100">100 บาท</option>
+                        <option value="200">200 บาท</option>
+                        <option value="500">500 บาท</option>
+                        <option value="1000">1,000 บาท</option>
+                    </select>
+                    <!-- Custom Arrow -->
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white">
+                        <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                    </div>
+                </div>
+                
+                <button onclick="setAllIn()" class="bg-gradient-to-r from-red-600 to-red-800 hover:from-red-500 hover:to-red-700 text-white font-black text-sm py-2 px-4 rounded-lg border-b-4 border-red-900 active:border-b-0 active:translate-y-1 shadow-[0_0_15px_rgba(255,0,0,0.5)] animate-pulse">
+                    ALL IN !!!
+                </button>
+            </div>
+            <p class="text-center text-xs text-gray-400 mt-1">เดิมพันปัจจุบัน: <span id="current-bet-display" class="text-white font-bold">10.00</span></p>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex gap-3">
+            <button id="auto-btn" onclick="toggleAuto()" class="flex-1 bg-gray-700 hover:bg-gray-600 text-gray-300 font-bold py-4 rounded-2xl border-b-4 border-gray-900 active:border-b-0 active:translate-y-1 transition-all text-sm shadow-lg">
+                ออโต้<br>(ขี้เกียจ)
+            </button>
+            <button id="spin-btn" onclick="spin()" class="flex-[2] bg-gradient-to-b from-pink-500 via-red-500 to-red-700 hover:from-pink-400 hover:to-red-600 text-white font-black text-2xl md:text-3xl py-4 rounded-2xl border-b-[6px] border-red-900 active:border-b-0 active:translate-y-1 shadow-[0_5px_20px_rgba(220,38,38,0.5)] transition-all flex flex-col items-center justify-center leading-none group">
+                <span class="group-active:scale-95 transition-transform">หมุนเลย!</span>
+                <span class="text-[10px] font-normal opacity-80 mt-1">รุ่น ALL IN วัดใจ</span>
+            </button>
+        </div>
+        
+        <div class="mt-4 text-center flex justify-center gap-2">
+             <button onclick="togglePaytable()" class="text-xs text-slate-400 underline hover:text-white bg-slate-800/50 px-3 py-2 rounded-lg border border-slate-600">📜 อัตราจ่าย</button>
+             <button onclick="openTopUpModal()" class="flex-1 text-sm font-bold text-black bg-gradient-to-r from-yellow-300 to-yellow-500 hover:from-yellow-400 hover:to-yellow-600 px-3 py-2 rounded-lg border-b-4 border-yellow-700 active:border-b-0 active:translate-y-1 transition-all">💳 ร้านค้าเติมเงิน</button>
+        </div>
+    </div>
+
+    <!-- Paytable Modal -->
+    <div id="paytable" class="fixed inset-0 bg-black/90 hidden z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-slate-800 p-6 rounded-3xl border-2 border-pink-500 max-w-sm w-full relative max-h-[90vh] overflow-y-auto">
+            <button onclick="togglePaytable()" class="absolute top-2 right-4 text-3xl text-slate-400 hover:text-white">&times;</button>
+            <h2 class="text-2xl font-black text-pink-400 mb-4 text-center">📜 โพยสายฮา</h2>
+            <div class="space-y-3 text-sm">
+                <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                    <span class="text-2xl">🤡🤡🤡</span> 
+                    <div class="text-right"><span class="text-yellow-400 font-bold block">x100 (JACKPOT)</span></div>
+                </div>
+                <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                    <span class="text-2xl">💸💸💸</span> 
+                    <div class="text-right"><span class="text-yellow-400 font-bold block">x50 (รวยเละ)</span></div>
+                </div>
+                <!-- Other items -->
+                <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                    <span class="text-2xl">👻👻👻</span> 
+                    <div class="text-right"><span class="text-green-400 font-bold block">x20</span></div>
+                </div>
+                <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                    <span class="text-2xl">👽👽👽</span> 
+                    <div class="text-right"><span class="text-green-400 font-bold block">x10</span></div>
+                </div>
+                <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                    <span class="text-2xl">🍺🍺🍺</span> 
+                    <div class="text-right"><span class="text-white font-bold block">x5</span></div>
+                </div>
+                 <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                    <span class="text-2xl">🍕🍕🍕</span> 
+                    <div class="text-right"><span class="text-white font-bold block">x3</span></div>
+                </div>
+                 <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                    <span class="text-2xl">🧦🧦🧦</span> 
+                    <div class="text-right"><span class="text-white font-bold block">x2</span></div>
+                </div>
+                 <div class="flex items-center justify-between border-b border-slate-700 pb-1">
+                    <span class="text-2xl">💩💩💩</span> 
+                    <div class="text-right"><span class="text-gray-400 font-bold block">x1 (คืนทุน)</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Up Modal -->
+    <div id="topup-modal" class="fixed inset-0 bg-black/90 hidden z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-slate-900 p-6 rounded-3xl border-2 border-yellow-500 max-w-sm w-full relative">
+            <button onclick="closeTopUpModal()" class="absolute top-2 right-4 text-3xl text-slate-400 hover:text-white">&times;</button>
+            <h2 class="text-3xl font-black text-yellow-400 mb-2 text-center">💳 เลือกแพ็กเกจ</h2>
+            <div class="space-y-3">
+                <button onclick="addCredit(100)" class="w-full bg-slate-700 hover:bg-slate-600 text-white p-3 rounded-xl border border-slate-500 flex justify-between items-center group">
+                    <div class="text-left"><div class="font-bold text-yellow-300">Set ยาจก</div><div class="text-xs text-slate-300">ฟรี (100.00)</div></div>
+                    <span class="text-xl group-hover:scale-125 transition-transform">🤏</span>
+                </button>
+                <button onclick="addCredit(1000)" class="w-full bg-blue-900 hover:bg-blue-800 text-white p-3 rounded-xl border border-blue-500 flex justify-between items-center group">
+                    <div class="text-left"><div class="font-bold text-blue-300">Set คนพอมีตังค์</div><div class="text-xs text-blue-200">เติม 500 (1,000.00)</div></div>
+                    <span class="text-xl group-hover:scale-125 transition-transform">💵</span>
+                </button>
+                <button onclick="addCredit(5000)" class="w-full bg-purple-900 hover:bg-purple-800 text-white p-3 rounded-xl border border-purple-500 flex justify-between items-center group">
+                    <div class="text-left"><div class="font-bold text-purple-300">Set ป๋าจัดให้</div><div class="text-xs text-purple-200">เติม 2,000 (5,000.00)</div></div>
+                    <span class="text-xl group-hover:scale-125 transition-transform">💎</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const symbols = ['💩', '🧦', '🍕', '🍺', '👽', '👻', '💸', '🤡'];
+        const winWeights = [35, 25, 20, 10, 5, 3, 1.5, 0.5]; 
+        
+        let credits = 1000.00;
+        let bet = 10.00;
+        let spinCount = 0;
+        let isSpinning = false;
+        let autoSpin = false;
+        let jackpotAmount = 50000.00;
+        let jackpotTimeout;
+
+        // Elements
+        const reels = [document.getElementById('reel1'), document.getElementById('reel2'), document.getElementById('reel3')];
+        const creditDisplay = document.getElementById('credits');
+        const winDisplay = document.getElementById('last-win');
+        const messageDisplay = document.getElementById('message');
+        const jackpotDisplay = document.getElementById('jackpot-display');
+        const spinBtn = document.getElementById('spin-btn');
+        const autoBtn = document.getElementById('auto-btn');
+        const multiplierDisplay = document.getElementById('multiplier-display');
+        const confettiContainer = document.getElementById('confetti-container');
+        const mainBody = document.getElementById('main-body');
+        const topupModal = document.getElementById('topup-modal');
+        const spinCounterDisplay = document.getElementById('spin-counter-display');
+        const jackpotAmountShow = document.getElementById('jackpot-amount-show');
+        const betSelector = document.getElementById('bet-selector');
+        const currentBetDisplay = document.getElementById('current-bet-display');
+
+        confettiContainer.addEventListener('click', function() {
+            resetJackpotEffect();
+        });
+
+        // --- Utils ---
+        function formatMoney(amount) {
+            return amount.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        }
+
+        // --- Core Game Logic ---
+        let reelStoppedState = [false, false, false];
+
+        function getWeightedSymbol(forceHighTier = false) {
+            if (forceHighTier) {
+                const highTierSymbols = ['👽', '👻', '💸', '🤡'];
+                return highTierSymbols[Math.floor(Math.random() * highTierSymbols.length)];
+            }
+            const totalWeight = winWeights.reduce((acc, w) => acc + w, 0);
+            let random = Math.random() * totalWeight;
+            for (let i = 0; i < symbols.length; i++) {
+                if (random < winWeights[i]) return symbols[i];
+                random -= winWeights[i];
+            }
+            return symbols[0];
+        }
+
+        function getPureRandomSymbol() {
+            return symbols[Math.floor(Math.random() * symbols.length)];
+        }
+
+        // --- Betting System ---
+        function updateBetFromSelector() {
+            if(isSpinning) return;
+            const val = parseFloat(betSelector.value);
+            if(val > credits) {
+                showMessage("เงินไม่พอสำหรับยอดนี้!", "text-red-400");
+                // Reset to lowest or keep current? Let's just visually update but check on spin
+            }
+            bet = val;
+            updateBetUI();
+        }
+
+        function setAllIn() {
+            if(isSpinning) return;
+            if(credits <= 0) {
+                showMessage("หมดตัวแล้วพี่! เติมเงินก่อน", "text-red-500");
+                return;
+            }
+            bet = credits;
+            
+            // Add a temporary option to selector for display purposes
+            // Or just update the text display
+            updateBetUI();
+            showMessage(`🔥 ALL IN! ทุ่มหมดตัว ${formatMoney(bet)} บาท!! 🔥`, "text-red-500 font-black");
+            
+            // Auto spin immediately for excitement? Optional. Let's just set it.
+        }
+
+        function updateBetUI() {
+            currentBetDisplay.innerText = formatMoney(bet);
+        }
+        
+        function openTopUpModal() { topupModal.classList.remove('hidden'); }
+        function closeTopUpModal() { topupModal.classList.add('hidden'); }
+        
+        function addCredit(amount) {
+            credits += amount;
+            updateCreditUI();
+            closeTopUpModal();
+            showMessage(`💰 เติมเงินสำเร็จ +${formatMoney(amount)}`, "text-green-400");
+        }
+        
+        function updateCreditUI() { 
+            creditDisplay.innerText = formatMoney(credits); 
+        }
+        
+        function showMessage(text, colorClass) {
+            messageDisplay.innerText = text;
+            messageDisplay.className = "font-bold text-lg md:text-xl animate-pulse " + (colorClass || "text-white");
+        }
+        
+        function togglePaytable() { document.getElementById('paytable').classList.toggle('hidden'); }
+        
+        function toggleAuto() {
+            autoSpin = !autoSpin;
+            updateAutoButton();
+            if (autoSpin && !isSpinning) spin();
+        }
+
+        function updateAutoButton() {
+            if (autoSpin) {
+                autoBtn.classList.replace('bg-gray-700', 'bg-green-600');
+                autoBtn.innerHTML = "หยุด";
+            } else {
+                autoBtn.classList.replace('bg-green-600', 'bg-gray-700');
+                autoBtn.innerHTML = "ออโต้";
+            }
+        }
+
+        function updateJackpot() {
+            jackpotAmount += (Math.random() * 2);
+            jackpotDisplay.innerText = formatMoney(jackpotAmount);
+        }
+        setInterval(updateJackpot, 3000);
+
+        function resetJackpotEffect() {
+            clearTimeout(jackpotTimeout);
+            document.body.classList.remove('shake-screen');
+            mainBody.classList.remove('disco-bg');
+            confettiContainer.style.display = 'none';
+        }
+
+        function createMoneyRain() {
+            const moneySymbols = ['💸', '💵', '💰', '🤑'];
+            const numberOfMoney = 30; 
+            for (let i = 0; i < numberOfMoney; i++) {
+                setTimeout(() => {
+                    const money = document.createElement('div');
+                    money.classList.add('money-rain');
+                    money.innerText = moneySymbols[Math.floor(Math.random() * moneySymbols.length)];
+                    money.style.left = Math.random() * 100 + 'vw';
+                    money.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    money.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(money);
+                    setTimeout(() => { money.remove(); }, 4000);
+                }, i * 100);
+            }
+        }
+
+        async function spin() {
+            if (isSpinning) return;
+            resetJackpotEffect();
+
+            // Validate Bet
+            if (bet > credits) {
+                // If betting "fixed" amounts but credit dropped below
+                if (bet !== credits) { // If not ALL IN mode
+                     showMessage(`❌ เงินไม่พอเดิมพัน ${formatMoney(bet)}!`, "text-red-500");
+                     // Stop Auto
+                     if (autoSpin) {
+                        autoSpin = false;
+                        updateAutoButton();
+                     }
+                     openTopUpModal();
+                     return;
+                }
+            }
+            
+            if (credits < 5) { // Minimum threshold logic
+                 showMessage("❌ เงินต่ำกว่าขั้นต่ำ (5 บาท)! กรุณาเติมเงิน", "text-red-500");
+                 if (autoSpin) {
+                    autoSpin = false;
+                    updateAutoButton();
+                 }
+                 openTopUpModal();
+                 return;
+            }
+
+            // Init Spin
+            isSpinning = true;
+            credits -= bet;
+            spinCount++;
+            spinCounterDisplay.innerText = spinCount;
+            updateCreditUI();
+            winDisplay.innerText = "0.00";
+            
+            // Reset Stop Flags
+            reelStoppedState = [false, false, false];
+
+            // Random Multiplier
+            multiplierDisplay.innerText = "x?";
+            multiplierDisplay.parentElement.classList.add('animate-spin');
+            messageDisplay.innerText = "กำลังหมุน... ลุ้นตัวโก่ง!";
+            messageDisplay.className = "text-white font-bold text-lg md:text-xl animate-pulse";
+            spinBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            // --- RESULT CALCULATION ---
+            let finalResults = [];
+            let isForceWin = (spinCount % 20 === 0);
+            
+            if (isForceWin) {
+                const sym = getWeightedSymbol(true);
+                finalResults = [sym, sym, sym];
+            } else {
+                const RANDOM_WIN_RATE = 0.10; // Win Rate 10%
+                const isRandomWin = Math.random() < RANDOM_WIN_RATE;
+
+                if (isRandomWin) {
+                    const sym = getWeightedSymbol(false);
+                    finalResults = [sym, sym, sym];
+                } else {
+                    const sym = getWeightedSymbol(false);
+                    if (Math.random() < 0.6) { // Near miss
+                        finalResults = [sym, sym, getPureRandomSymbol()];
+                        while(finalResults[2] === sym) finalResults[2] = getPureRandomSymbol();
+                    } else {
+                        finalResults = [getPureRandomSymbol(), getPureRandomSymbol(), getPureRandomSymbol()];
+                    }
+                }
+            }
+
+            // --- ANIMATION LOOP ---
+            const spinInterval = setInterval(() => {
+                reels.forEach((reel, index) => {
+                    if (!reelStoppedState[index]) {
+                        reel.innerText = getPureRandomSymbol();
+                        reel.classList.add('blur-motion');
+                        reel.classList.remove('reel-suspense');
+                    }
+                });
+            }, 60);
+
+            // Stop Reel 1
+            await new Promise(r => setTimeout(r, 600));
+            reelStoppedState[0] = true;
+            reels[0].innerText = finalResults[0];
+            reels[0].classList.remove('blur-motion');
+            reels[0].style.transform = "scale(1.2)";
+            setTimeout(() => reels[0].style.transform = "scale(1)", 150);
+
+            // Stop Reel 2
+            await new Promise(r => setTimeout(r, 400));
+            reelStoppedState[1] = true;
+            reels[1].innerText = finalResults[1];
+            reels[1].classList.remove('blur-motion');
+            reels[1].style.transform = "scale(1.2)";
+            setTimeout(() => reels[1].style.transform = "scale(1)", 150);
+
+            // Suspense Logic
+            const isSuspense = finalResults[0] === finalResults[1];
+            if (isSuspense) {
+                if(!isForceWin) showMessage("😲 จะมาไหม!? ลุ้นตัวโก่ง!", "text-red-500 scale-110");
+                reels[2].classList.add('reel-suspense');
+                await new Promise(r => setTimeout(r, 2000));
+            } else {
+                await new Promise(r => setTimeout(r, 400));
+            }
+
+            // Stop Reel 3
+            clearInterval(spinInterval);
+            reelStoppedState[2] = true;
+            reels[2].innerText = finalResults[2];
+            reels[2].classList.remove('blur-motion');
+            reels[2].classList.remove('reel-suspense');
+            reels[2].style.transform = "scale(1.4)";
+            setTimeout(() => reels[2].style.transform = "scale(1)", 200);
+
+            // Multiplier
+            let finalMultiplier = 1;
+            if (Math.random() > 0.6) { 
+                const multis = [2, 3, 5, 10];
+                finalMultiplier = multis[Math.floor(Math.random() * multis.length)];
+            }
+            multiplierDisplay.parentElement.classList.remove('animate-spin');
+            multiplierDisplay.innerText = "x" + finalMultiplier;
+            if (finalMultiplier > 1) multiplierDisplay.classList.add('text-red-500');
+
+            checkWin(finalResults, finalMultiplier, isForceWin);
+            
+            isSpinning = false;
+            spinBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+            if (autoSpin) {
+                // If stopped by Jackpot in checkWin, autoSpin will be false here already
+                if (autoSpin && credits >= bet) {
+                    setTimeout(spin, 1500);
+                } else if (autoSpin && credits < bet) {
+                    autoSpin = false;
+                    updateAutoButton();
+                    showMessage("❌ เงินหมดระหว่างออโต้!", "text-red-500");
+                }
+            }
+        }
+
+        function checkWin(results, multiplier, isForced) {
+            const [r1, r2, r3] = results;
+            let symbolVal = 0;
+
+            if (r1 === r2 && r2 === r3) {
+                switch(r1) {
+                    case '🤡': symbolVal = 100; break;
+                    case '💸': symbolVal = 50; break;
+                    case '👻': symbolVal = 20; break;
+                    case '👽': symbolVal = 10; break;
+                    case '🍺': symbolVal = 5; break;
+                    case '🍕': symbolVal = 3; break;
+                    case '🧦': symbolVal = 2; break;
+                    case '💩': symbolVal = 1; break;
+                }
+            }
+
+            if (symbolVal > 0) {
+                let baseWin = bet * symbolVal;
+                let totalWin = baseWin * multiplier;
+                credits += totalWin;
+                
+                let currentWinDisplay = 0;
+                const winStep = totalWin / 20;
+                const winInterval = setInterval(() => {
+                    currentWinDisplay += winStep;
+                    if(currentWinDisplay >= totalWin) {
+                        currentWinDisplay = totalWin;
+                        clearInterval(winInterval);
+                    }
+                    winDisplay.innerText = formatMoney(currentWinDisplay);
+                }, 30);
+
+                updateCreditUI();
+                
+                let msg = symbolVal >= 50 ? "🔥 แตกยับ! รวยเละ!" : "🎉 ยินดีด้วย!";
+                if (isForced) msg = "🎁 โบนัสรอบที่ 20 แตกแล้ว!";
+                if (multiplier > 1) msg += ` (คูณ ${multiplier}!)`;
+                showMessage(msg, "text-yellow-400");
+                
+                createMoneyRain();
+
+                // *** CRITICAL UPDATE: STOP AUTO SPIN ON JACKPOT/FORCED WIN ***
+                if (symbolVal >= 50 || isForced) { 
+                    if(autoSpin) {
+                        autoSpin = false; // Stop Auto
+                        updateAutoButton(); // Reset Button UI
+                        msg += " (หยุดออโต้เพื่อให้ท่านฉลอง!)";
+                        showMessage(msg, "text-yellow-400");
+                    }
+                    triggerJackpot(totalWin);
+                } else if (symbolVal >= 20) {
+                    triggerBigWinEffect();
+                }
+            } else {
+                showMessage("😢 เกลือจ้า! ลองอีกที", "text-gray-400");
+            }
+        }
+
+        function triggerJackpot(amount) {
+            resetJackpotEffect();
+            jackpotAmountShow.innerText = "+" + formatMoney(amount); 
+            document.body.classList.add('shake-screen');
+            mainBody.classList.add('disco-bg');
+            confettiContainer.style.display = 'flex';
+            
+            jackpotTimeout = setTimeout(() => {
+                resetJackpotEffect();
+            }, 6000);
+        }
+
+        function triggerBigWinEffect() {
+            mainBody.style.backgroundColor = "#4ade80";
+            setTimeout(() => mainBody.style.backgroundColor = "", 300);
+        }
+    </script>
+</body>
+</html>

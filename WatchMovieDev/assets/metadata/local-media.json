@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "downloadDir": "/Users/wasuratsomdet/Downloads/หนังที่ดาวน์โหลด",
+  "files": {
+    "swapped-2026": {
+      "id": "swapped-2026",
+      "title": "Swapped (2026) · สลับร่างผจญภัย",
+      "path": "/Users/wasuratsomdet/Downloads/หนังที่ดาวน์โหลด/Swapped 2026 สลับร่างผจญภัย.mp4",
+      "fallbackPath": "assets/local-media/swapped-2026.mp4",
+      "serverPath": "assets/local-media/Swapped 2026 สลับร่างผจญภัย.mp4",
+      "mimeType": "video/mp4",
+      "codecs": "avc1.640032, mp4a.40.2",
+      "resolution": "1920x1080",
+      "fps": 24,
+      "duration": 6108.9,
+      "sizeBytes": 2567418372,
+      "fastStart": true
+    },
+    "zootopia-2": {
+      "id": "zootopia-2",
+      "title": "Zootopia 2 (2025) · นครสัตว์มหาสนุก 2",
+      "path": "/Users/wasuratsomdet/Downloads/หนังที่ดาวน์โหลด/Zootopia 2 2025 นครสัตว์มหาสนุก 2.mp4",
+      "fallbackPath": "assets/local-media/zootopia-2.mp4",
+      "serverPath": "assets/local-media/Zootopia 2 2025 นครสัตว์มหาสนุก 2.mp4",
+      "mimeType": "video/mp4",
+      "codecs": "avc1.64002a, mp4a.40.2",
+      "resolution": "1920x804",
+      "fps": 24,
+      "duration": 5922.7,
+      "sizeBytes": 2870797987,
+      "fastStart": true
+    },
+    "the-polar-express": {
+      "id": "the-polar-express",
+      "title": "The Polar Express (2004) · โพลาร์ เอ็กซ์เพรส รถด่วนขั้วโลก",
+      "path": "/Users/wasuratsomdet/Downloads/หนังที่ดาวน์โหลด/The Polar Express (2004) - Player.mp4",
+      "fallbackPath": "assets/local-media/the-polar-express.mp4",
+      "serverPath": "assets/local-media/The Polar Express (2004) - Player.mp4",
+      "mimeType": "video/mp4",
+      "codecs": "avc1.4d401f, mp4a.40.2",
+      "resolution": "1280x720",
+      "fps": 23.976,
+      "duration": 5996.6,
+      "sizeBytes": 1032089268,
+      "fastStart": true
+    }
+  }
+}

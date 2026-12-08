@@ -1,0 +1,20 @@
+var webmainapp = 'https://streaming.tonytonychopper.com/';
+function switch_play(v) {
+    var slug = "jMsA9E2G";
+    var url = webmainapp + (v == 0 ? "playback/f/" : "playback/v/") + slug + "/";
+    $('.reload').attr('onclick', 'switch_play(' + Number(v) + ')');
+    $('div#video_player').html('<div class="embed-responsive embed-responsive-16by9"><iframe id="frame" name="player" allowfullscreen class="embed-responsive-item lazy" frameborder="0" scrolling="no" data-src="' + url + '"></iframe></div>');
+}
+function switch_playx(v) {
+    var slug = "jMsA9E2G", vid = "sUKJ2FSs8h", backups = [], url;
+    if (v == 0) { url = webmainapp + "playback/f/" + slug + "/"; }
+    else if (backups.indexOf(Number(v)) !== -1) { url = webmainapp + "get/b/" + Number(v) + "/"; }
+    else if (v == 9999999) { url = webmainapp + "playback/e/" + slug + "/"; }
+    else if (v == 99999999) { url = webmainapp + "playback/x/" + slug + "/"; }
+    else if (v == 999999999) { url = webmainapp + "playback/y/" + slug + "/"; }
+    else if (v == 9999999999) { url = webmainapp + "playback/z/" + slug + "/"; }
+    else { url = webmainapp + "playback/v/" + vid + "/"; }
+    $('.reload').attr('onclick', 'switch_playx(' + Number(v) + ')');
+    $('div#video_player').html('<div class="embed-responsive embed-responsive-16by9"><iframe id="frame" name="player" allowfullscreen class="embed-responsive-item" frameborder="0" scrolling="no" src="' + url + '"></iframe></div>');
+}
+window.switch_play(0);

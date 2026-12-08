@@ -1,0 +1,1 @@
+{"road":"ถนนศรีนครินทร์","dir":"forward","speed":12,"source":"real-time","lon":100.641670,"lat":13.737786}

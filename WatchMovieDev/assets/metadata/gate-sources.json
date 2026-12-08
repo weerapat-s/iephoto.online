@@ -1,0 +1,484 @@
+{
+  "episodes": [
+    {
+      "epNumber": 1,
+      "thaiTitle": "GATE ตอนที่ 1 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/Jnk5sSZgsH9APAiI3TVP1g",
+      "playerUrl": "https://anifume.com/907/Jnk5sSZgsH9APAiI3TVP1g",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FJnk5sSZgsH9APAiI3TVP1g",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FJnk5sSZgsH9APAiI3TVP1g",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FJnk5sSZgsH9APAiI3TVP1g&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 2,
+      "thaiTitle": "GATE ตอนที่ 2 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/75nbJJGbueEowbFq6Ni_Aw",
+      "playerUrl": "https://anifume.com/907/75nbJJGbueEowbFq6Ni_Aw",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2F75nbJJGbueEowbFq6Ni_Aw",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2F75nbJJGbueEowbFq6Ni_Aw",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2F75nbJJGbueEowbFq6Ni_Aw&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 3,
+      "thaiTitle": "GATE ตอนที่ 3 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/ldr6PzB0E-8BYA6sYIPQ1w",
+      "playerUrl": "https://anifume.com/907/ldr6PzB0E-8BYA6sYIPQ1w",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2Fldr6PzB0E-8BYA6sYIPQ1w",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2Fldr6PzB0E-8BYA6sYIPQ1w",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2Fldr6PzB0E-8BYA6sYIPQ1w&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 4,
+      "thaiTitle": "GATE ตอนที่ 4 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/yQtjWao_eH1z5SISm4Mvsg",
+      "playerUrl": "https://anifume.com/907/yQtjWao_eH1z5SISm4Mvsg",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FyQtjWao_eH1z5SISm4Mvsg",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FyQtjWao_eH1z5SISm4Mvsg",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FyQtjWao_eH1z5SISm4Mvsg&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 5,
+      "thaiTitle": "GATE ตอนที่ 5 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/Txt11Rue9OYdxMpjo4TB1A",
+      "playerUrl": "https://anifume.com/907/Txt11Rue9OYdxMpjo4TB1A",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FTxt11Rue9OYdxMpjo4TB1A",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FTxt11Rue9OYdxMpjo4TB1A",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FTxt11Rue9OYdxMpjo4TB1A&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 6,
+      "thaiTitle": "GATE ตอนที่ 6 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/A9KQ4hohcFfij_zRP1O7JA",
+      "playerUrl": "https://anifume.com/907/A9KQ4hohcFfij_zRP1O7JA",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FA9KQ4hohcFfij_zRP1O7JA",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FA9KQ4hohcFfij_zRP1O7JA",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FA9KQ4hohcFfij_zRP1O7JA&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 7,
+      "thaiTitle": "GATE ตอนที่ 7 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/XbWW3u2uEoqo_4cwaZ0rxQ",
+      "playerUrl": "https://anifume.com/907/XbWW3u2uEoqo_4cwaZ0rxQ",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FXbWW3u2uEoqo_4cwaZ0rxQ",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FXbWW3u2uEoqo_4cwaZ0rxQ",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FXbWW3u2uEoqo_4cwaZ0rxQ&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 8,
+      "thaiTitle": "GATE ตอนที่ 8 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/KKiCfKMkexklqPkEK_pAhQ",
+      "playerUrl": "https://anifume.com/907/KKiCfKMkexklqPkEK_pAhQ",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FKKiCfKMkexklqPkEK_pAhQ",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FKKiCfKMkexklqPkEK_pAhQ",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FKKiCfKMkexklqPkEK_pAhQ&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 9,
+      "thaiTitle": "GATE ตอนที่ 9 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/SWPlPLMk7tRpQ_cJCMNasw",
+      "playerUrl": "https://anifume.com/907/SWPlPLMk7tRpQ_cJCMNasw",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FSWPlPLMk7tRpQ_cJCMNasw",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FSWPlPLMk7tRpQ_cJCMNasw",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FSWPlPLMk7tRpQ_cJCMNasw&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 10,
+      "thaiTitle": "GATE ตอนที่ 10 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/FmTseyoVpfrv5wxUweMX9Q",
+      "playerUrl": "https://anifume.com/907/FmTseyoVpfrv5wxUweMX9Q",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FFmTseyoVpfrv5wxUweMX9Q",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FFmTseyoVpfrv5wxUweMX9Q",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FFmTseyoVpfrv5wxUweMX9Q&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 11,
+      "thaiTitle": "GATE ตอนที่ 11 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/9BKz66Jh4rqBNbiuWaNWGQ",
+      "playerUrl": "https://anifume.com/907/9BKz66Jh4rqBNbiuWaNWGQ",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2F9BKz66Jh4rqBNbiuWaNWGQ",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2F9BKz66Jh4rqBNbiuWaNWGQ",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2F9BKz66Jh4rqBNbiuWaNWGQ&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 12,
+      "thaiTitle": "GATE ตอนที่ 12 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/ukb-6vj1FvKAJkc4I1l2mA",
+      "playerUrl": "https://anifume.com/907/ukb-6vj1FvKAJkc4I1l2mA",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2Fukb-6vj1FvKAJkc4I1l2mA",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2Fukb-6vj1FvKAJkc4I1l2mA",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2Fukb-6vj1FvKAJkc4I1l2mA&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 13,
+      "thaiTitle": "GATE ตอนที่ 13 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/9Gt1trGcDxwCBNpywL5rSQ",
+      "playerUrl": "https://anifume.com/907/9Gt1trGcDxwCBNpywL5rSQ",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2F9Gt1trGcDxwCBNpywL5rSQ",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2F9Gt1trGcDxwCBNpywL5rSQ",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2F9Gt1trGcDxwCBNpywL5rSQ&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 14,
+      "thaiTitle": "GATE ตอนที่ 14 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/MdPDJS1RgIte4nYg9NfLkA",
+      "playerUrl": "https://anifume.com/907/MdPDJS1RgIte4nYg9NfLkA",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FMdPDJS1RgIte4nYg9NfLkA",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FMdPDJS1RgIte4nYg9NfLkA",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FMdPDJS1RgIte4nYg9NfLkA&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 15,
+      "thaiTitle": "GATE ตอนที่ 15 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/XNd87MyCSB0k0Mf3gmDSiw",
+      "playerUrl": "https://anifume.com/907/XNd87MyCSB0k0Mf3gmDSiw",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FXNd87MyCSB0k0Mf3gmDSiw",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FXNd87MyCSB0k0Mf3gmDSiw",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FXNd87MyCSB0k0Mf3gmDSiw&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 16,
+      "thaiTitle": "GATE ตอนที่ 16 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/vBltwee2Eetn8J227M1oBA",
+      "playerUrl": "https://anifume.com/907/vBltwee2Eetn8J227M1oBA",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FvBltwee2Eetn8J227M1oBA",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FvBltwee2Eetn8J227M1oBA",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FvBltwee2Eetn8J227M1oBA&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 17,
+      "thaiTitle": "GATE ตอนที่ 17 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/sDt2UAr9WxLx--rvMKItLQ",
+      "playerUrl": "https://anifume.com/907/sDt2UAr9WxLx--rvMKItLQ",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FsDt2UAr9WxLx--rvMKItLQ",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FsDt2UAr9WxLx--rvMKItLQ",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FsDt2UAr9WxLx--rvMKItLQ&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 18,
+      "thaiTitle": "GATE ตอนที่ 18 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/WwuxV4-AdjMo6nb2xnvfAw",
+      "playerUrl": "https://anifume.com/907/WwuxV4-AdjMo6nb2xnvfAw",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FWwuxV4-AdjMo6nb2xnvfAw",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FWwuxV4-AdjMo6nb2xnvfAw",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FWwuxV4-AdjMo6nb2xnvfAw&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 19,
+      "thaiTitle": "GATE ตอนที่ 19 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/N-uzyx8E3SAki0YYNvmTEw",
+      "playerUrl": "https://anifume.com/907/N-uzyx8E3SAki0YYNvmTEw",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FN-uzyx8E3SAki0YYNvmTEw",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FN-uzyx8E3SAki0YYNvmTEw",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FN-uzyx8E3SAki0YYNvmTEw&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 20,
+      "thaiTitle": "GATE ตอนที่ 20 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/I3CiteteK6NSOwBlMi__rg",
+      "playerUrl": "https://anifume.com/907/I3CiteteK6NSOwBlMi__rg",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FI3CiteteK6NSOwBlMi__rg",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FI3CiteteK6NSOwBlMi__rg",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FI3CiteteK6NSOwBlMi__rg&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 21,
+      "thaiTitle": "GATE ตอนที่ 21 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/eiqZj6HW0WQd8BnWN3DJEQ",
+      "playerUrl": "https://anifume.com/907/eiqZj6HW0WQd8BnWN3DJEQ",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FeiqZj6HW0WQd8BnWN3DJEQ",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FeiqZj6HW0WQd8BnWN3DJEQ",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FeiqZj6HW0WQd8BnWN3DJEQ&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 22,
+      "thaiTitle": "GATE ตอนที่ 22 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/P7LHBixWFak9k6HxZgnBbA",
+      "playerUrl": "https://anifume.com/907/P7LHBixWFak9k6HxZgnBbA",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FP7LHBixWFak9k6HxZgnBbA",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FP7LHBixWFak9k6HxZgnBbA",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FP7LHBixWFak9k6HxZgnBbA&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 23,
+      "thaiTitle": "GATE ตอนที่ 23 ซับไทย",
+      "sourceUrl": "https://anifume.com/907/iZCVfz0MKv1_Etd7ujyutg",
+      "playerUrl": "https://anifume.com/907/iZCVfz0MKv1_Etd7ujyutg",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FiZCVfz0MKv1_Etd7ujyutg",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FiZCVfz0MKv1_Etd7ujyutg",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2FiZCVfz0MKv1_Etd7ujyutg&quality=360",
+          "type": "mp4"
+        }
+      ]
+    },
+    {
+      "epNumber": 24,
+      "thaiTitle": "GATE ตอนที่ 24 ซับไทย จบ",
+      "sourceUrl": "https://anifume.com/907/6Y-DzSBRsZotH5N2TDtW0w",
+      "playerUrl": "https://anifume.com/907/6Y-DzSBRsZotH5N2TDtW0w",
+      "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2F6Y-DzSBRsZotH5N2TDtW0w",
+      "mediaType": "mp4",
+      "servers": [
+        {
+          "name": "ซับไทย 720p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2F6Y-DzSBRsZotH5N2TDtW0w",
+          "type": "mp4"
+        },
+        {
+          "name": "ซับไทย 360p",
+          "mediaUrl": "proxy.php?action=anifume&episode=https%3A%2F%2Fanifume.com%2F907%2F6Y-DzSBRsZotH5N2TDtW0w&quality=360",
+          "type": "mp4"
+        }
+      ]
+    }
+  ]
+}

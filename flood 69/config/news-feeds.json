@@ -1,0 +1,146 @@
+{
+  "note": "แหล่งข่าวของชั้น \"ข่าวและจุดที่เกิด\" (api/floodlayers.php?src=news) — ระบบคัดเฉพาะรายการที่พาดหัว/คำโปรยมีคำของภัยพิบัติ · feeds = RSS ของสำนักข่าว (via บอกแพลตฟอร์ม ไม่ใส่ = news) · youtube = ช่องข่าวบน YouTube (channelId ดูได้จากหน้า channel) ดึงจาก feed ทางการของช่อง · social = เว็บที่ค้นผ่านดัชนีของ Google News แบบระบุเว็บ (ได้เฉพาะโพสต์สาธารณะที่ Google จัดทำดัชนี ไม่มีภาพ)",
+  "feeds": [
+    {
+      "name": "ไทยรัฐ",
+      "url": "https://www.thairath.co.th/rss/news"
+    },
+    {
+      "name": "มติชน",
+      "url": "https://www.matichon.co.th/feed"
+    },
+    {
+      "name": "ข่าวสด",
+      "url": "https://www.khaosod.co.th/feed"
+    },
+    {
+      "name": "The Standard",
+      "url": "https://thestandard.co/feed/"
+    },
+    {
+      "name": "ไทยโพสต์",
+      "url": "https://www.thaipost.net/feed/"
+    },
+    {
+      "name": "Workpoint Today",
+      "url": "https://workpointtoday.com/feed/"
+    },
+    {
+      "name": "BBC ไทย",
+      "url": "https://feeds.bbci.co.uk/thai/rss.xml"
+    },
+    {
+      "name": "Sanook",
+      "url": "https://rssfeeds.sanook.com/rss/feeds/sanook/news.index.xml"
+    },
+    {
+      "name": "Bangkok Post",
+      "url": "https://www.bangkokpost.com/rss/data/thailand.xml"
+    },
+    {
+      "name": "Bangkok Post",
+      "url": "https://www.bangkokpost.com/rss/data/most-recent.xml"
+    },
+    {
+      "name": "InfoQuest",
+      "url": "https://www.infoquest.co.th/feed"
+    },
+    {
+      "name": "The Matter",
+      "url": "https://thematter.co/feed"
+    },
+    {
+      "name": "The Thaiger",
+      "url": "https://thethaiger.com/th/feed"
+    },
+    {
+      "name": "Khaosod English",
+      "url": "https://www.khaosodenglish.com/feed/"
+    },
+    {
+      "name": "ข่าวช่องวัน",
+      "url": "https://www.one31.net/rss"
+    },
+    {
+      "name": "INN News",
+      "url": "https://www.innnews.co.th/feed/"
+    },
+    {
+      "name": "Pantip รวมมิตร",
+      "url": "https://pantip.com/forum/feed",
+      "via": "pantip"
+    }
+  ],
+  "youtube": [
+    {
+      "name": "Thai PBS",
+      "channelId": "UC5TOFhyb_LxL2VG_Zenhpzw"
+    },
+    {
+      "name": "Thai PBS News",
+      "channelId": "UCOFvLl4bKwCIZg0r4EBQLug"
+    },
+    {
+      "name": "AMARIN TV",
+      "channelId": "UCzMoibQRslh_1bTuW0YXc6A"
+    },
+    {
+      "name": "PPTV HD 36",
+      "channelId": "UC7FCQJFK1sfwD_uobB45Xng"
+    },
+    {
+      "name": "TNN Online",
+      "channelId": "UCmI3DYjzQm6ZyBRiU1e_QJQ"
+    },
+    {
+      "name": "matichon tv",
+      "channelId": "UC3S5gtXjd522gCtjOkYRUwg"
+    },
+    {
+      "name": "ข่าวช่องวัน",
+      "channelId": "UCqZ3is1Z4ck-I0ObYFw8OEQ"
+    },
+    {
+      "name": "Top News",
+      "channelId": "UCrXuL_h5ivALzTJQBaXBPmQ"
+    },
+    {
+      "name": "Ch7HD News",
+      "channelId": "UC2OtDM92rLjt4mm43ED1Q-w"
+    },
+    {
+      "name": "Khaosod TV",
+      "channelId": "UCaulUvRz6sRlw7_nLrOvM_w"
+    }
+  ],
+  "social": [
+    {
+      "via": "facebook",
+      "site": "facebook.com"
+    },
+    {
+      "via": "instagram",
+      "site": "instagram.com"
+    },
+    {
+      "via": "tiktok",
+      "site": "tiktok.com"
+    },
+    {
+      "via": "youtube",
+      "site": "youtube.com"
+    },
+    {
+      "via": "pantip",
+      "site": "pantip.com"
+    },
+    {
+      "via": "linetoday",
+      "site": "today.line.me"
+    },
+    {
+      "via": "x",
+      "site": "x.com"
+    }
+  ]
+}

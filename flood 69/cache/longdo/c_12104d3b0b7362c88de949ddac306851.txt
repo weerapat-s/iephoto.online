@@ -1,0 +1,1 @@
+{"road":"เพชรเกษม 48 แยก 33","dir":"forward","speed":6,"source":"predicted","lon":100.435768,"lat":13.724411}

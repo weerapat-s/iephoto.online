@@ -1,0 +1,1 @@
+{"road":"ทางหลวงแผ่นดินหมายเลข 4233","dir":"forward","speed":5,"source":"predicted","lon":98.296371,"lat":7.896117}

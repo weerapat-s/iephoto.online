@@ -1,0 +1,1 @@
+{"road":"ถนนศรีสมุทร","dir":"forward","speed":29,"source":"real-time","lon":100.596497,"lat":13.596601}

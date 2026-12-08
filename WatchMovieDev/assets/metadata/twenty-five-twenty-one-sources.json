@@ -1,0 +1,341 @@
+{
+  "sourceUrl": "https://www.seriedayz.com/twenty-five-twenty-one/",
+  "episodes": [
+    {
+      "epNumber": 1,
+      "sourceUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-1/",
+      "playerUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-1/",
+      "servers": [
+        {
+          "name": "พากย์ไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2Fdc86246a90afdf6378f12b79%2Fdc86246a90afdf6378f12b79.m3u8",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "ซับไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F92a39e6429bc942e5daa44e3%2F92a39e6429bc942e5daa44e3.m3u8",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2Fdc86246a90afdf6378f12b79%2Fdc86246a90afdf6378f12b79.m3u8",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 2,
+      "sourceUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-2/",
+      "playerUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-2/",
+      "servers": [
+        {
+          "name": "ซับไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F465d81b160a335fcd14ad880%2F465d81b160a335fcd14ad880.m3u8",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "พากย์ไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=2&lang=thai",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F465d81b160a335fcd14ad880%2F465d81b160a335fcd14ad880.m3u8",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 3,
+      "sourceUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-3/",
+      "playerUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-3/",
+      "servers": [
+        {
+          "name": "ซับไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F399a1d303ec60123d49e061c%2F399a1d303ec60123d49e061c.m3u8",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "พากย์ไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=3&lang=thai",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F399a1d303ec60123d49e061c%2F399a1d303ec60123d49e061c.m3u8",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 4,
+      "sourceUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-4/",
+      "playerUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-4/",
+      "servers": [
+        {
+          "name": "ซับไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F20f0e155230a8dce5515241f%2F20f0e155230a8dce5515241f.m3u8",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "พากย์ไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=4&lang=thai",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F20f0e155230a8dce5515241f%2F20f0e155230a8dce5515241f.m3u8",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 5,
+      "sourceUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-5/",
+      "playerUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-5/",
+      "servers": [
+        {
+          "name": "ซับไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2Fe7f4bc83d6962ee16173c721%2Fe7f4bc83d6962ee16173c721.m3u8",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "พากย์ไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=5&lang=thai",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2Fe7f4bc83d6962ee16173c721%2Fe7f4bc83d6962ee16173c721.m3u8",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 6,
+      "sourceUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-6/",
+      "playerUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-6/",
+      "servers": [
+        {
+          "name": "ซับไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F1dfb381f5bfe1f94b5cf503c%2F1dfb381f5bfe1f94b5cf503c.m3u8",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "พากย์ไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=6&lang=thai",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F1dfb381f5bfe1f94b5cf503c%2F1dfb381f5bfe1f94b5cf503c.m3u8",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 7,
+      "sourceUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-7/",
+      "playerUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-7/",
+      "servers": [
+        {
+          "name": "พากย์ไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=7&lang=thai",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "ซับไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=7&lang=sub",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=seriesday&episode=7&lang=thai",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 8,
+      "sourceUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-8/",
+      "playerUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-8/",
+      "servers": [
+        {
+          "name": "พากย์ไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=8&lang=thai",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "ซับไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=8&lang=sub",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=seriesday&episode=8&lang=thai",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 9,
+      "sourceUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-9/",
+      "playerUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-9/",
+      "servers": [
+        {
+          "name": "พากย์ไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=9&lang=thai",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "ซับไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=9&lang=sub",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=seriesday&episode=9&lang=thai",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 10,
+      "sourceUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-10/",
+      "playerUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-10/",
+      "servers": [
+        {
+          "name": "พากย์ไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=10&lang=thai",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "ซับไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=10&lang=sub",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=seriesday&episode=10&lang=thai",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 11,
+      "sourceUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-11/",
+      "playerUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-11/",
+      "servers": [
+        {
+          "name": "พากย์ไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F0ab413fb8d64a1cd67e83908%2F0ab413fb8d64a1cd67e83908.m3u8",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "ซับไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=11&lang=sub",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F0ab413fb8d64a1cd67e83908%2F0ab413fb8d64a1cd67e83908.m3u8",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 12,
+      "sourceUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-12/",
+      "playerUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-12/",
+      "servers": [
+        {
+          "name": "พากย์ไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=12&lang=thai",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "ซับไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=12&lang=sub",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=seriesday&episode=12&lang=thai",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 13,
+      "sourceUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-13/",
+      "playerUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-13/",
+      "servers": [
+        {
+          "name": "พากย์ไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F16a8d8f6c4b657a929295bbc%2F16a8d8f6c4b657a929295bbc.m3u8",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "ซับไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F002d528f7dd283303d6af8a8%2F002d528f7dd283303d6af8a8.m3u8",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F16a8d8f6c4b657a929295bbc%2F16a8d8f6c4b657a929295bbc.m3u8",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 14,
+      "sourceUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-14/",
+      "playerUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-14/",
+      "servers": [
+        {
+          "name": "ซับไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F5e12365c35994a17b6714750%2F5e12365c35994a17b6714750.m3u8",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "พากย์ไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=14&lang=thai",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=media&ref=24player&url=https%3A%2F%2Fmain.24playerhd.com%2Fnewplaylist%2F5e12365c35994a17b6714750%2F5e12365c35994a17b6714750.m3u8",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 15,
+      "sourceUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-15/",
+      "playerUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-15/",
+      "servers": [
+        {
+          "name": "พากย์ไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=15&lang=thai",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "ซับไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=15&lang=sub",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=seriesday&episode=15&lang=thai",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 16,
+      "sourceUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-16/",
+      "playerUrl": "https://www.seriedayz.com/twenty-five-twenty-one-ep-16/",
+      "servers": [
+        {
+          "name": "พากย์ไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=16&lang=thai",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "ซับไทย (SeriesDAY)",
+          "mediaUrl": "proxy.php?action=seriesday&episode=16&lang=sub",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=seriesday&episode=16&lang=thai",
+      "mediaType": "hls"
+    }
+  ]
+}

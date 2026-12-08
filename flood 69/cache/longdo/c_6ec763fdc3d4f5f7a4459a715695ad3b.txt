@@ -1,0 +1,1 @@
+{"road":"ถนนราชดำเนินกลาง","dir":"forward","speed":4,"source":"real-time","lon":100.503487,"lat":13.756244}

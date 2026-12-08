@@ -1,0 +1,1 @@
+{"road":"ศูนย์ประชุมแห่งชาติสิริกิต","dir":"forward","speed":6,"source":"predicted","lon":100.558990,"lat":13.723236}

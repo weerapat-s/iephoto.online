@@ -1,0 +1,10 @@
+..................................127.0.0.1 - - [20/Oct/2026 10:20:58] "GET /media-proxy?url=http%3A%2F%2F127.0.0.1%3A57236%2Fmovie.mp4 HTTP/1.1" 200 -
+..127.0.0.1 - - [20/Oct/2026 10:20:58] "HEAD /media-proxy?url=http%3A%2F%2F127.0.0.1%3A57236%2Fmovie.mp4 HTTP/1.1" 200 -
+.127.0.0.1 - - [20/Oct/2026 10:20:58] code 400, message Only HTTP media URLs are supported
+127.0.0.1 - - [20/Oct/2026 10:20:58] "GET /media-proxy?url=file:///etc/passwd HTTP/1.1" 400 -
+..127.0.0.1 - - [20/Oct/2026 10:20:58] "GET /media-proxy?url=http%3A%2F%2F127.0.0.1%3A57236%2Fmovie.mp4 HTTP/1.1" 206 -
+..
+----------------------------------------------------------------------
+Ran 41 tests in 1.984s
+
+OK

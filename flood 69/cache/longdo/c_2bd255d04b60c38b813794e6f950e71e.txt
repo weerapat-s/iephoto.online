@@ -1,0 +1,1 @@
+{"geocode":"101001","country":"ประเทศไทย","province":"กรุงเทพมหานคร","district":"เขตมีนบุรี","subdistrict":"แขวงมีนบุรี","postcode":"10510","road":"ถนนเคหะร่มเกล้า","road_lon":100.741402,"road_lat":13.773825,"road_char":5}

@@ -1,0 +1,156 @@
+{
+  "episodes": [
+    {
+      "epNumber": 1,
+      "servers": [
+        {
+          "name": "พากย์ไทย",
+          "mediaUrl": "proxy.php?action=mee&uid=744aa59a9cdd83dfa4d43f291dd42320",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "ซับไทย",
+          "mediaUrl": "proxy.php?action=mee&uid=646c43519772bd73aed444bbc8569cd2",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=mee&uid=744aa59a9cdd83dfa4d43f291dd42320",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 2,
+      "servers": [
+        {
+          "name": "พากย์ไทย",
+          "mediaUrl": "proxy.php?action=mee&uid=85de8a75a4bd8bfd6bcb25637645c004",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "ซับไทย",
+          "mediaUrl": "proxy.php?action=mee&uid=a470faa0e91cc66b896141fe5e1a648c",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=mee&uid=85de8a75a4bd8bfd6bcb25637645c004",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 3,
+      "servers": [
+        {
+          "name": "พากย์ไทย",
+          "mediaUrl": "proxy.php?action=mee&uid=24aee2547fa46db9f2c994a43b31e232",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "ซับไทย",
+          "mediaUrl": "proxy.php?action=mee&uid=c8db234efc89e9bc62673d21ee7f011f",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=mee&uid=24aee2547fa46db9f2c994a43b31e232",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 4,
+      "servers": [
+        {
+          "name": "พากย์ไทย",
+          "mediaUrl": "proxy.php?action=mee&uid=64d9e3a45c1a893943f779765478b635",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "ซับไทย",
+          "mediaUrl": "proxy.php?action=mee&uid=97d0713ddd7135be6c788650ba1979c3",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=mee&uid=64d9e3a45c1a893943f779765478b635",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 5,
+      "servers": [
+        {
+          "name": "พากย์ไทย",
+          "mediaUrl": "proxy.php?action=mee&uid=b3a8429241fdefbd895b18c01cb7f246",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "ซับไทย",
+          "mediaUrl": "proxy.php?action=mee&uid=055fedf6461a47e39a0e796c1393c6ce",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=mee&uid=b3a8429241fdefbd895b18c01cb7f246",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 6,
+      "servers": [
+        {
+          "name": "พากย์ไทย",
+          "mediaUrl": "proxy.php?action=mee&uid=a9ea87fdfd2696cfcc59cc31c88ca933",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "ซับไทย",
+          "mediaUrl": "proxy.php?action=mee&uid=c21618557e2500119e24e31c27d762e6",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=mee&uid=a9ea87fdfd2696cfcc59cc31c88ca933",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 7,
+      "servers": [
+        {
+          "name": "พากย์ไทย",
+          "mediaUrl": "proxy.php?action=mee&uid=a63871e8c17e6a74c924a51b8a7dbd60",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "ซับไทย",
+          "mediaUrl": "proxy.php?action=mee&uid=ff1a910b64d3c8e3a6ddbc2250c51d4b",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=mee&uid=a63871e8c17e6a74c924a51b8a7dbd60",
+      "mediaType": "hls"
+    },
+    {
+      "epNumber": 8,
+      "servers": [
+        {
+          "name": "พากย์ไทย",
+          "mediaUrl": "proxy.php?action=mee&uid=31a0fd6cf8861959b3f46a79b609f8f0",
+          "type": "hls",
+          "preferHls": true
+        },
+        {
+          "name": "ซับไทย",
+          "mediaUrl": "proxy.php?action=mee&uid=47100be57b3346b68d5ed014ef505818",
+          "type": "hls",
+          "preferHls": true
+        }
+      ],
+      "mediaUrl": "proxy.php?action=mee&uid=31a0fd6cf8861959b3f46a79b609f8f0",
+      "mediaType": "hls"
+    }
+  ]
+}

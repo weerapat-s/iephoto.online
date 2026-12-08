@@ -1,0 +1,9 @@
+# Server-side cache only. Every file here is read by the PHP endpoints in /api;
+# nothing is meant to be fetched by a browser (some upstream registries include stream URLs).
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

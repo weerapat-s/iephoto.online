@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-10-20",
+  "timezone": "Asia/Bangkok",
+  "release": "6.3",
+  "recipeFile": "assets/metadata/source-recipes.json",
+  "guideFile": "docs/SOURCE_IMPORT_GUIDE.md",
+  "result": {
+    "addedTitles": 7,
+    "listedEntries": 189,
+    "previousTitlesPreservedExactly": 23,
+    "catalogTotal": 30,
+    "repeatImportDryRun": {
+      "added": [],
+      "updated": []
+    },
+    "history": "7 added events; 1 subsequent update records the denied movie embed"
+  },
+  "backups": [
+    ".backups/content-import-20261020/",
+    ".backups/catalog-20261020-024143-3b50e91b/",
+    ".backups/catalog-20261020-101739-a5054015/"
+  ],
+  "items": [
+    {
+      "id": "merry-christmas-mr-lawrence",
+      "title": "เมอร์รี่คริสต์มาส มิสเตอร์ลอเรนซ์",
+      "type": "movie",
+      "seasonOrArcCounts": [
+        {
+          "number": 1,
+          "name": "ภาพยนตร์",
+          "entries": 1
+        }
+      ],
+      "listedEntries": 1,
+      "sourcePages": [
+        "https://www.overmovies.com/movies/merry-christmas-mr-lawrence-%E0%B9%80%E0%B8%A1%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%A3%E0%B8%B5%E0%B9%88%E0%B8%84%E0%B8%A3%E0%B8%B4%E0%B8%AA%E0%B8%95%E0%B9%8C%E0%B8%A1%E0%B8%B2%E0%B8%AA-%E0%B8%A1/"
+      ],
+      "poster": "assets/posters/merry-christmas-mr-lawrence.jpg",
+      "addedAt": "2026-10-19T19:41:43+00:00",
+      "availability": "source-only",
+      "adapters": [
+        "dooplay-embed"
+      ]
+    },
+    {
+      "id": "sasaki-to-pii-chan",
+      "title": "ซาซากิกับพีจัง",
+      "type": "anime",
+      "seasonOrArcCounts": [
+        {
+          "number": 1,
+          "name": "ซีซั่น 1 · ซับไทย",
+          "entries": 12
+        }
+      ],
+      "listedEntries": 12,
+      "sourcePages": [
+        "https://anifume.com/40943"
+      ],
+      "poster": "assets/posters/sasaki-to-pii-chan.jpg",
+      "addedAt": "2026-10-19T19:41:43+00:00",
+      "availability": "external-provider",
+      "adapters": [
+        "anifume"
+      ]
+    },
+    {
+      "id": "one-punch-man",
+      "title": "วันพันช์แมน",
+      "type": "anime",
+      "seasonOrArcCounts": [
+        {
+          "number": 1,
+          "name": "ซีซั่น 1 · รวมตอนพิเศษ",
+          "entries": 19
+        },
+        {
+          "number": 2,
+          "name": "ซีซั่น 2 · รวมตอนพิเศษ",
+          "entries": 18
+        },
+        {
+          "number": 3,
+          "name": "ซีซั่น 3 · ซับไทย",
+          "entries": 12
+        }
+      ],
+      "listedEntries": 49,
+      "sourcePages": [
+        "https://anifume.com/1366",
+        "https://anifume.com/35062",
+        "https://anifume.com/41392"
+      ],
+      "poster": "assets/posters/one-punch-man.jpg",
+      "addedAt": "2026-10-19T19:41:43+00:00",
+      "availability": "external-provider",
+      "adapters": [
+        "anifume"
+      ]
+    },
+    {
+      "id": "demon-slayer",
+      "title": "ดาบพิฆาตอสูร",
+      "type": "anime",
+      "seasonOrArcCounts": [
+        {
+          "number": 1,
+          "name": "ช่วงที่ 1 · จุดเริ่มต้น",
+          "entries": 26
+        },
+        {
+          "number": 2,
+          "name": "ช่วงที่ 2 · รถไฟสู่นิรันดร์",
+          "entries": 7
+        },
+        {
+          "number": 3,
+          "name": "ช่วงที่ 3 · ย่านเริงรมย์",
+          "entries": 11
+        },
+        {
+          "number": 4,
+          "name": "ช่วงที่ 4 · หมู่บ้านช่างตีดาบ",
+          "entries": 11
+        },
+        {
+          "number": 5,
+          "name": "ช่วงที่ 5 · สั่งสอนของเสาหลัก",
+          "entries": 8
+        }
+      ],
+      "listedEntries": 63,
+      "sourcePages": [
+        "https://xn--62c1aesu6a0cxa4bdu9d.com/seasons/%E0%B8%94%E0%B8%B2%E0%B8%9A%E0%B8%9E%E0%B8%B4%E0%B8%86%E0%B8%B2%E0%B8%95%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B8%A3-season-1/",
+        "https://xn--62c1aesu6a0cxa4bdu9d.com/seasons/%E0%B8%94%E0%B8%B2%E0%B8%9A%E0%B8%9E%E0%B8%B4%E0%B8%86%E0%B8%B2%E0%B8%95%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B8%A3-season-2/",
+        "https://xn--62c1aesu6a0cxa4bdu9d.com/seasons/%E0%B8%94%E0%B8%B2%E0%B8%9A%E0%B8%9E%E0%B8%B4%E0%B8%86%E0%B8%B2%E0%B8%95%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B8%A3-season-3/",
+        "https://xn--62c1aesu6a0cxa4bdu9d.com/seasons/%E0%B8%94%E0%B8%B2%E0%B8%9A%E0%B8%9E%E0%B8%B4%E0%B8%86%E0%B8%B2%E0%B8%95%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B8%A3-season-4/",
+        "https://xn--62c1aesu6a0cxa4bdu9d.com/seasons/%E0%B8%94%E0%B8%B2%E0%B8%9A%E0%B8%9E%E0%B8%B4%E0%B8%86%E0%B8%B2%E0%B8%95%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B8%A3-season-5/"
+      ],
+      "poster": "assets/posters/demon-slayer.jpg",
+      "addedAt": "2026-10-19T19:41:43+00:00",
+      "availability": "external-provider",
+      "adapters": [
+        "dooplay-embed"
+      ]
+    },
+    {
+      "id": "mushoku-tensei",
+      "title": "เกิดชาตินี้พี่ต้องเทพ",
+      "type": "anime",
+      "seasonOrArcCounts": [
+        {
+          "number": 1,
+          "name": "ซีซั่น 1 · พากย์ไทย",
+          "entries": 23
+        },
+        {
+          "number": 2,
+          "name": "ซีซั่น 2 · ซับไทย / พากย์ไทยตามตอน",
+          "entries": 25
+        },
+        {
+          "number": 3,
+          "name": "ซีซั่น 3 · ซับไทย / พากย์ไทยตามตอน",
+          "entries": 14
+        }
+      ],
+      "listedEntries": 62,
+      "sourcePages": [
+        "https://fairyanime.net/mushoku-tensei-isekais1-s2th/",
+        "https://animeruka.com/anime/mushoku-tensei-isekai-ittara-honki-dasu-2nd-season/",
+        "https://animeruka.com/anime/mushoku-tensei-ii-isekai-ittara-honki-dasu-part-2/",
+        "https://animeruka.com/anime/mushoku-tensei-isekai-ittara-honki-dasu-season-3/"
+      ],
+      "poster": "assets/posters/mushoku-tensei.jpg",
+      "addedAt": "2026-10-19T19:41:43+00:00",
+      "availability": "external-provider",
+      "adapters": [
+        "animeruka",
+        "fairy-embed"
+      ]
+    },
+    {
+      "id": "demon-slayer-mugen-train",
+      "title": "ดาบพิฆาตอสูร เดอะมูฟวี่ ศึกรถไฟสู่นิรันดร์",
+      "type": "movie",
+      "seasonOrArcCounts": [
+        {
+          "number": 1,
+          "name": "ภาพยนตร์",
+          "entries": 1
+        }
+      ],
+      "listedEntries": 1,
+      "sourcePages": [
+        "https://xn--62c1aesu6a0cxa4bdu9d.com/movie/mugen-train/"
+      ],
+      "poster": "assets/posters/demon-slayer-mugen-train.webp",
+      "addedAt": "2026-10-19T19:41:43+00:00",
+      "availability": "external-provider",
+      "adapters": [
+        "dooplay-embed"
+      ]
+    },
+    {
+      "id": "demon-slayer-to-the-hashira-training",
+      "title": "ดาบพิฆาตอสูร เดอะมูฟวี่ ปาฏิหาริย์แห่งสายสัมพันธ์ สู่การสั่งสอนของเสาหลัก",
+      "type": "movie",
+      "seasonOrArcCounts": [
+        {
+          "number": 1,
+          "name": "ภาพยนตร์ · พากย์ไทยโรง",
+          "entries": 1
+        }
+      ],
+      "listedEntries": 1,
+      "sourcePages": [
+        "https://xn--62c1aesu6a0cxa4bdu9d.com/movie/to-the-hashira-training/"
+      ],
+      "poster": "assets/posters/demon-slayer-to-the-hashira-training.jpg",
+      "addedAt": "2026-10-19T19:41:43+00:00",
+      "availability": "external-provider",
+      "adapters": [
+        "dooplay-embed"
+      ]
+    }
+  ],
+  "verification": {
+    "collectionInspection": "13 collection pages reviewed; 125 AnimeRuka/Demon Slayer episode pages returned HTTP 200 with numeric player options. Anifume collection links and samples inspected. Does not establish playback of every episode.",
+    "nativeHttpSamples": [
+      {
+        "source": "40943",
+        "adapter": "anifume",
+        "status": 206,
+        "type": "video/mp4",
+        "signature": "ftyp",
+        "bytesRead": 1024
+      },
+      {
+        "source": "41392",
+        "adapter": "anifume",
+        "status": 206,
+        "type": "video/mp4",
+        "signature": "ftyp",
+        "bytesRead": 1024
+      },
+      {
+        "source": "mushoku-tensei-s3-e1",
+        "adapter": "animeruka",
+        "playlist": true,
+        "segmentCount": 142
+      }
+    ],
+    "browser": [
+      {
+        "sample": "Sasaki S1 E1",
+        "result": "played native MP4; readyState 4; duration 2900.212 seconds reported by source; seek/pause/episode menu and continue card persisted across refresh in isolated QA account"
+      },
+      {
+        "sample": "Mushoku S3 E1 Thai",
+        "result": "played native HLS; readyState 4; duration 1420.043958 seconds; settings show Thai and Japanese/sub servers"
+      },
+      {
+        "sample": "Mushoku S1 E1 FairyAnime",
+        "result": "main episode played in nested provider iframe after provider ads; readyState 4; duration 1420.127288 seconds; observed time 12.406713 seconds. App cannot save this iframe time."
+      },
+      {
+        "sample": "Merry Christmas Mr. Lawrence",
+        "result": "embed displayed ไม่ได้รับอนุญาต โปรดติดต่อทีมงาน; switched catalog to source-only popout button, visibly verified. No claim original website playback succeeded."
+      },
+      {
+        "sample": "Demon Slayer S1 E1 and Mugen Train",
+        "result": "provider iframe intermittently blank/about:blank; not verified playing. Original episode page available via settings/popout."
+      },
+      {
+        "sample": "To the Hashira Training movie",
+        "result": "provider controls and video metadata loaded; readyState 4, duration 6123.199899 seconds, time 0. Subsequent frame blank; actual playback unconfirmed."
+      }
+    ],
+    "ui": [
+      "new arrivals desktop and mobile 390x844; seven posters loaded",
+      "catalog history shows 7 additions plus later availability update",
+      "Mushoku S2 episode 0 retained and searchable on mobile",
+      "selected server source URL verified by Node test"
+    ],
+    "tests": {
+      "nodePassed": 84,
+      "pythonPassed": 41,
+      "totalPassed": 125,
+      "phpSyntax": "passed",
+      "pythonSyntax": "passed"
+    },
+    "accountScope": "QA fixture on separate loopback origin only; no real account or cloud two-device test",
+    "screenshots": [
+      "previews/content-import-desktop.png",
+      "previews/content-import-mobile.png",
+      "previews/content-episodes-mobile.png",
+      "previews/content-player-languages.png",
+      "previews/content-source-only.png"
+    ]
+  },
+  "excludedRequests": [
+    {
+      "url": "https://anifume.com/40235",
+      "title": "Kaifuku Jutsushi no Yarinaoshi",
+      "status": "not-imported",
+      "reason": "The supplied version is sexually explicit; no playback links imported."
+    }
+  ],
+  "limitations": [
+    "189 is the number of listed entries, including movies/specials, not 189 playback tests.",
+    "External providers can change availability and advertising. No authentication, DRM or frame policy bypass added.",
+    "Sources marked listed have not all been played. Iframes without playback messages cannot save seconds or ended state.",
+    "No new festival categorization or fabricated age/rating/year/quality.",
+    "Portable package excludes raw cache, signed media URLs, cookies, CSRF and QA fixture. It is a patch for the existing website, not a deployment."
+  ]
+}

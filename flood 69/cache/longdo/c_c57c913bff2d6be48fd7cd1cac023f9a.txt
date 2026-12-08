@@ -1,0 +1,1 @@
+{"meta":{"hasmore":false,"start":0,"end":-1,"keyword":"ชุมชนคลองปากข้าวสาร","lon":100.505,"lat":14.349},"data":[]}

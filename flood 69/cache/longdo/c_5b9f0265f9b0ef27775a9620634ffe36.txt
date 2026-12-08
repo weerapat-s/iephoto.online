@@ -1,0 +1,1 @@
+{"geocode":"130606","country":"ประเทศไทย","province":"จ.ปทุมธานี","district":"อ.ลำลูกกา","subdistrict":"ต.ลำไทร","postcode":"12150"}

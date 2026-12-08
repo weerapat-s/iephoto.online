@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WatchMovie — ดูอนิเมะ & หนัง ออนไลน์ | Dev by wasurat</title>
+    <meta name="description" content="WatchMovie — เว็บดูอนิเมะ หนัง ออนไลน์ฟรี สไตล์ Netflix พร้อมระบบเปลี่ยนตอนอัตโนมัติ ออกแบบโดย wasurat">
+    <script>
+        // Suppress external Chrome Extension background port connection noise in console
+        (function() {
+            window.addEventListener('unhandledrejection', function(e) {
+                var msg = String((e && e.reason && (e.reason.message || e.reason)) || '');
+                if (msg.includes('Could not establish connection') || msg.includes('Receiving end does not exist')) {
+                    e.preventDefault();
+                    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+                }
+            }, true);
+            window.addEventListener('error', function(e) {
+                var msg = String((e && (e.message || (e.error && e.error.message))) || e || '');
+                if (msg.includes('Could not establish connection') || msg.includes('Receiving end does not exist')) {
+                    e.preventDefault();
+                    if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+                    return true;
+                }
+            }, true);
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23ef233c'/><text x='50%' y='68%' font-size='60' font-weight='900' fill='white' text-anchor='middle' font-family='sans-serif'>W</text></svg>">
+    <link rel="stylesheet" href="style.css?v=2.8">
+    <link rel="stylesheet" href="liquid-glass.css?v=5.0">
+    <link rel="stylesheet" href="cinematic.css?v=1.8">
+    <link rel="stylesheet" href="seasonal.css?v=1.4">
+</head>
+<body>
+    <section id="loginScreen" class="login-screen" aria-labelledby="loginTitle" hidden>
+        <div class="login-artwork" id="loginArtwork" aria-hidden="true"></div>
+        <header class="login-header"><a class="login-brand" href="#home" aria-label="WatchMovie"><span>W</span>WatchMovie</a><span class="login-language">ไทย / TH</span></header>
+        <div class="login-layout">
+            <div class="login-intro"><span class="login-eyebrow">YOUR NEXT GREAT STORY</span><h1>ทุกเรื่องที่ชอบ<br>อยู่ที่นี่</h1><p>หนัง ซีรีส์ และอนิเมะ<br>พร้อมให้คุณดูต่อจากจุดเดิม</p><div class="login-feature"><span>เล่นต่อเนื่อง</span><i></i><span>ดูต่อได้ทุกครั้ง</span><i></i><span>รายการของคุณ</span></div></div>
+            <div class="login-panel">
+                <h2 id="loginTitle">เข้าสู่ระบบ</h2><p class="login-description">พร้อมสำหรับเรื่องต่อไปของคุณ</p>
+                <form id="loginForm">
+                    <label for="loginEmail">อีเมล</label><input id="loginEmail" type="email" placeholder="name@example.com" autocomplete="username" required maxlength="254">
+                    <label for="loginPassword">รหัสผ่าน</label><div class="login-password-wrap"><input id="loginPassword" type="password" placeholder="รหัสผ่านของคุณ" autocomplete="current-password" required><button type="button" id="btnShowPassword" aria-label="แสดงรหัสผ่าน" aria-pressed="false">แสดง</button></div>
+                    <button class="login-submit" id="btnLoginEmail" type="submit">เข้าสู่ระบบ</button>
+                </form>
+                <div class="login-divider"><span>หรือ</span></div>
+                <button class="login-google" id="btnLoginGoogle" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.44a5.5 5.5 0 0 1-2.38 3.61v3h3.86c2.26-2.08 3.57-5.14 3.57-8.85z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.08 7.95-2.92l-3.86-3c-1.08.72-2.46 1.15-4.09 1.15-3.13 0-5.78-2.11-6.73-4.96H1.3v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.27A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.55.37-2.27V6.64H1.3A12 12 0 0 0 0 12c0 1.94.46 3.77 1.3 5.36z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.33.6 4.57 1.78L20 3.12A11.5 11.5 0 0 0 12 0 12 12 0 0 0 1.3 6.64l3.97 3.09C6.22 6.88 8.87 4.77 12 4.77z"/></svg><span>เข้าสู่ระบบด้วย Google</span></button>
+                <button class="login-guest-btn" id="btnContinueAsGuest" type="button">เข้าชมทันทีโดยไม่ต้องล็อกอิน →</button>
+                <p id="loginMessage" class="login-message" role="status" aria-live="polite" hidden></p>
+                <p class="login-note">รับชมได้ทันทีโดยไม่ต้องล็อกอิน (บันทึกจุดดูต่อในอุปกรณ์นี้)<br>หรือเชื่อมต่อบัญชี Google เพื่อซิงก์ข้ามอุปกรณ์</p>
+            </div>
+        </div>
+        <footer class="login-footer"><span>© 2026 WatchMovie</span><span>ภาพและข้อมูลตอนจาก <a href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer">TVmaze</a></span></footer>
+    </section>
+    <!-- ===== Splash Loading ===== -->
+    <div id="splash" class="splash cinematic-intro" aria-label="อินโทร WatchMovie">
+        <div class="intro-light-field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="intro-halo" aria-hidden="true"></div>
+        <div class="splash-inner">
+            <svg class="intro-monogram" viewBox="0 0 240 180" aria-hidden="true"><defs><linearGradient id="introRibbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7a46"/><stop offset=".4" stop-color="#f61935"/><stop offset="1" stop-color="#79091b"/></linearGradient></defs><path class="intro-ribbon ribbon-one" d="M20 20h39l34 140H55z"/><path class="intro-ribbon ribbon-two" d="M93 160H55l45-140h38z"/><path class="intro-ribbon ribbon-three" d="M100 20h38l44 140h-39z"/><path class="intro-ribbon ribbon-four" d="M143 160h39l38-140h-39z"/></svg>
+            <div class="intro-wordmark">WATCH<span>MOVIE</span></div>
+            <p class="intro-tagline">EVERY STORY. A NEW WORLD.</p>
+        </div>
+        <button type="button" id="btnSkipSplash" class="intro-skip">ข้ามอินโทร <span aria-hidden="true">↗</span></button>
+    </div>
+
+    <!-- ===== Red Noir Cinematic Global Atmosphere System ===== -->
+    <div class="noir-ambient-system" pointer-events-none>
+        <div class="noir-gradient-base"></div>
+        <div class="noir-stars-1"></div>
+        <div class="noir-stars-2"></div>
+        <div class="noir-ambient-orb"></div>
+        <div class="noir-grid-overlay"></div>
+    </div>
+
+    <!-- ===== Navigation (Netflix Floating Pill Design - Screenshot 1 & Red Noir) ===== -->
+    <header class="navbar-wrapper">
+        <nav id="navbar" class="navbar netflix-pill-nav">
+            <div class="nav-inner">
+                <!-- Left: Profile Quick Switcher with Netflix Smiley Avatar (Screenshot 1) -->
+                <div class="nav-profile-dropdown" id="navProfileDropdown">
+                    <button class="nav-profile-btn netflix-avatar-pill" id="btnProfileMenu" title="โปรไฟล์ผู้รับชม (คลิกเพื่อสลับโปรไฟล์ หรือจัดการบัญชี Google)">
+                        <div class="netflix-smiley-avatar" id="navSmileyAvatar">
+                            <img id="navGoogleAvatarImg" class="nav-google-avatar-img" src="" alt="Google Avatar" style="display: none;" />
+                            <span class="smiley-face" id="navAvatarChar">W</span>
+                            <span id="navGoogleDot" class="nav-google-dot" style="display: none;" title="เชื่อมต่อ Google แล้ว">G</span>
+                        </div>
+                        <span class="profile-badge-name" id="navProfileName">Dev wasurat</span>
+                        <svg class="chevron-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <!-- Quick Nav Google Login Pill (Visible when not signed in) -->
+                    <button class="btn-nav-google" id="btnNavGoogleLogin" title="เข้าสู่ระบบด้วย Google เพื่อสำรองข้อมูลไปยังคลาวด์">
+                        <svg class="google-icon-svg-nav" viewBox="0 0 24 24" width="16" height="16">
+                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
+                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+                            <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.16 0 9.94 0 12s.45 3.84 1.25 5.42l4.03-3.15z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+                        </svg>
+                        <span>เข้าสู่ระบบ Google</span>
+                    </button>
+                    <div class="profile-menu-panel glass-dropdown" id="profileMenuPanel">
+                        <!-- Google Account Card Section (Red Noir & Liquid Glass) -->
+                        <div class="google-auth-section" id="googleAuthSection">
+                            <!-- State A: Guest / Not Signed in with Google -->
+                            <div class="google-guest-card" id="googleGuestCard">
+                                <div class="google-guest-top">
+                                    <div class="google-g-icon-circle">
+                                        <svg viewBox="0 0 24 24" width="20" height="20">
+                                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
+                                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+                                            <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.16 0 9.94 0 12s.45 3.84 1.25 5.42l4.03-3.15z"/>
+                                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="google-guest-info">
+                                        <strong>Google Account</strong>
+                                        <span>บันทึกประวัติ & คลาวด์ซิงค์</span>
+                                    </div>
+                                </div>
+                                <button class="btn-google-action" id="btnMenuGoogleLogin" title="เข้าสู่ระบบด้วย Google">
+                                    <svg viewBox="0 0 24 24" width="16" height="16">
+                                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
+                                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+                                        <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.16 0 9.94 0 12s.45 3.84 1.25 5.42l4.03-3.15z"/>
+                                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+                                    </svg>
+                                    <span>Sign in with Google</span>
+                                </button>
+                            </div>
+
+                            <!-- State B: Connected Google User -->
+                            <div class="google-user-card" id="googleUserCard" style="display: none;">
+                                <div class="google-user-top">
+                                    <div class="google-avatar-container">
+                                        <img id="googleUserPhoto" src="" alt="Google User Photo" class="google-user-img" />
+                                        <span class="google-auth-check" title="ยืนยันบัญชี Google แล้ว">✓</span>
+                                    </div>
+                                    <div class="google-user-meta">
+                                        <div class="google-user-name-row">
+                                            <strong id="googleUserName" class="google-user-name">Google User</strong>
+                                            <span class="google-tag">Google</span>
+                                        </div>
+                                        <span id="googleUserEmail" class="google-user-email">user@gmail.com</span>
+                                        <span class="google-sync-indicator" id="googleSyncIndicator">
+                                            <span class="sync-dot"></span>
+                                            <span id="googleSyncStatusText">คลาวด์ Firestore ซิงค์แล้ว</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="google-card-buttons">
+                                    <button class="btn-card-sync" id="btnCloudSyncNow" title="ซิงค์ข้อมูลกับ Firestore ตอนนี้">
+                                        <svg class="sync-spin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                                            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                                        </svg>
+                                        <span id="btnSyncText">ซิงค์คลาวด์</span>
+                                    </button>
+                                    <button class="btn-card-signout" id="btnMenuGoogleSignOut" title="ออกจากระบบ Google">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+                                        </svg>
+                                        <span>ออกจากระบบ</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-menu-divider"></div>
+
+                        <div class="profile-menu-header">
+                            <div class="current-profile-info">
+                                <strong id="menuProfileName">Dev wasurat</strong>
+                                <span class="profile-role-tag" id="menuProfileRoleTag">โปรไฟล์ผู้รับชม</span>
+                            </div>
+                        </div>
+                        <div class="profile-list-quick" id="profileListQuick">
+                            <div class="profile-item active" data-profile="Dev wasurat" data-char="W">
+                                <div class="p-avatar red-avatar">W</div>
+                                <div class="p-info">
+                                    <span class="p-name">Dev wasurat</span>
+                                    <span class="p-sub">โปรไฟล์ของคุณ</span>
+                                </div>
+                                <span class="p-active-dot">✓</span>
+                            </div>
+                            <div class="profile-item" data-profile="ผู้ชมทั่วไป" data-char="U">
+                                <div class="p-avatar orange-avatar">U</div>
+                                <div class="p-info">
+                                    <span class="p-name">ผู้ชมทั่วไป</span>
+                                    <span class="p-sub">โปรไฟล์มาตรฐาน</span>
+                                </div>
+                            </div>
+                            <div class="profile-item" data-profile="อนิเมะมาเนีย" data-char="A">
+                                <div class="p-avatar purple-avatar">A</div>
+                                <div class="p-info">
+                                    <span class="p-name">อนิเมะมาเนีย</span>
+                                    <span class="p-sub">เน้นคอนเทนต์อนิเมะ</span>
+                                </div>
+                            </div>
+                            <div class="profile-item" data-profile="โหมดเด็ก & ครอบครัว" data-char="K">
+                                <div class="p-avatar green-avatar">K</div>
+                                <div class="p-info">
+                                    <span class="p-name">โหมดเด็ก & ครอบครัว</span>
+                                    <span class="p-sub">คัดกรองเนื้อหาทั่วไป</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-menu-divider"></div>
+                        <div class="profile-menu-actions">
+                            <button class="profile-action-btn" id="btnToggleOfflineMode">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                <span id="offlineStatusLabel">โหมดออฟไลน์: บันทึกแล้ว</span>
+                            </button>
+                            <button class="profile-action-btn" id="btnClearHistory">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                <span>ล้างประวัติการรับชม</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Brand Logo (Red N + WatchMovie) -->
+                <a href="#home" class="nav-logo netflix-brand-logo" id="logoHome" title="กลับหน้าแรก">
+                    <span class="netflix-brand-n">W</span>
+                    <span class="brand-text">WatchMovie</span>
+                </a>
+
+                <!-- Search Box (Instant Search Pill) -->
+                <div class="search-box netflix-search-pill" id="searchBox">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                    <input type="text" id="searchInput" aria-label="ค้นหาหนังและซีรีส์" placeholder="ค้นหาอนิเมะ, หนัง..." autocomplete="off">
+                    <div class="search-results glass-dropdown" id="searchResults"></div>
+                </div>
+
+                <!-- Category Navigation Links (Screenshot 1: Home, Shows, Movies, My List, Stats, Status) -->
+                <div class="nav-links" id="navLinks">
+                    <a href="#home" class="nav-link active" data-section="home" id="nav-home">
+                        <span>หน้าแรก</span>
+                    </a>
+                    <a href="#anime" class="nav-link" data-section="anime" id="nav-anime">
+                        <span>ซีรีส์ & อนิเมะ</span>
+                    </a>
+                    <a href="#movie" class="nav-link" data-section="movie" id="nav-movie">
+                        <span>ภาพยนตร์</span>
+                    </a>
+                    <a href="#mylist" class="nav-link" data-section="mylist" id="nav-mylist">
+                        <span>รายการของฉัน</span>
+                    </a>
+                    <a href="#new" class="nav-link" data-section="new" id="nav-new"><span>มาใหม่</span></a>
+                    <a href="#analytics" class="nav-link" data-section="analytics" id="nav-analytics">
+                        <span>สถิติ</span>
+                    </a>
+                    <a href="#monitoring" class="nav-link" data-section="monitoring" id="nav-monitoring">
+                        <span class="live-ping-dot">
+                            <span class="ping-circle"></span>
+                            <span class="ping-dot"></span>
+                        </span>
+                        <span>สถานะระบบ</span>
+                    </a>
+                    <!-- Active Red Pill: My Netflix (Screenshot 1 Reference) -->
+                    <button class="nav-pill-btn active-my-netflix" id="navMyNetflixBtn" title="ไปยังโปรไฟล์และรายการของฉัน">
+                        <span>รายการของฉัน</span>
+                    </button>
+                </div>
+
+                <!-- Right Actions -->
+                <div class="nav-right">
+                    <button type="button" class="nav-device-pill" id="btnDeviceSwitcher" title="ตรวจสอบและเปลี่ยนโหมดอุปกรณ์ (โทรศัพท์ / iPad / Computer / TV)">
+                        <span class="device-pill-dot" aria-hidden="true"></span>
+                        <span id="navDeviceLabel">Computer</span>
+                    </button>
+                    <!-- Netflix Style: Surprise Me / Random Pick -->
+                    <button class="nav-icon-btn netflix-round-icon" id="btnSurpriseMe" title="สุ่มเลือกเรื่องให้ฉัน (Surprise Me)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                    </button>
+
+                    <!-- Netflix Style: Notifications Bell -->
+                    <div class="nav-notif-wrapper" id="navNotifWrapper">
+                        <button class="nav-icon-btn netflix-round-icon" id="btnNotifications" title="การแจ้งเตือน">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                            <span class="notif-badge" id="newContentBadge" hidden></span>
+                        </button>
+                        <div class="notif-panel glass-dropdown" id="notifPanel">
+                            <div class="notif-header">
+                                <strong>การแจ้งเตือนล่าสุด</strong>
+                                <span class="notif-tag">อัปเดตใหม่</span>
+                            </div>
+                            <div class="notif-list" id="newContentNotifications">
+                                <div class="notif-item">
+                                    <span class="notif-dot"></span>
+                                    <div class="notif-info">
+                                        <p class="notif-title">ตอนใหม่: Kaiju No. 8 ซีซั่น 1</p>
+                                        <span class="notif-time">ครบทุกตอน • พากย์ไทย Full HD</span>
+                                    </div>
+                                </div>
+                                <div class="notif-item">
+                                    <span class="notif-dot"></span>
+                                    <div class="notif-info">
+                                        <p class="notif-title">ยอดนิยมอันดับ 1: Rick and Morty</p>
+                                        <span class="notif-time">ครบ 7 ซีซั่น พร้อมระบบเปลี่ยนตอนอัตโนมัติ</span>
+                                    </div>
+                                </div>
+                                <div class="notif-item">
+                                    <span class="notif-dot"></span>
+                                    <div class="notif-info">
+                                        <p class="notif-title">ภาพยนตร์แนะนำ: Harry Potter</p>
+                                        <span class="notif-time">ครบมหากาพย์ 8 ภาค ภาพคมชัดสูง</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="nav-toggle" id="navToggle" aria-label="เมนู">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ===== Main Content ===== -->
+    <main id="mainContent">
+        <!-- HOME Section -->
+        <section id="section-home" class="section active">
+            <!-- Netflix Authentic Hero Billboard (Screenshot 2 & Red Noir Experience) -->
+            <div class="hero netflix-billboard" id="heroBanner">
+                <div class="hero-bg" id="heroBg"></div>
+                <div class="hero-trailer-media" id="heroTrailerMedia" aria-hidden="true"></div>
+                <div class="hero-overlay"></div>
+                <div class="hero-vignette"></div>
+
+                <div class="hero-content">
+                    <!-- Netflix Series / Original Tagline -->
+                    <div class="hero-brand-series">
+                        <span class="netflix-n-badge">W</span>
+                        <span class="hero-series-label">WATCHMOVIE SELECT</span>
+                    </div>
+
+                    <h1 class="hero-title font-manrope" id="heroTitle"></h1>
+
+                    <!-- Netflix Metadata Row (Match %, Age rating, Quality, Audio, Tags) -->
+                    <div class="hero-meta-row" id="heroMetaRow">
+                        <span class="hero-match-pill" id="heroMatchPill">98% ตรงกับคุณ</span>
+                        <span class="hero-maturity-badge" id="heroMaturityBadge">TV-MA</span>
+                        <span class="hero-quality-badge" id="heroQualityBadge">4K Ultra HD</span>
+                        
+                        <span class="hero-seasons-badge" id="heroSeasonsBadge">7 ซีซั่น</span>
+                        <span class="hero-thai-dub-badge" id="heroDubBadge">พากย์ไทย</span>
+                    </div>
+
+                    <p class="hero-desc" id="heroDesc"></p>
+
+                    <!-- Authentic Netflix Action Buttons -->
+                    <div class="hero-actions">
+                        <!-- 1. Netflix White High-Contrast Play Button -->
+                        <button class="btn btn-netflix-play" id="heroPlay" title="เริ่มรับชมทันที">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            <span>เริ่มรับชม</span>
+                        </button>
+
+                        <!-- 2. Shiny Red Noir CTA Button (from Reference Implementation) -->
+                        <button class="shiny-cta group" id="heroResumeBtn" title="รับชมต่อจากจุดเดิม">
+                            <span class="relative z-10 flex items-center gap-2 text-white font-medium">
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><polygon points="6 4 18 12 6 20 6 4"/></svg>
+                                <span>ดูต่อจากเดิม</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="9 18 15 12 9 6"/></svg>
+                            </span>
+                        </button>
+
+                        <!-- 3. Netflix Frosted Glass More Info Button -->
+                        <button class="btn btn-netflix-info" id="heroInfo" title="ดูข้อมูลและรายชื่อตอนทั้งหมด">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            <span>ข้อมูลเพิ่มเติม</span>
+                        </button>
+
+                        <!-- 4. Quick Add To My List Button -->
+                        <button class="btn btn-netflix-round" id="heroMyListBtn" title="เพิ่มลงในรายการของฉัน">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18" id="heroMyListIcon"><path d="M12 5v14M5 12h14"/></svg>
+                        </button>
+                        <button class="btn btn-netflix-info" id="heroTrailer" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg><span>ดูตัวอย่าง</span></button>
+                    </div>
+                </div>
+
+                <!-- Right Side Billboard Controls (Screenshot 2: Audio Mute & TV-MA Rating Pillar) -->
+                <div class="hero-side-controls" id="heroPreviewControls">
+                    <span class="hero-preview-label" id="heroPreviewLabel" role="status"></span>
+                    <button class="hero-sound-btn" id="heroSoundToggle" title="เปิดเสียงตัวอย่าง" aria-label="เปิดเสียงตัวอย่าง" aria-pressed="false" hidden>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" id="heroSoundIcon"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    </button>
+                    <button class="hero-sound-btn" id="heroCarouselToggle" title="พักการสลับแบนเนอร์" aria-label="พักการสลับแบนเนอร์" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg></button>
+                </div>
+
+                <!-- Bottom Carousel Indicators -->
+                <div id="seasonalHeroAccent" class="seasonal-hero-accent" aria-hidden="true"></div>
+                <div class="hero-indicators" id="heroIndicators"></div>
+            </div>
+
+            <!-- Content Rows -->
+            <div class="home-discovery"><a href="#new" class="discovery-link">เพิ่งเพิ่มเข้ามา <span aria-hidden="true">↗</span></a><a href="#trailerShelf" class="discovery-link">ตัวอย่างหนัง <span aria-hidden="true">↓</span></a><a href="#countdown" class="discovery-link">ที่ติดตามและวันสำคัญ <span aria-hidden="true">↗</span></a><button type="button" id="btnOpenDeviceCheckInline" class="discovery-device-btn">โหมดอุปกรณ์: <strong id="homeDeviceBadgeText">กำลังตรวจจับ…</strong> ⚙</button><button type="button" id="btnReplayIntro">ดูอินโทรอีกครั้ง <span aria-hidden="true">↻</span></button></div>
+            <section class="smart-movie-picker" id="smartMoviePicker" aria-label="ระบบช่วยเลือกหนังด่วนตามอุปกรณ์">
+                <div class="smart-picker-top">
+                    <div class="smart-picker-headings">
+                        <div class="smart-picker-eyebrow-row">
+                            <span class="collection-eyebrow">SMART MOVIE SELECTOR</span>
+                            <span class="smart-device-tag" id="smartPickerDeviceBadge">โหมดคอมพิวเตอร์</span>
+                        </div>
+                        <h2 class="smart-picker-title">วันนี้ดูอะไรดี? เลือกหมวดด่วนในคลิกเดียว</h2>
+                        <p class="smart-picker-hint" id="smartPickerHint">คัดกรองเรื่องที่พร้อมเล่นทันทีตามสไตล์และอุปกรณ์ของคุณ</p>
+                    </div>
+                    <div class="smart-picker-controls">
+                        <label class="smart-picker-search-wrap">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                            <input type="search" id="smartPickerSearch" placeholder="พิมพ์ชื่อเรื่อง แนวหนัง หรือนักแสดง…" autocomplete="off" aria-label="กรองรายชื่อหนังอย่างรวดเร็ว">
+                        </label>
+                        <button type="button" class="smart-random-btn" id="btnSmartRandomPick" title="สุ่มเรื่องน่าดูจากหมวดที่เลือก">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                            <span>สุ่มเรื่องเด่นให้ฉัน</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="smart-picker-pills" id="smartPickerPills" role="group" aria-label="ตัวกรองเลือกหนังด่วน">
+                    <button type="button" class="smart-pick-pill active" data-pick="all" aria-pressed="true">ทั้งหมด (แถวปกติ)</button>
+                    <button type="button" class="smart-pick-pill" data-pick="local-direct" aria-pressed="false">⚡ ไฟล์ในเครื่อง (เล่นตรง 1080p)</button>
+                    <button type="button" class="smart-pick-pill" data-pick="thai-dub" aria-pressed="false">พากย์ไทยดูสบาย</button>
+                    <button type="button" class="smart-pick-pill" data-pick="movies-quick" aria-pressed="false">หนังจบในเรื่องเดียว</button>
+                    <button type="button" class="smart-pick-pill" data-pick="series-anime" aria-pressed="false">ซีรีส์ & อนิเมะฮิต</button>
+                    <button type="button" class="smart-pick-pill" data-pick="top-rated" aria-pressed="false">คะแนนรีวิวสูงสุด</button>
+                    <button type="button" class="smart-pick-pill" data-pick="new-arrivals" aria-pressed="false">เพิ่งเข้าใหม่</button>
+                    <button type="button" class="smart-pick-pill" data-pick="continue" aria-pressed="false">ดูต่อจากที่ค้างไว้</button>
+                </div>
+                <div class="smart-picker-results-wrap" id="smartPickerResultsWrap" hidden>
+                    <div class="smart-picker-results-header">
+                        <strong id="smartPickerResultTitle">ผลการคัดกรองด่วน</strong>
+                        <button type="button" class="smart-picker-clear" id="btnSmartPickerReset">กลับไปดูแถวปกติ ✕</button>
+                    </div>
+                    <div class="smart-picker-grid" id="smartPickerResults"></div>
+                </div>
+            </section>
+            <div class="content-rows" id="homeRows"></div>
+        </section>
+
+        <!-- ANIME Section -->
+        <section id="section-anime" class="section">
+            <div class="section-header">
+                <div class="section-header-row">
+                    <div class="section-title-wrap">
+                        <svg class="title-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
+                        <h2 class="section-title-big">อนิเมะทั้งหมด</h2>
+                    </div>
+                    <div class="filter-pills" id="animeFilters">
+                        <button class="filter-pill active" data-filter="all">ทั้งหมด</button>
+                        <button class="filter-pill" data-filter="thai">พากย์ไทย</button>
+                        <button class="filter-pill" data-filter="sub">ซับไทย</button>
+                    </div>
+                </div>
+            </div>
+            <div class="content-grid" id="animeGrid"></div>
+        </section>
+
+        <!-- MOVIE Section -->
+        <section id="section-movie" class="section">
+            <div class="section-header">
+                <div class="section-header-row">
+                    <div class="section-title-wrap">
+                        <svg class="title-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+                        <h2 class="section-title-big">ภาพยนตร์ทั้งหมด</h2>
+                    </div>
+                    <div class="filter-pills" id="movieFilters">
+                        <button class="filter-pill active" data-filter="all">ทั้งหมด</button>
+                        <button class="filter-pill" data-filter="collection">มหากาพย์ครบชุด</button>
+                        <button class="filter-pill" data-filter="singles">แยกภาค 1-8</button>
+                    </div>
+                </div>
+            </div>
+            <div class="content-grid" id="movieGrid"></div>
+        </section>
+
+        <!-- MY LIST Section (Netflix My List) -->
+        <section id="section-new" class="section" aria-labelledby="newContentTitle">
+            <div class="section-header new-content-header"><span class="collection-eyebrow">JUST ADDED TO WATCHMOVIE</span><h1 id="newContentTitle">เรื่องใหม่ รอให้คุณค้นพบ</h1><p>หนัง ซีรีส์ และอนิเมะที่เพิ่งเข้าคลัง เรียงจากรายการล่าสุด</p><div class="new-content-toolbar"><div class="filter-pills" id="newContentFilters" aria-label="กรองรายการมาใหม่"><button class="filter-pill active" data-filter="all" aria-pressed="true">ทั้งหมด</button><button class="filter-pill" data-filter="movie" aria-pressed="false">ภาพยนตร์</button><button class="filter-pill" data-filter="series" aria-pressed="false">ซีรีส์</button><button class="filter-pill" data-filter="anime" aria-pressed="false">อนิเมะ</button></div><span id="newContentCount" role="status"></span></div></div>
+            <details class="catalog-history" id="catalogHistory"><summary>ประวัติการเพิ่มหนังและอัปเดตคลัง</summary><p id="catalogHistoryStatus" role="status">เปิดเพื่อดูบันทึกการเพิ่มเรื่องและตอนใหม่</p><ol id="catalogHistoryList"></ol><a href="CONTENT_CHANGELOG.md" target="_blank" rel="noopener">อ่านประวัติทั้งหมด ↗</a></details>
+            <div class="content-grid" id="newContentGrid"></div><p class="new-content-empty" id="newContentEmpty" hidden>ยังไม่มีรายการในหมวดนี้ ลองเลือกหมวดอื่น</p>
+        </section>
+        <section id="section-countdown" class="section countdown-page" aria-labelledby="countdownPageTitle">
+            <header class="countdown-page-header"><div><span class="seasonal-eyebrow">ปฏิทินของคุณ</span><h1 id="countdownPageTitle">ทุกเรื่องที่รอ<br>ทุกวันที่พิเศษ</h1><p>ติดตามอนิเมะ หนัง การ์ตูน และวันสำคัญไว้ด้วยกัน</p></div><button type="button" class="seasonal-primary" id="addCountdownBtn">＋ เพิ่มการติดตาม</button></header>
+            <div id="countdownStorageNote" class="countdown-storage-note">บันทึกในอุปกรณ์นี้ แยกตามบัญชี • กำหนดฉายอาจเปลี่ยน ตรวจสอบต้นทางก่อนวันจริง</div>
+            <div id="seasonalLoadStatus" role="status" hidden></div>
+            <section class="seasonal-spotlight" id="countdownSpotlight" aria-label="วันสำคัญที่กำลังจะมาถึง"></section>
+            <div class="countdown-workspace">
+                <nav class="countdown-tabs" aria-label="ส่วนของปฏิทิน"><button type="button" data-countdown-tab="following" aria-pressed="true">ที่ติดตาม <span id="followedCount">0</span></button><button type="button" data-countdown-tab="important" aria-pressed="false">วันสำคัญ</button><button type="button" data-countdown-tab="discover" aria-pressed="false">YourCountdown</button></nav>
+                <section id="countdownFollowingPanel" aria-label="รายการที่ติดตาม">
+                    <div class="countdown-list-toolbar"><label class="countdown-search-label"><span class="sr-only">ค้นหารายการที่ติดตาม</span><input type="search" id="countdownSearch" placeholder="ค้นหารายการที่ติดตาม…" maxlength="140"></label><label><span class="sr-only">กรองประเภทที่ติดตาม</span><select id="countdownCategory"><option value="all">ทุกประเภท</option><option value="anime">อนิเมะ</option><option value="movie">หนัง</option><option value="animation">การ์ตูน</option><option value="series">ซีรีส์</option><option value="important">วันสำคัญ</option></select></label></div>
+                    <div id="countdownFollowingList" class="countdown-card-grid"></div>
+                </section>
+                <section id="countdownImportantPanel" aria-label="ปฏิทินวันสำคัญ" hidden><div class="countdown-panel-intro"><h2>วันสำคัญตลอดปี</h2><p>ติดตามเทศกาลทุกปีได้ วันตามจันทรคติใช้เฉพาะปีที่มีข้อมูลยืนยัน</p></div><div id="countdownImportantList" class="countdown-card-grid"></div></section>
+                <section id="countdownDiscoverPanel" aria-label="ค้นหาจาก YourCountdown" hidden>
+                    <div class="countdown-panel-intro"><h2>หาเรื่องถัดไปที่อยากรอ</h2><p>เปิด YourCountdown เพื่อค้นหา คัดลอกลิงก์เรื่องที่ชอบ แล้วเพิ่มไว้ในปฏิทินนี้</p></div>
+                    <div class="countdown-source-grid"><a href="https://yourcountdown.to/trending/tag-anime" target="_blank" rel="noopener noreferrer"><span>01</span><strong>อนิเมะ</strong><small>ดูวันฉายและตอนใหม่ ↗</small></a><a href="https://yourcountdown.to/trending/movies" target="_blank" rel="noopener noreferrer"><span>02</span><strong>ภาพยนตร์</strong><small>หาเรื่องที่กำลังจะเข้าฉาย ↗</small></a><a href="https://yourcountdown.to/trending/tag-animation" target="_blank" rel="noopener noreferrer"><span>03</span><strong>การ์ตูนและแอนิเมชัน</strong><small>สำรวจเรื่องใหม่ที่ต้นทาง ↗</small></a><a href="https://yourcountdown.to/" target="_blank" rel="noopener noreferrer"><span>04</span><strong>วันพิเศษอื่น ๆ</strong><small>ค้นหาวันที่อยากนับถอยหลัง ↗</small></a></div>
+                    <div class="countdown-source-note"><p>ลิงก์เปิดเว็บไซต์ต้นทางในแท็บใหม่ การติดตามใน WatchMovie ไม่เชื่อมบัญชีหรืออัปเดตวันฉายจาก YourCountdown อัตโนมัติ</p><button type="button" class="seasonal-secondary" id="addSourceCountdownBtn">ติดตามจากลิงก์</button></div>
+                </section>
+            </div>
+            <details class="seasonal-settings"><summary>ธีมเทศกาล</summary><div class="seasonal-settings-content"><label>บรรยากาศของเว็บ<select id="seasonalThemeMode"><option value="auto">อัตโนมัติ ก่อนเทศกาล 10 วัน</option><option value="off">ปิดการตกแต่ง</option></select></label><label>ดูตัวอย่างธีม<select id="seasonalThemePreview"><option value="">ใช้วันจริง</option></select></label><label class="seasonal-motion-setting"><input type="checkbox" id="seasonalMotion" checked><span>หิมะและผีน่ารักเคลื่อนไหว<small>ผีแวะทักทายเป็นครั้งคราว • เคารพการลดภาพเคลื่อนไหวของอุปกรณ์</small></span></label><p>ธีมค่อย ๆ ชัดขึ้นตามวันที่ใกล้ถึง ไม่เปลี่ยนเครื่องเล่นหรือเพิ่มเสียง โหมดตัวอย่างไม่เปลี่ยนวันในปฏิทิน</p><p id="seasonalPreviewStatus" role="status"></p></div></details>
+            <div id="countdownNotice" class="countdown-notice" role="status" hidden><span></span><button type="button" id="undoCountdownBtn" hidden>เลิกทำ</button></div>
+        </section>
+
+        <section id="section-mylist" class="section">
+            <div class="section-header">
+                <div class="section-header-row">
+                    <div class="section-title-wrap">
+                        <svg class="title-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                        <h2 class="section-title-big">รายการของฉัน (My List)</h2>
+                    </div>
+                    <div class="filter-pills" id="myListFilters">
+                        <button class="filter-pill active" data-filter="all">ทั้งหมด</button>
+                        <button class="filter-pill" data-filter="anime">อนิเมะ</button>
+                        <button class="filter-pill" data-filter="movie">ภาพยนตร์</button>
+                    </div>
+                </div>
+            </div>
+            <div class="content-grid" id="myListGrid"></div>
+            <div class="empty-state-card glass-card" id="myListEmpty" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+                <h3>ยังไม่มีรายการที่คุณบันทึกไว้ในโปรไฟล์นี้</h3>
+                <p>กดปุ่ม <strong>+ รายการของฉัน</strong> บนเรื่องที่คุณชื่นชอบเพื่อเก็บไว้รับชมภายหลัง</p>
+                <button class="btn btn-primary" id="btnExploreFromEmpty">สำรวจคอนเทนต์ยอดนิยม</button>
+            </div>
+        </section>
+
+        <!-- ANALYTICS Section (React Bits Pro: Analytics 9 - Activity Heatmap) -->
+        <section id="section-analytics" class="section">
+            <div class="analytics-container">
+                <div class="section-header-row">
+                    <div>
+                        <div class="tag-badge glass-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                            <span>Analytics 9 • Activity Heatmap</span>
+                        </div>
+                        <h2 class="section-title-big">สถิติและพฤติกรรมการรับชม</h2>
+                        <p class="section-desc">วิเคราะห์พฤติกรรมการสตรีมมิ่งและการเปลี่ยนตอนอัตโนมัติอย่างต่อเนื่อง</p>
+                    </div>
+                    <div class="filter-pills" id="analyticsRangePills">
+                        <button class="filter-pill active" data-range="90">90 วันล่าสุด</button>
+                        <button class="filter-pill" data-range="180">6 เดือน</button>
+                        <button class="filter-pill" data-range="365">ตลอดปี</button>
+                    </div>
+                </div>
+
+                <!-- Stats Overview Cards -->
+                <div class="analytics-stats-grid">
+                    <div class="stat-card glass-card">
+                        <div class="stat-header">
+                            <span class="stat-title">เวลารับชมรวม</span>
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="statTotalHours">0 ชม.</div>
+                        <div class="stat-sub" id="statTotalHoursSub">เพิ่มขึ้น +18.2% จากสัปดาห์ก่อน</div>
+                    </div>
+
+                    <div class="stat-card glass-card">
+                        <div class="stat-header">
+                            <span class="stat-title">สถิติรับชมต่อเนื่อง</span>
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="statStreak">0 วัน</div>
+                        <div class="stat-sub">สถิติสูงสุด: 14 วันต่อเนื่อง</div>
+                    </div>
+
+                    <div class="stat-card glass-card">
+                        <div class="stat-header">
+                            <span class="stat-title">ตอนที่ดูจบแล้ว</span>
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="statEpisodesWatched">0 ตอน</div>
+                        <div class="stat-sub" id="statEpisodesSub">จากคลังทั้งหมด 257 ตอน</div>
+                    </div>
+
+                    <div class="stat-card glass-card">
+                        <div class="stat-header">
+                            <span class="stat-title">อัตราเปลี่ยนตอนอัตโนมัติ (Auto-Next Rate)</span>
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="statCompletionRate">94.8%</div>
+                        <div class="stat-sub">ระบบเปลี่ยนตอนอัตโนมัติเปิดใช้งาน</div>
+                    </div>
+                </div>
+
+                <!-- Activity Heatmap Block (Analytics 9) -->
+                <div class="heatmap-block glass-card">
+                    <div class="heatmap-header">
+                        <div>
+                            <h3 class="heatmap-title">กิจกรรมการรับชม (Activity Heatmap)</h3>
+                            <p class="heatmap-sub">ความหนาแน่นของการสตรีมมิ่งในแต่ละวัน ชี้เมาส์เพื่อดูสถิติและประวัติ</p>
+                        </div>
+                        <div class="heatmap-legend">
+                            <span class="legend-text">น้อย</span>
+                            <span class="legend-cell level-0"></span>
+                            <span class="legend-cell level-1"></span>
+                            <span class="legend-cell level-2"></span>
+                            <span class="legend-cell level-3"></span>
+                            <span class="legend-cell level-4"></span>
+                            <span class="legend-text">มาก</span>
+                        </div>
+                    </div>
+
+                    <div class="heatmap-scroll-wrap">
+                        <div class="heatmap-container" id="heatmapContainer">
+                            <!-- Injected dynamically by JS -->
+                        </div>
+                    </div>
+                <!-- Real Watch History & Data Management Block -->
+                <div class="analytics-history-block glass-card">
+                    <div class="history-block-header">
+                        <div>
+                            <h3 class="heatmap-title">ประวัติการรับชมจริง (Live Watch History Log)</h3>
+                            <p class="heatmap-sub">บันทึกจริงจากเครื่องของคุณ สามารถคลิกดูต่อ หรือจัดการข้อมูลได้</p>
+                        </div>
+                        <div class="history-actions">
+                            <button class="btn btn-glass btn-sm" id="btnExportStats" title="ส่งออกข้อมูลประวัติเป็นไฟล์ JSON">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                <span>ส่งออกสถิติ (JSON)</span>
+                            </button>
+                            <button class="btn btn-glass btn-sm text-red" id="btnClearAllHistoryStats" title="ล้างประวัติการรับชมทั้งหมด">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                <span>ล้างประวัติทั้งหมด</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="history-list-wrap" id="analyticsHistoryList">
+                        <!-- Populated dynamically with real entries -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MONITORING Section (React Bits Pro: Monitoring 6 - Uptime Grid & Error Monitor) -->
+        <section id="section-monitoring" class="section">
+            <div class="monitoring-container">
+                <div class="section-header-row">
+                    <div>
+                        <div class="tag-badge glass-badge status-badge-ok">
+                            <span class="pulse-dot"></span>
+                            <span id="monitoringSystemBadge">ทุกระบบทำงานปกติ • All Systems Operational</span>
+                        </div>
+                        <h2 class="section-title-big">สถานะระบบ & ตรวจสอบข้อผิดพลาด</h2>
+                        <p class="section-desc">การตรวจสอบเซิร์ฟเวอร์สตรีมมิ่ง, ค่าความหน่วง และ Error Log แบบ Real-time</p>
+                    </div>
+                    <div class="monitoring-actions">
+                        <button class="btn btn-primary" id="btnPingAll">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                            <span>ทดสอบ Ping เซิร์ฟเวอร์</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- System Health Metrics (Real Data) -->
+                <div class="analytics-stats-grid">
+                    <div class="stat-card glass-card">
+                        <div class="stat-header">
+                            <span class="stat-title">สถานะ Streaming Engine</span>
+                            <div class="stat-icon status-good">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-value text-emerald" id="metricServerStatus">Online (200 OK)</div>
+                        <div class="stat-sub" id="metricServerUptime">พอร์ต 8089 • กำลังเชื่อมต่อ...</div>
+                    </div>
+
+                    <div class="stat-card glass-card">
+                        <div class="stat-header">
+                            <span class="stat-title">ค่าความหน่วงจริง (Live Latency)</span>
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 10"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-value text-orange" id="metricLatency">กำลังวัด...</div>
+                        <div class="stat-sub" id="metricLatencySub">วัดผลจริงผ่าน HTTP Round-Trip</div>
+                    </div>
+
+                    <div class="stat-card glass-card">
+                        <div class="stat-header">
+                            <span class="stat-title">พื้นที่จัดเก็บข้อมูลผู้ใช้ (Storage)</span>
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-value text-emerald" id="metricStorageQuota">ตรวจสอบอยู่...</div>
+                        <div class="stat-sub" id="metricStorageSub">แคชประวัติและรายการโปรด</div>
+                    </div>
+
+                    <div class="stat-card glass-card">
+                        <div class="stat-header">
+                            <span class="stat-title">ความเข้ากันได้ของเบราว์เซอร์</span>
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            </div>
+                        </div>
+                        <div class="stat-value text-emerald" id="metricPlayerEngine">HLS / HTML5 OK</div>
+                        <div class="stat-sub" id="metricPlayerEngineSub">รองรับ MediaSource & Fullscreen</div>
+                    </div>
+                </div>
+
+                <!-- Monitoring 6: Uptime Grid with Daily Status Bars -->
+                <div class="uptime-block glass-card">
+                    <div class="uptime-block-header">
+                        <div>
+                            <h3 class="uptime-title">Uptime Grid (สถานะเซิร์ฟเวอร์สตรีมมิ่งรายวันย้อนหลัง 60 วัน)</h3>
+                            <p class="uptime-sub">แถบสถานะแสดงความพร้อมใช้งานแต่ละวัน นำเมาส์ชี้เพื่อดู Latency & ข้อมูลทางเทคนิค</p>
+                        </div>
+                        <div class="uptime-legend">
+                            <span class="status-legend-item"><span class="bar-legend bar-operational"></span> ปกติ (100%)</span>
+                            <span class="status-legend-item"><span class="bar-legend bar-degraded"></span> ชะลอตัวเล็กน้อย</span>
+                            <span class="status-legend-item"><span class="bar-legend bar-incident"></span> มีปัญหา</span>
+                        </div>
+                    </div>
+
+                    <!-- Services Uptime List -->
+                    <div class="services-uptime-list" id="servicesUptimeList">
+                        <!-- Injected dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Live Stream Error & Diagnostic Terminal -->
+                <div class="diagnostic-block glass-card">
+                    <div class="diagnostic-header">
+                        <div class="terminal-dots">
+                            <span class="tdot red"></span>
+                            <span class="tdot yellow"></span>
+                            <span class="tdot green"></span>
+                        </div>
+                        <span class="terminal-title">Live Diagnostic & Error Log Console (Dev wasurat Health Monitor)</span>
+                        <button class="terminal-clear" id="btnClearLogs">ล้างบันทึก</button>
+                    </div>
+                    <div class="terminal-body" id="diagnosticLogs">
+                        <div class="log-line log-info"><span class="log-time">[SYSTEM]</span> ระบบมอนิเตอร์เริ่มต้นทำงานสำเร็จ เชื่อมต่อกับทุกโหนดสตรีมมิ่ง</div>
+                        <div class="log-line log-ok"><span class="log-time">[CDN-01]</span> AnimeGojo Video Stream Cluster: 71 ตอน Rick & Morty พร้อมเล่น 100%</div>
+                        <div class="log-line log-ok"><span class="log-time">[CDN-02]</span> MeePlayer Core Engine: 8 ภาพยนตร์ Harry Potter พร้อมระบบเสียงสองภาษา</div>
+                        <div class="log-line log-ok"><span class="log-time">[CLIENT]</span> Auto-Next Engine Standby: โหมดเปลี่ยนตอนอัตโนมัติพร้อมใช้งาน</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DETAIL / PLAYER Section -->
+        <section id="section-detail" class="section detail-section">
+            <div class="detail-hero" id="detailHero">
+                <div class="detail-hero-bg" id="detailBg"></div>
+                <div class="detail-hero-overlay"></div>
+                <button class="btn-back glass-badge" id="btnBack">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                    <span>ย้อนกลับ</span>
+                </button>
+            </div>
+
+            <!-- Player Area (Netflix Cinema Watch Experience & Ambient Light) -->
+            <div class="player-area" id="playerArea">
+                <!-- Ambient Light Theater Glow System (YouTube Ambient Mode / Ambilight) -->
+                <div class="ambient-light-container" id="ambientLightContainer">
+                    <div class="ambient-light-blur" id="ambientLightBlur"></div>
+                    <canvas class="ambient-light-canvas" id="ambientLightCanvas"></canvas>
+                    <div class="ambient-light-halo" id="ambientLightHalo"></div>
+                </div>
+
+                <div class="player-container glass-player" id="playerContainer">
+                    <div class="player-placeholder" id="playerPlaceholder">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="64" height="64"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <p>เลือกตอนด้านล่างเพื่อเริ่มการสตรีม</p>
+                    </div>
+                    <video id="nativeVideo" playsinline preload="metadata" hidden aria-label="วิดีโอที่กำลังรับชม"></video>
+                    <iframe id="playerIframe" title="ตัวเล่นวิดีโอ" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; gyroscope; accelerometer; clipboard-write; web-share" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" scrolling="no" style="display:none;" allowfullscreen></iframe>
+                    <div id="playerLoading" class="player-loading" role="status" aria-live="polite" hidden><span class="player-spinner"></span><span id="playerLoadingText">กำลังเชื่อมต่อวิดีโอ…</span></div>
+                    <!-- Netflix "You're watching" Info Overlay (Top Left - Authentic Netflix Look) -->
+                    <div class="netflix-watching-overlay" id="netflixWatchingOverlay">
+                        <div class="netflix-watching-brand">
+                            <span class="n-logo-box">W</span>
+                            <span class="watching-label">กำลังรับชม</span>
+                        </div>
+                        <h2 class="netflix-watching-title" id="netflixWatchingTitle">WatchMovie</h2>
+                        <div class="netflix-watching-meta" id="netflixWatchingMeta">ซีซั่น 1 : ตอนที่ 1</div>
+                        <div class="netflix-watching-chapter" id="netflixWatchingChapter">กำลังเล่น</div>
+                        <p class="netflix-watching-desc" id="netflixWatchingDesc"></p>
+                    </div>
+
+                    <!-- Netflix Top Header Overlay -->
+                    <div class="netflix-overlay netflix-top-bar" id="netflixTopBar">
+                        <div class="netflix-top-left">
+                            <button class="netflix-back-btn" id="btnCinemaBack" title="ย้อนกลับ">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                                <span>ย้อนกลับ</span>
+                            </button>
+                            <div class="netflix-title-group">
+                                <span class="netflix-show-title" id="netflixShowTitle">WatchMovie</span>
+                                <span class="netflix-title-divider">•</span>
+                                <span class="netflix-ep-title" id="netflixEpTitle">กำลังเล่น</span>
+                            </div>
+                        </div>
+                        <div class="netflix-top-right">
+                            <div class="netflix-server-pills" id="cinemaServerPills"></div>
+                            <button class="netflix-icon-btn highlight" id="btnTopEpisodes" title="เลือกตอนและซีซั่น (E)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                            </button>
+                            
+                            
+                            <button class="netflix-icon-btn ambient-mode-btn active" id="btnTopAmbientToggle" title="โหมดแสงแอมเบียนต์รอบจอ (Ambient Light: ปกติ / สดใส / ปิด)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                            </button>
+                            <button class="netflix-icon-btn" id="btnToggleFullscreen" title="ขยายเต็มหน้าจอ">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                            </button>
+                            <button class="netflix-icon-btn" id="btnExitCinema" title="ย่อหน้าจอ">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- In-Player Troubleshooting & Server Assistant Banner -->
+                    <div class="player-troubleshoot-banner" id="playerTroubleshootBanner">
+                        <div class="troubleshoot-content">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="troubleshoot-icon"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            <span class="troubleshoot-text" id="troubleshootMsg">หากพบข้อความเซิร์ฟเวอร์ปฏิเสธการเชื่อมต่อ สามารถคลิกสลับช่องสัญญาณ หรือเปิดเล่นในหน้าต่างแยก</span>
+                        </div>
+                        <div class="troubleshoot-actions">
+                            <button class="troubleshoot-btn" id="btnTroubleshootSwitch">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                                <span>สลับช่องสัญญาณ</span>
+                            </button>
+                            <button class="troubleshoot-btn highlight" id="btnTroubleshootPopout">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                                <span>เปิดหน้าต่างแยก</span>
+                            </button>
+                            <button class="troubleshoot-close" id="btnTroubleshootClose" title="ซ่อนการแจ้งเตือน">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Netflix Floating Skip & Episode Actions (เลือกตอน / ข้ามบทนำ / ตอนถัดไป) -->
+                    <div class="netflix-floating-skips" id="netflixFloatingSkips">
+                        <button class="netflix-skip-btn btn-popup-episodes" id="btnFloatingEpisodes" title="เลือกตอนและซีซั่น (E)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                            <span>เลือกตอน</span>
+                        </button>
+                        <button class="netflix-skip-btn btn-skip-intro" id="btnSkipIntro" title="ข้ามบทนำ (+85 วินาที)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                            <span>ข้ามบทนำ</span>
+                        </button>
+                        <button class="netflix-skip-btn btn-skip-next" id="btnSkipToNext" title="ข้ามไปตอนถัดไปทันที">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                            <span>ตอนถัดไป</span>
+                        </button>
+                    </div>
+
+                    <!-- Netflix Bottom Controls Bar Overlay with Red Scrubber (Image 3 Reference) -->
+                    <div class="netflix-overlay netflix-bottom-bar" id="netflixBottomBar">
+                        <!-- Red Timeline Scrubber -->
+                        <div class="netflix-timeline-wrapper" id="netflixTimelineWrapper" role="slider" tabindex="0" aria-label="ตำแหน่งวิดีโอ" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" title="คลิกหรือลากเพื่อเลื่อนเวลา">
+                            <div class="netflix-timeline-track" id="netflixTimelineTrack">
+                                <div class="netflix-timeline-buffer" id="netflixTimelineBuffer"></div>
+                                <div class="netflix-timeline-played" id="netflixTimelinePlayed"></div>
+                                <div class="netflix-timeline-scrubber" id="netflixTimelineScrubber"></div>
+                            </div>
+                            <div class="netflix-time-indicator" id="netflixTimeIndicator">
+                                <span id="netflixTimeCurrent">00:00</span>
+                                <span class="time-sep">/</span>
+                                <span id="netflixTimeDuration">24:00</span>
+                            </div>
+                        </div>
+
+                        <!-- Controls Row -->
+                        <div class="netflix-controls-row">
+                            <div class="netflix-ctrl-group-left">
+                                <button class="netflix-ctrl-btn play-pause-btn" id="btnPlayPause" title="เล่น / หยุดชั่วคราว (Space)">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" id="iconPlay" width="18" height="18"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                    <svg viewBox="0 0 24 24" fill="currentColor" id="iconPause" width="18" height="18" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                                </button>
+                                <button class="netflix-ctrl-btn seek-btn" id="btnRewind10" title="ย้อนกลับ 10 วินาที (Left Arrow)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                                    <span class="seek-label">10</span>
+                                </button>
+                                <button class="netflix-ctrl-btn seek-btn" id="btnForward10" title="ไปข้างหน้า 10 วินาที (Right Arrow)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                                    <span class="seek-label">10</span>
+                                </button>
+                                <div class="netflix-volume-wrap" id="netflixVolumeWrap">
+                                    <button class="netflix-ctrl-btn volume-btn" id="btnVolume" title="ระดับเสียง / ปิดเสียง (M)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="iconVolHigh"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="iconVolMuted" style="display:none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                                    </button>
+                                    <input type="range" min="0" max="100" value="100" class="netflix-volume-slider" id="netflixVolumeSlider" title="ปรับระดับเสียง">
+                                </div>
+                            </div>
+
+                            <div class="netflix-ctrl-group-center">
+                                <div class="netflix-title-track">
+                                    <span class="netflix-title-primary" id="netflixTitlePrimary">WatchMovie</span>
+                                    <span class="netflix-title-divider">•</span>
+                                    <span class="netflix-title-secondary" id="netflixTitleSecondary">กำลังเล่น</span>
+                                </div>
+                            </div>
+
+                            <div class="netflix-ctrl-group-right">
+                                <!-- Speed Button -->
+                                
+
+                                <!-- Next Episode -->
+                                <button class="netflix-ctrl-btn next-ep-btn" id="nextEp" disabled title="ตอนถัดไป (N)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                                </button>
+
+                                <!-- Netflix Style: Choose Episodes Popup Selector -->
+                                <button class="netflix-pill-btn btn-episodes-toggle" id="btnToggleEpisodesDrawer" aria-haspopup="dialog" aria-controls="netflixEpisodeDropdownMenu" aria-expanded="false" title="เลือกตอนและซีซั่น (E)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                                    <span id="currentEpisodeDropdownLabel">ตอนและซีซั่น</span><svg class="dropdown-chevron-svg" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                                </button>
+
+                                <!-- Netflix Style: Auto Next Episode Toggle -->
+                                
+
+                                <!-- Ambient Light Theater Mode Toggle -->
+                                <button class="netflix-pill-btn btn-ambient-toggle active" id="btnToggleAmbient" title="สลับโหมดแสงแอมเบียนต์รอบจอ (ปกติ / สดใส / ปิด)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                                    <span>แสง:</span>
+                                    <strong id="ambientModeLabel">ปกติ</strong>
+                                </button>
+
+                                <details id="playerSettings" class="viewer-settings">
+ <summary aria-label="ตั้งค่าการรับชม"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span>ตั้งค่า</span></summary>
+ <div class="viewer-settings-panel"><strong>การรับชมของคุณ</strong>
+ <p id="watchCloudStatus" role="status">ซิงก์ข้ามอุปกรณ์เมื่อเชื่อมต่อบัญชีและอินเทอร์เน็ต</p>
+ <p id="watchSaveStatus" role="status">จะบันทึกตำแหน่งเมื่อวิดีโอเริ่มเล่น</p>
+ <div class="viewer-setting-row"><span>ความเร็ว</span><button class="netflix-ctrl-btn speed-btn" id="btnSpeed" title="ความเร็วการเล่น">
+                                    <span id="speedLabel">1.0x</span>
+                                </button></div>
+ <div class="viewer-setting-row"><span>เล่นตอนถัดไปอัตโนมัติ</span><button class="netflix-pill-btn auto-next-toggle active" id="toggleMarathon" title="เปิด/ปิดการเปลี่ยนตอนอัตโนมัติ">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                                    <span>อัตโนมัติ:</span>
+                                    <strong id="marathonStatusText">เปิด</strong>
+                                </button></div>
+ <button type="button" id="btnRestartEpisode">↺ เริ่มตอนนี้ใหม่</button>
+                 <!-- Server / Audio Options Bar (Standard View) -->
+                <div class="server-options-bar glass-controls" id="serverOptionsBar" style="display:none;">
+                    <div class="server-bar-title-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                        <span class="server-bar-label">ตัวเลือกเสียง / เซิร์ฟเวอร์:</span>
+                    </div>
+                    <div class="server-btns" id="serverBtns"></div>
+                </div>
+ <div class="viewer-source-actions"><button class="netflix-icon-btn" id="btnReloadPlayer" title="โหลดตัวเล่นใหม่ (Reload Player)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                            </button><span>โหลดใหม่</span><button class="netflix-icon-btn highlight" id="btnPopoutPlayer" title="เปิดดูในหน้าต่างแยก (Pop-out Window)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            </button><span>เปิดต้นทาง</span></div>
+ <small>แหล่งภายนอกบางแห่งบันทึกเวลาไม่ได้ ให้ใช้ปุ่มภายในวิดีโอ</small>
+ </div></details>
+ <button class="netflix-ctrl-btn" id="btnCinemaFullscreen" title="ขยายเต็มหน้าจอ (F)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Auto-Next Countdown Overlay -->
+                    <div class="auto-next-overlay" id="autoNextOverlay" style="display:none;">
+                        <div class="auto-next-card glass-card">
+                            <p class="auto-next-prompt">ตอนถัดไปจะเริ่มใน</p>
+                            <div class="countdown-ring">
+                                <svg viewBox="0 0 100 100">
+                                    <defs>
+                                        <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#ff4d2d"/>
+                                            <stop offset="100%" stop-color="#ff8c42"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <circle class="ring-bg" cx="50" cy="50" r="45"/>
+                                    <circle class="ring-fill" id="countdownRing" cx="50" cy="50" r="45"/>
+                                </svg>
+                                <span class="countdown-num" id="countdownNum">5</span>
+                            </div>
+                            <p class="next-ep-name" id="nextEpName"></p>
+                            <div class="auto-next-btns">
+                                <button class="btn btn-primary" id="playNextNow">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                    <span>เปลี่ยนตอนทันที</span>
+                                </button>
+                                <button class="btn btn-glass" id="cancelAutoNext">
+                                    <span>ยกเลิก</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <!-- Detail Info -->
+            <div class="detail-info" id="detailInfo">
+                <div class="detail-meta-row">
+                    <img class="detail-poster" id="detailPoster" alt="">
+                    <div class="detail-meta">
+                        <h1 class="detail-title" id="detailTitle"></h1>
+                        <div class="detail-tags" id="detailTags"></div>
+                        <p class="detail-synopsis" id="detailSynopsis"></p>
+                        <div class="detail-facts-grid" id="detailFactsGrid" hidden></div>
+                        <div class="detail-trailer-card" id="detailTrailerCard" hidden></div>
+                        <div class="detail-actions" id="detailActions">
+                            <button class="btn btn-primary" id="btnDetailPlay">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                <span>เริ่มรับชม</span>
+                            </button>
+                            <button class="btn btn-glass" id="btnDetailOpenEpisodes" aria-haspopup="dialog" aria-controls="netflixEpisodeDropdownMenu" title="เลือกตอนและซีซั่น (E)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                                <span>เลือกตอน</span>
+                            </button>
+                            <button class="btn btn-glass" id="btnDetailTrailer" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg><span>ดูตัวอย่าง</span></button>
+                            <button class="btn btn-glass" id="btnDetailMyList">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                <span id="detailMyListText">+ รายการของฉัน</span>
+                            </button>
+                            <button class="btn btn-glass btn-icon-only" id="btnDetailLike" title="ถูกใจเรื่องนี้">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                            </button>
+                            <button class="btn btn-glass" id="btnDetailOffline" hidden title="บันทึกแคชเพื่อดูออฟไลน์">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                <span id="detailOfflineText">ดาวน์โหลดออฟไลน์</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Season Tabs -->
+            <div class="season-tabs" id="seasonTabs"></div>
+
+            <!-- Episode Grid -->
+            <div class="episode-section">
+                <h3 class="ep-section-title">ตอนและซีซั่น</h3>
+                <div class="episode-grid" id="episodeGrid"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Interactive Floating Tooltip ===== -->
+    <dialog id="trailerDialog" class="trailer-dialog" aria-labelledby="trailerTitle" aria-describedby="trailerHelp">
+        <div class="trailer-dialog-header">
+            <div class="trailer-header-titles">
+                <span class="collection-eyebrow" id="trailerEyebrow">WATCHMOVIE PREVIEW</span>
+                <h2 id="trailerTitle"></h2>
+                <p class="trailer-subtitle" id="trailerSubTitle" hidden></p>
+            </div>
+            <button id="btnCloseTrailer" class="trailer-close" type="button" aria-label="ปิดตัวอย่างหนัง" autofocus>✕</button>
+        </div>
+        <div class="trailer-dialog-body">
+            <div class="trailer-main-column">
+                <div id="trailerStage" class="trailer-stage"></div>
+                <div class="trailer-dialog-footer">
+                    <p id="trailerHelp">หากวิดีโอไม่เล่นหรือไม่อนุญาตให้ฝัง เปิดดูบน YouTube ได้</p>
+                    <a id="trailerYoutubeLink" target="_blank" rel="noopener noreferrer">เปิดบน YouTube ↗</a>
+                </div>
+                <div class="trailer-detail-panel" id="trailerDetailPanel">
+                    <div class="trailer-meta-badges" id="trailerMetaBadges"></div>
+                    <p class="trailer-synopsis" id="trailerSynopsis"></p>
+                    <dl class="trailer-credits-grid" id="trailerCredits" hidden></dl>
+                    <div class="trailer-tags-row" id="trailerTags"></div>
+                    <div class="trailer-primary-actions" id="trailerPrimaryActions"></div>
+                </div>
+            </div>
+            <aside class="trailer-playlist-column" id="trailerPlaylistWrap" aria-label="รายการตัวอย่างอื่นในคลัง">
+                <div class="trailer-playlist-header">
+                    <div>
+                        <span class="collection-eyebrow">EXPLORE TRAILERS</span>
+                        <h3>ตัวอย่างเรื่องอื่นที่น่าสนใจ</h3>
+                    </div>
+                    <div class="trailer-filter-pills" id="trailerModalFilters" role="group" aria-label="กรองหมวดตัวอย่าง">
+                        <button type="button" class="trailer-filter-pill active" data-trailer-filter="all" aria-pressed="true">ทั้งหมด</button>
+                        <button type="button" class="trailer-filter-pill" data-trailer-filter="movie" aria-pressed="false">ภาพยนตร์</button>
+                        <button type="button" class="trailer-filter-pill" data-trailer-filter="series-anime" aria-pressed="false">ซีรีส์ & อนิเมะ</button>
+                    </div>
+                </div>
+                <div class="trailer-playlist-list" id="trailerPlaylist"></div>
+            </aside>
+        </div>
+    </dialog>
+    <div id="wm-tooltip" class="glass-tooltip" style="display:none;"></div>
+
+    <!-- ===== Netflix Quick Preview Hover Card ===== -->
+    <div id="netflixQuickPreview" class="netflix-quick-preview glass-card" style="display:none;">
+        <div class="preview-media">
+            <img id="previewBackdrop" src="" alt="">
+            <div class="preview-media-overlay"></div>
+            <span class="preview-badge" id="previewBadge">TOP 10</span>
+        </div>
+        <div class="preview-body">
+            <div class="preview-actions">
+                <div class="preview-actions-left">
+                    <button class="preview-btn btn-play" id="btnQuickPlay" title="เล่นทันที">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    </button>
+                    <button class="preview-btn btn-action" id="btnQuickTrailer" title="ดูตัวอย่าง" hidden>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg>
+                    </button>
+                    <button class="preview-btn btn-action" id="btnQuickMyList" title="เพิ่มในรายการของฉัน">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </button>
+                    <button class="preview-btn btn-action" id="btnQuickLike" title="ถูกใจ">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                    </button>
+                </div>
+                <div class="preview-actions-right">
+                    <button class="preview-btn btn-action" id="btnQuickDetail" title="ดูรายละเอียดเพิ่มเติม">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                </div>
+            </div>
+            <h4 class="preview-title" id="previewTitle"></h4>
+            <div class="preview-meta">
+                <span class="preview-match" id="previewMatch">พร้อมรับชม</span>
+                <span class="preview-age" id="previewAge"></span>
+                <span class="preview-episodes" id="previewEps"></span>
+                <span class="preview-quality" id="previewQuality"></span>
+            </div>
+            <p class="preview-synopsis" id="previewSynopsis"></p>
+            <div class="preview-genres" id="previewGenres"></div>
+        </div>
+    </div>
+
+    <!-- Episode popover, anchored to the active episode button. -->
+    <div id="netflixDropdownWrapper" class="netflix-dropdown-wrapper">
+        <section id="netflixEpisodeDropdownMenu" class="netflix-episode-dropdown-menu" role="dialog" aria-modal="true" aria-label="เลือกตอนและซีซั่น" aria-hidden="true">
+            <div class="dropdown-menu-header">
+                <div class="dropdown-header-info">
+                    <strong id="episodeMenuTitle">ตอนและซีซั่น</strong>
+                    <span id="dropdownEpCount" class="dropdown-count-badge"></span>
+                </div>
+                <button id="btnCloseEpisodeDropdown" class="dropdown-close-btn" aria-label="ปิดรายการตอน">×</button>
+            </div>
+            <div id="dropdownSeasonsRow" class="dropdown-seasons-row"></div>
+            <div class="dropdown-search-wrap">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+                <input id="dropdownEpSearch" class="dropdown-search-input" placeholder="ค้นหาตอน" aria-label="ค้นหาตอน" autocomplete="off">
+            </div>
+            <div id="dropdownEpisodesList" class="dropdown-episodes-list"></div>
+        </section>
+    </div>
+
+    <dialog id="countdownEditDialog" class="countdown-dialog" aria-labelledby="countdownEditTitle">
+        <form id="countdownEditForm">
+            <header><div><span class="seasonal-eyebrow">เก็บเรื่องที่อยากรอ</span><h2 id="countdownEditTitle">เพิ่มการติดตาม</h2></div><button type="button" id="closeCountdownDialog" aria-label="ปิดแบบฟอร์ม">×</button></header>
+            <input type="hidden" id="countdownEntryId">
+            <label>ชื่อเรื่องหรือวันสำคัญ<input id="countdownEntryTitle" required maxlength="140" placeholder="เช่น ชื่ออนิเมะ ซีซั่นใหม่ หรือวันเกิด"></label>
+            <label>ประเภท<select id="countdownEntryCategory"><option value="anime">อนิเมะ</option><option value="movie">หนัง</option><option value="animation">การ์ตูน</option><option value="series">ซีรีส์</option><option value="important">วันสำคัญ</option></select></label>
+            <label>ลิงก์ต้นทาง <span class="countdown-optional">ไม่บังคับ</span><input type="url" id="countdownEntrySource" maxlength="1200" placeholder="https://yourcountdown.to/…"></label>
+            <p class="countdown-form-hint">บันทึกลิงก์ไว้อ่านกำหนดการล่าสุด ไม่ดึงวันฉายจากเว็บไซต์อัตโนมัติ</p>
+            <div class="countdown-date-fields"><label>วันที่ <span class="countdown-optional">เว้นว่างหากยังไม่ประกาศ</span><input type="date" id="countdownEntryDate" min="1900-01-01" max="2200-12-31"></label><label>เวลาไทย <span class="countdown-optional">ถ้าทราบ</span><input type="time" id="countdownEntryTime"></label></div>
+            <p id="countdownFormError" role="alert" hidden></p>
+            <footer><button type="button" id="cancelCountdownEdit" class="seasonal-secondary">ยกเลิก</button><button type="submit" class="seasonal-primary">บันทึกการติดตาม</button></footer>
+        </form>
+    </dialog>
+    <dialog id="seasonalCollectionDialog" class="countdown-dialog seasonal-collection-dialog" aria-labelledby="seasonalCollectionTitle"><header><div><span class="seasonal-eyebrow">คัดจากแนวเรื่องในคลัง</span><h2 id="seasonalCollectionTitle">เรื่องที่เข้าบรรยากาศ</h2></div><button type="button" id="closeSeasonalCollection" aria-label="ปิดหนังแนะนำ">×</button></header><p id="seasonalCollectionDescription"></p><div id="seasonalCollectionList" class="seasonal-movie-track"></div></dialog>
+
+    <!-- ===== Pre-Entry Device Check & Adaptive UX/UI Selector ===== -->
+    <dialog id="deviceCheckDialog" class="device-check-dialog" aria-labelledby="deviceCheckTitle">
+        <div class="device-check-header">
+            <div>
+                <span class="collection-eyebrow">ADAPTIVE DEVICE EXPERIENCE</span>
+                <h2 id="deviceCheckTitle">เช็กอุปกรณ์ก่อนเข้าชม เพื่อปรับ UX/UI ให้เหมาะกับคุณ</h2>
+                <p id="deviceDetectedStatus" class="device-detected-status" role="status">ระบบตรวจพบอุปกรณ์ของคุณอัตโนมัติแล้ว สามารถกดยืนยันหรือเลือกเปลี่ยนโหมดได้ทันที</p>
+            </div>
+            <button type="button" id="btnCloseDeviceCheck" class="trailer-close" aria-label="ปิดหน้าต่างเลือกอุปกรณ์">✕</button>
+        </div>
+        <div class="device-options-grid" id="deviceOptionsGrid" role="radiogroup" aria-label="เลือกประเภทอุปกรณ์">
+            <button type="button" class="device-option-card" data-device-option="phone" role="radio" aria-checked="false">
+                <div class="device-option-top">
+                    <span class="device-option-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    </span>
+                    <span class="device-auto-pill" data-auto-badge="phone" hidden>ตรวจพบอัตโนมัติ</span>
+                </div>
+                <strong>โทรศัพท์ (Phone)</strong>
+                <p>ปุ่มกดใหญ่สำหรับนิ้วโป้ง มีแถบเมนูล่างเลือกหนังมือเดียว การ์ด 2 คอลัมน์อ่านง่าย ไม่เด้งป๊อปอัปบังจอ</p>
+                <span class="device-option-cta">เลือกโหมดโทรศัพท์</span>
+            </button>
+            <button type="button" class="device-option-card" data-device-option="ipad" role="radio" aria-checked="false">
+                <div class="device-option-top">
+                    <span class="device-option-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                    </span>
+                    <span class="device-auto-pill" data-auto-badge="ipad" hidden>ตรวจพบอัตโนมัติ</span>
+                </div>
+                <strong>iPad / แท็บเล็ต</strong>
+                <p>กริด 3–4 คอลัมน์พอดีจอสัมผัส ปัดเลื่อนลื่นไหล มีปุ่มเล่นและดูตัวอย่างบนการ์ดโดยตรงไม่ต้องวางเมาส์</p>
+                <span class="device-option-cta">เลือกโหมด iPad</span>
+            </button>
+            <button type="button" class="device-option-card" data-device-option="computer" role="radio" aria-checked="false">
+                <div class="device-option-top">
+                    <span class="device-option-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </span>
+                    <span class="device-auto-pill" data-auto-badge="computer" hidden>ตรวจพบอัตโนมัติ</span>
+                </div>
+                <strong>คอมพิวเตอร์ (Computer)</strong>
+                <p>วางเมาส์ดูพรีวิวด่วน (Hover Card) ตารางหนังหลายคอลัมน์ และรองรับปุ่มลัดคีย์บอร์ดครบชุด</p>
+                <span class="device-option-cta">เลือกโหมดคอมพิวเตอร์</span>
+            </button>
+            <button type="button" class="device-option-card" data-device-option="tv" role="radio" aria-checked="false">
+                <div class="device-option-top">
+                    <span class="device-option-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
+                    </span>
+                    <span class="device-auto-pill" data-auto-badge="tv" hidden>ตรวจพบอัตโนมัติ</span>
+                </div>
+                <strong>ทีวี / Smart TV</strong>
+                <p>ขยายโปสเตอร์และตัวอักษรใหญ่พิเศษ (10-Foot UI) ใช้ปุ่มลูกศร ↑↓←→ และ Enter เลือกหนังได้ทั้งหน้า</p>
+                <span class="device-option-cta">เลือกโหมดทีวี</span>
+            </button>
+        </div>
+        <div class="device-check-footer">
+            <span id="deviceCheckSummaryNote">สามารถเปลี่ยนโหมดอุปกรณ์ภายหลังได้ทุกเมื่อที่ปุ่มมุมขวาบนของแถบเมนู</span>
+            <div class="device-check-actions">
+                <button type="button" class="trailer-action-btn" id="btnUseAutoDevice">ใช้ตามที่ตรวจพบอัตโนมัติ</button>
+                <button type="button" class="trailer-action-btn primary" id="btnConfirmDeviceMode">ยืนยันและเริ่มรับชม →</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ===== Mobile One-Hand Bottom Navigation Bar (Active in Phone Mode) ===== -->
+    <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="แถบนำทางด่วนสำหรับมือถือ">
+        <button type="button" class="mobile-nav-item active" data-mobile-nav="home">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span>หน้าแรก</span>
+        </button>
+        <button type="button" class="mobile-nav-item" data-mobile-nav="picker">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>เลือกหนังด่วน</span>
+        </button>
+        <button type="button" class="mobile-nav-item" data-mobile-nav="anime">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+            <span>อนิเมะ</span>
+        </button>
+        <button type="button" class="mobile-nav-item" data-mobile-nav="movie">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+            <span>ภาพยนตร์</span>
+        </button>
+        <button type="button" class="mobile-nav-item" data-mobile-nav="device">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span>อุปกรณ์</span>
+        </button>
+    </nav>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer glass-footer">
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <span class="logo-w">W</span><span class="logo-rest">atch</span><span class="logo-m">M</span><span class="logo-rest2">ovie</span>
+            </div>
+            <p class="footer-text">Developed by <strong>wasurat</strong> • แพลตฟอร์มสตรีมมิ่งอนิเมะ & ภาพยนตร์ระดับพรีเมียม</p>
+            <p class="footer-sub">© 2026 WatchMovie • ภาพและข้อมูลตอนจาก <a href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer">TVmaze</a></p>
+        </div>
+    </footer>
+
+    <!-- Firebase 13.0.0 SDK & Auth/Firestore Cloud Service -->
+    <script src="watch-state.js?v=1.1"></script>
+    <script type="module" src="firebase-service.js?v=6.1.1" onerror="window.dispatchEvent(new Event('wm:firebase-error'))"></script>
+    <script src="data.js?v=6.0"></script>
+    <script src="vendor/hls.min.js"></script>
+    <script src="player.js?v=4.6"></script>
+    <script src="hero-preview.js?v=1.0"></script>
+    <script src="seasonal-core.js?v=1.2"></script>
+    <script src="seasonal-effects.js?v=1.2"></script>
+    <script src="seasonal.js?v=1.2"></script>
+    <script src="device-experience.js?v=1.1"></script>
+    <script src="app.js?v=6.7"></script>
+</body>
+</html>

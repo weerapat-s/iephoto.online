@@ -1,0 +1,1 @@
+{"meta":{"hasmore":false,"start":0,"end":-1,"keyword":"ปั๊ม ปตท.บ้านควน","lon":99.981,"lat":6.925},"data":[]}

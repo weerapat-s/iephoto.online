@@ -1,0 +1,3850 @@
+{
+  "provider": "TVmaze",
+  "attribution": "https://www.tvmaze.com/",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "images": [
+    {
+      "path": "assets/posters/rick-and-morty.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/626/1566363.jpg",
+      "sha256": "9900a490ac6071f209d67648e392b9d9e0a70929d7f6ccc5a085e8d9bf83b06b"
+    },
+    {
+      "path": "assets/backdrops/rick-and-morty.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/90/225679.jpg",
+      "sha256": "8db53bf4b9951e7ea7622b114c6d0d489d3fbdb0a3c80fcb1c6f071ff561cec8"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s01e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/292/730352.jpg",
+      "sha256": "affce70b59a4f2adfdd4f00ce43c97050b4a1697287d09b93ee82218682fc52f"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s01e02.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/292/730780.jpg",
+      "sha256": "848cd1b4b5a3b78fe1fb17557c3bb0541ec00e68cf8871cf472eedc59c029a53"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s01e03.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/15/37914.jpg",
+      "sha256": "84cd20fb3308d10220db8638d08d66b004a899267fa93f4604d7ed865fc469f1"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s01e04.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/15/37915.jpg",
+      "sha256": "512ce270777bfc32fff7d9f791bafac48225cc7d4136de34e64589e495ebf2cd"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s01e05.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/15/37916.jpg",
+      "sha256": "b10276412eccba7af9c033b3ca96a50b83cdc86edb132815feefb5d944f4e18b"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s01e06.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/15/37917.jpg",
+      "sha256": "65f292c1887131fe88f566fc405be72d098b19a1909f61e1849dd5cfa65a701f"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s01e07.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/579/1448989.jpg",
+      "sha256": "830124b16c86c4d40475f7929a38fc6d358fdad2d57e630a6266cc05f44b5072"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s01e08.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/579/1448990.jpg",
+      "sha256": "02e79ba477234768bc07cf76f30d7b993d22cfe77c2952776addb54e84f4bd9f"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s01e09.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/15/37920.jpg",
+      "sha256": "34b76783f763db9115176a329031b4891a4833fc09e4c5a1398795636f416cac"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s01e10.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/15/37921.jpg",
+      "sha256": "7d71136ea17ef55a04cf7445ce54a52f34ee68abe97ab42639399bb83f23fbe6"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s01e11.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/15/37922.jpg",
+      "sha256": "68dba6f446139e362dc12d938d388711e904be505eedd4f602da008e999d9716"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s02e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/15/37923.jpg",
+      "sha256": "94257ee9c3046bb3605a94d4eaee14d6f20566839b31c83b8d572adbe0705a12"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s02e02.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/15/37924.jpg",
+      "sha256": "d7bb935b635bd63dd88d270f9b631e59c66882862df15fc6631c1c03a6f3f449"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s02e03.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/15/37925.jpg",
+      "sha256": "4c4205565153a2025a3adb9290ea2c7d876883f11eb604e8a3d3575d2c3c7bde"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s02e04.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/15/38412.jpg",
+      "sha256": "4adab7027c383caa2703feb40430e29252398c4fa1015c62da001d59e4f1ff7d"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s02e05.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/15/39536.jpg",
+      "sha256": "71d5d2aea6bc0b9bf65d38a043c150ffec1c4457be1e299662b1192139657174"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s02e06.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/68/171025.jpg",
+      "sha256": "e2210bbe37aed399bf0830f1e573cbb291b2f533efe94fa2b969dbd0d6ab52a8"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s02e07.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/18/46223.jpg",
+      "sha256": "4fda4597c21ac15ada86f84965808b6b902158aeea09ecbd344bb8dbc19b241c"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s02e08.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/68/171026.jpg",
+      "sha256": "8bf2a69c6922250a64de04e6a2618ddf8fbe6c3c281e7afe441c122b7a0b3680"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s02e09.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/300/751727.jpg",
+      "sha256": "e05ffccf9c96a4e92f2c3869808d2ec0a2df9c5b5cfa575fe41de23b528ea6dd"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s02e10.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/307/769086.jpg",
+      "sha256": "639f05bcff183460cae049e92cc2530db565b48cec7dbafa4f4ca903392df445"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s03e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/105/262759.jpg",
+      "sha256": "08d7abc8258a5fe5416c44f5a13f28fda3d2e9e93b72d554618bfc8e2e780356"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s03e02.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/122/306764.jpg",
+      "sha256": "941e5eb6866178bf4488c4eb39b45f9655e3aca56ad9dcc6d3f238ea1f4091d4"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s03e03.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/123/308859.jpg",
+      "sha256": "d6878793380b800cea5c97b02ce9b5e3fb83b394d041b0b4c59a9793d6462673"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s03e04.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/123/309507.jpg",
+      "sha256": "28d193f3a239c0d74f51d4802063afa43ad26b8f9f0ae28f7cc6d330d83ba017"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s03e05.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/124/310725.jpg",
+      "sha256": "752632a7080f476918d97096eec6c15bd45cc75e814eef354b252d762be762c2"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s03e06.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/125/314281.jpg",
+      "sha256": "95307ec99523bea2627abe3069f5fe0332e700fd6a0fe5c0b310e6d8da9baf07"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s03e07.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/127/318431.jpg",
+      "sha256": "49a56c0be5566c5d7dbb922043e6287d9d71635d7fc6389a8337e5bdbe09e12a"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s03e08.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/128/320259.jpg",
+      "sha256": "2712e3cc9830e0a77ed8f0dc47fc1f83c7745383ec1935a0bb21720ee9bde2cb"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s03e09.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/128/322458.jpg",
+      "sha256": "021c3cc3e1723375eb1769b0905fd00c5e5336de670bda75ffe54548e9895bb0"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s03e10.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/129/324378.jpg",
+      "sha256": "dfc41840ef95581e69937e40ee16fad913657ded553b015637de446b468d31f2"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s04e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/221/553800.jpg",
+      "sha256": "7d9b00c0526e94582257d6da1bfe51434f92b14d0b6bbeb629255280cc6751ed"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s04e02.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/224/561992.jpg",
+      "sha256": "e356278eefcc8698a5bf197b19133acaba0377b1ff08dc7b9832fe742360cc61"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s04e03.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/227/568855.jpg",
+      "sha256": "3cead7214ac80e2f63376f6d73076c515d586328045767c17395bed14f6f500a"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s04e04.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/230/576337.jpg",
+      "sha256": "2a827df69eccd389477091adf26a02e7ea460fe78ef50ea7d7ca98c46a3a077e"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s04e05.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/231/579127.jpg",
+      "sha256": "ab4af6f07932b43c1d51777d6008685b37c2be84415f9fe3698d193c609e5745"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s04e06.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/255/638365.jpg",
+      "sha256": "1106bcb2411a4fed6373fe6f832fd7cdd7f4d0f39c6226dfc3ec5f0a5c4a35ec"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s04e07.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/256/640513.jpg",
+      "sha256": "1dd24d0352a6c66e618276f27c83c9d75f8ff1a084f4875a4b697c3d1014d345"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s04e08.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/256/640514.jpg",
+      "sha256": "50c5c952f24a7444877f3b17135674efd3dcf9f02151ac12be9c4a470770b3b8"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s04e09.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/258/645881.jpg",
+      "sha256": "96e0ec119554ca18871fbd90b6dd73b947aed12c590ef2651a56332139e3f11e"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s04e10.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/259/649320.jpg",
+      "sha256": "b7293b8baa0cfaaa3b160b11440cf9fdb56b00a9c9091608a655e8a208607489"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s05e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/331/829108.jpg",
+      "sha256": "fd63462e3faf6a76cf25e3cd97fa227cd5dedaff125177f6e0d564c6ebb04519"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s05e02.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/334/835723.jpg",
+      "sha256": "cc0fb85febe5679a4b9516110e6d285739432abf800c48e2694ee6c3efd28195"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s05e03.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/336/841515.jpg",
+      "sha256": "3f89373ca05306e70b66dafdf2a57eb8196ce03fcfa983fd38724eb2d8e8e26d"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s05e04.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/339/848455.jpg",
+      "sha256": "2e871bfaede8976f9f77dd594b8b6d679193366f37beece71eae2e5e71af647c"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s05e05.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/341/854180.jpg",
+      "sha256": "7a3e634dd7239e2f70a7d304532a365863ee860e01caf0f5a7f8a2b75813a86a"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s05e06.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/343/859276.jpg",
+      "sha256": "45ea15ae1fdf6041522ffd1eea68953a3e23a4f1809fffcc206d4380b402a15c"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s05e07.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/339/848929.jpg",
+      "sha256": "5c13a2b5a6ac148dfa46bbbf2bda3eab880768acef18de36b6bb8e5d3aae319f"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s05e08.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/347/868292.jpg",
+      "sha256": "07133822683602d957d9f37c48c38fa7756a90779fb8afbb689130311ece0af2"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s05e09.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/354/887285.jpg",
+      "sha256": "2057711b12186afb8938101cfc9486cbcf4aa58f93f4aa445b55f45c99496f5e"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s05e10.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/354/887286.jpg",
+      "sha256": "d08861e8d46776a24f4cd2f69027c140092495d6c8382828b33a83891ca3f9c3"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s06e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/421/1052645.jpg",
+      "sha256": "56e0243b873bafd1ef236345e56acfeb60779e10128b85f4a1ba45527e62ad7c"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s06e02.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/421/1054704.jpg",
+      "sha256": "91fb4b70676e2e1a36b17907c172033b1d79a584a8d93e4e6d3a7b7c59e7b617"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s06e03.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/422/1056844.jpg",
+      "sha256": "4a9e9e97ca0cd9e1dd260afc5e5000e06d79801e4ec311a5424796afb03358bf"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s06e04.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/423/1058641.jpg",
+      "sha256": "760fd804edc266a2e191ead1d2a81777da41d1fb8ac3643111b91e8a27862d8c"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s06e05.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/424/1061150.jpg",
+      "sha256": "848d0a7678323cfe4c7bf803a4e14140c49073b3c64597fa2d15614b86a07175"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s06e06.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/425/1064415.jpg",
+      "sha256": "8f16d9e395a41f81b3d273172d38138a20012b55d97646ee5186ae9dabfcfc34"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s06e07.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/431/1078899.jpg",
+      "sha256": "3a36ad9ca954058ebf98c5604aae3fc2716e809ed5fb866d55fa47fc5d65b5da"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s06e08.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/432/1080841.jpg",
+      "sha256": "4dfcab8b562c1e846e4ce644ee3ca7ac61e93324d7f6667593ad642bfc82abbf"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s06e09.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/432/1081799.jpg",
+      "sha256": "b0b568c07b5ec47d745cf86a1e0673db194f83de72eacd1d9e25e8c3791e505a"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s06e10.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/434/1086572.jpg",
+      "sha256": "fd94d9358ef3951101a04a9953f163dcfa43c2ebb1027f09058b57778454ec0f"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s07e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/481/1203461.jpg",
+      "sha256": "850586b6701e2bd108506f6de7098c7b8009b20e4312d28a57425ed4d0b88c88"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s07e02.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/482/1206935.jpg",
+      "sha256": "64783555732f893a8e4509acbe81b7f818c0397c1888bf16a49717dc5ca921b9"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s07e03.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/484/1210292.jpg",
+      "sha256": "a91da5f8f41fe392fec421831033fab7928d88403f5b625b8b6a01118d61ac9a"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s07e04.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/484/1211100.jpg",
+      "sha256": "6403294fb6eada10a2e4736feb003b3f873c4c343a64ec004eb9ee13b42aa2bc"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s07e05.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/486/1216454.jpg",
+      "sha256": "2eb98a34ebdcac10b4982f94ecca9e9bd784cd18abc83e48b22c6d9072606239"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s07e06.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/487/1219807.jpg",
+      "sha256": "b81407ff193b00c00e6ab2a2575fca688774b2615b98f3c8a2c660e4ffb8cf5d"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s07e07.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/489/1222952.jpg",
+      "sha256": "e47131b7d68d537b4c13d6e993e66aa7d333e4744c66787c58c920a366d8882e"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s07e08.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/490/1226789.jpg",
+      "sha256": "3e0d4c8d4499c82d0627f84aca2dde678b858fcc5ea560ea9e0dd429e7fc6333"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s07e09.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/492/1230379.jpg",
+      "sha256": "918c3ea54beabab693aef4fb413b1788681ed1a9972dba8a26e144a6483ce568"
+    },
+    {
+      "path": "assets/episodes/rick-and-morty/s07e10.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/494/1235600.jpg",
+      "sha256": "a1984eb4312caf8f70e67621f4182cef13776ca6fb10613d188228b71912cd74"
+    },
+    {
+      "path": "assets/posters/kaiju-no-8.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/508/1271203.jpg",
+      "sha256": "e282cb0e082c5af283b4ae205a3265f68a3821df50dcc1d9fdb34c586ef8cea1"
+    },
+    {
+      "path": "assets/backdrops/kaiju-no-8.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/492/1230829.jpg",
+      "sha256": "d4677e3489592e6bee205a88059a06b0ba70f6fe83ed2f8b2d0e70d7f3ba9d38"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s01e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/520/1302436.jpg",
+      "sha256": "27eb86f59d6b44a6730702237e3d394d5acd594fc18eaae1253ed9a7a52cf98c"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s01e02.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/559/1399242.jpg",
+      "sha256": "7a8cf7d56944349ae45e42b0e1e7eb55b3e2ecb6aa6886f1e21c4f97a82aef4b"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s01e03.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/520/1302438.jpg",
+      "sha256": "4a150b86d98e23aa327db997a421aafbfabaac0e0693ed1a90ec1af49913fef6"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s01e04.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/559/1399266.jpg",
+      "sha256": "599f5f0568f8d7830f510736c93968b4f5691415ff89e2de18313181e706e168"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s01e05.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/520/1302440.jpg",
+      "sha256": "9dd67cac2279dec306f5b5069c2a87860dbf84cf07ff55500708f838e59f2808"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s01e06.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/520/1302441.jpg",
+      "sha256": "fa9556604a237478653003aaa3c392de5e1bd5af04a181414aaf813c55c47007"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s01e07.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/520/1302442.jpg",
+      "sha256": "b445a8c2ec72c458407c9a25436ad03a04087b8384f6ddc6e6df5a3daed9a2f1"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s01e08.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/559/1399309.jpg",
+      "sha256": "e7a39b4ca0169399297eaaec3237991d4e6ced1a65fe9077fcfb6a3009ac4cce"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s01e09.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/522/1306936.jpg",
+      "sha256": "173dc35f50daa80f640e0c0cba0b51501dac3201c231c2f0e241b0448275d78d"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s01e10.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/559/1399464.jpg",
+      "sha256": "03ab7217bee388a69a74dc3aee7b14fc2a6b8e7c32d851342783d85b5225b9c6"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s01e11.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/559/1399476.jpg",
+      "sha256": "9f5986a851d123870252e4a7f043f1c580dffab292130cb1df7b822e948c8d9d"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s01e12.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/559/1399483.jpg",
+      "sha256": "f9b9f21a0442fb87899fa4973132db0758e1253f4612e6036e1cc14149feaf3c"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s02e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/579/1449233.jpg",
+      "sha256": "61c6456d46420d18db4a87829133e1a218270c54ea4194d60f7ea91ca08a6a51"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s02e02.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/579/1449867.jpg",
+      "sha256": "9cbae8393713171212f5357bae11985ddbde19858d2e58bf051bbfdb45032fbe"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s02e03.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/580/1452294.jpg",
+      "sha256": "9cbae8393713171212f5357bae11985ddbde19858d2e58bf051bbfdb45032fbe"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s02e04.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/581/1454807.jpg",
+      "sha256": "1a880e19e70fbe8cfd47aab707487e0c3dbb302e357cebc9137f79909649bd57"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s02e05.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/583/1457738.jpg",
+      "sha256": "ef7b9f4e8a2d4a36395f9e490414fdda5b171eabe2183a6873b689c72b14ad60"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s02e06.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/584/1460001.jpg",
+      "sha256": "c5518a56597327c5933e3240d5cd73783b78d5cec0de15bb0bec745b6599dba9"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s02e07.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/585/1463723.jpg",
+      "sha256": "1af32a3b2b53cb5b148783a56d3fd31b70ca92b932617abe11006ea68da6fe4e"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s02e08.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/586/1466519.jpg",
+      "sha256": "00cad1498672879b5453d3bf7ff4cd765a31f473ca6a82239d51743b942c9a60"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s02e09.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/587/1468925.jpg",
+      "sha256": "9d2f8dc648ef6605d54d49371a49e78b4561de69693b7869ee5a413f467120de"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s02e10.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/588/1471760.jpg",
+      "sha256": "13f12683feaab8dde7ee698282f1790244dd8a76dabe6559911a392b1bfe4ca6"
+    },
+    {
+      "path": "assets/episodes/kaiju-no-8/s02e11.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/589/1473911.jpg",
+      "sha256": "38d1d79a8f2d38a225d72567c2846781c28607c8aac3dafbc5d6b39a6aea2250"
+    },
+    {
+      "path": "assets/posters/jigokuraku.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/608/1520006.jpg",
+      "sha256": "56123edbcf54d280a91ab5d7304d16b51ccd7332a2e303f8471f98d836e6fa18"
+    },
+    {
+      "path": "assets/backdrops/jigokuraku.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/436/1090047.jpg",
+      "sha256": "b4f02f9dfbfa92b5048c3c59b1d3bbe448d7c26d8a8ea68a1fa1bbb999a8e135"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s01e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/637/1594638.jpg",
+      "sha256": "9cbbc4cae64a536abf04b5785273d0636f2b23ed13b42d068d57ff22dc284cfa"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s01e02.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/637/1594642.jpg",
+      "sha256": "4d946aa807d4d9c0045dd1b60daf1270750039284b40127eb38043f2b61d1846"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s01e03.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/637/1594646.jpg",
+      "sha256": "e89d97786f5d70cb25acb437f56cb1bc0be1dc05e70cbf5a4e7a963760a796c7"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s01e04.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/637/1594648.jpg",
+      "sha256": "833ca958c7d1124e7cc54675a7b60f0b64de0fbc1cbed24848b8d3ac99d8df94"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s01e05.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/637/1594649.jpg",
+      "sha256": "949a1f3799a891cdd387fdd1fb727a11fd3491ce23bc7f8c3e9fc0859de61c96"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s01e06.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264859.jpg",
+      "sha256": "e3dd8e760852a5aeab8f0c36f7934e08043b8ac1c46a5da329b831709e619abc"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s01e07.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264861.jpg",
+      "sha256": "1b6d7c94f731955de4f1f3fe565ea56641dc3533e55988ed368df5f7b40fd3e9"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s01e08.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264862.jpg",
+      "sha256": "5c9e07d61538c45f60d756e171a30250abb3abf126d95e77ca55dffa79ddef10"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s01e09.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264864.jpg",
+      "sha256": "2b984a5c1ee3aaa5a884bea7f450f9302bdb5c4c02033b7be8740c5e172f75a2"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s01e10.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264865.jpg",
+      "sha256": "cac85ab83fc7c2f76851cf2e18794742f7fb42fdf54299c0291db092ef7d5db8"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s01e11.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264866.jpg",
+      "sha256": "be884c3eb051c4649e69b5e0f4369c19c5f54b37d8cea98951eecc3119be9f2a"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s01e12.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264867.jpg",
+      "sha256": "8b52375e9a5ec32729ce17fddc3d595b7efc420679a679c07163b32df4a5cc53"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s01e13.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264869.jpg",
+      "sha256": "e6d066ab791d3abc05a3dd96a31b59eb7b20ffeb1f89a5961030bf0c075dfa29"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s02e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/607/1519835.jpg",
+      "sha256": "e79b2d894a149c7c73b49d6513be006b6f41dd138eb6de5215d8574ba344dab8"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s02e02.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/609/1523241.jpg",
+      "sha256": "4543c8fd0600c03350a3d7d9152ff82d13d4593e7727881fd6603f0632a2d516"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s02e03.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/610/1526098.jpg",
+      "sha256": "7ad5f8613ff0478159f2686700fe29e9f381ab4100250450e57208cb5ef9cc2c"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s02e04.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/611/1529210.jpg",
+      "sha256": "4947797ee76a32c29c56993d10eda6ff75a6ac8025d489ef2bb926b9b0b77a67"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s02e05.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/613/1534726.jpg",
+      "sha256": "55cbfdcdc41ef5592adabf2bbaf9bc7d2b43b8fda8d1bd182660948614b95af1"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s02e06.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/613/1534725.jpg",
+      "sha256": "fc4080e4546d4f652723b7cf566af250e636c72edcd41d9cc0a7e89c8b9da794"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s02e07.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/615/1537645.jpg",
+      "sha256": "9cfc67b75a963f0ab332002c8fefce480dc8c8844769d348f3e928085dd0bbb0"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s02e08.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/615/1539963.jpg",
+      "sha256": "63174f988e73fff2f1aacf073b34154a87714224ae62687814a906608c16d441"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s02e09.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/616/1542469.jpg",
+      "sha256": "5426959d35ca4a8a5b6e29c968a033040846ea53490344b3dd723af30c61271a"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s02e10.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/617/1544946.jpg",
+      "sha256": "3aea145750f0f3bdae67855453a2a14129cba6786660258ab5c066890f1ba8db"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s02e11.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/618/1547330.jpg",
+      "sha256": "837e6021507cca96fe366ed83ab4803a74fb7f180ae1abd745e0f72427651423"
+    },
+    {
+      "path": "assets/episodes/jigokuraku/s02e12.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/619/1549481.jpg",
+      "sha256": "009a2031a64bff3939ad2d1caf8d3ab6f0bcf1ff6371c2ac76204a1678ee1ba5"
+    },
+    {
+      "path": "assets/posters/spy-x-family.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/590/1477119.jpg",
+      "sha256": "55ca6750a09df50b49cfa5d859bfdc52d2df62ca7db0c8d1044bf2c769937d16"
+    },
+    {
+      "path": "assets/backdrops/spy-x-family.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/386/965532.jpg",
+      "sha256": "f02467c17384d015b5a9803a2492e49d5e1eadad9d0231ce47b0888739353fb0"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/530/1326870.jpg",
+      "sha256": "eb412c11c8e38ebf164a6616ce9c76b92072d15b7f74312ae26418700c487443"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e02.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/533/1333693.jpg",
+      "sha256": "e56798fd982f262cb3e003398bf61bc0b609fd3da73d03007687e1e7cb89e4e0"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e03.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/533/1333714.jpg",
+      "sha256": "8ac075d01d783dff935a8bc41306d8e6473fff017fd10ede59c190e1fc93c132"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e04.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/533/1333717.jpg",
+      "sha256": "46070b2928df898a75808bf892ccda6286084b843c554a3a5f1fe084bb5d0847"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e05.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/538/1345998.jpg",
+      "sha256": "de8d52844e65b4a597041545b734d50216990b303746841d1912aeb65ec73365"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e06.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/541/1354128.jpg",
+      "sha256": "b94229a47abe84d4265cbea12a3b1765cd915b743c8bac6bd66492da85dc5a16"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e07.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/541/1354132.jpg",
+      "sha256": "bc20745010a1f015b1233794adce0d3fb14c82d7bfba13b1f454b798314f297b"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e08.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/541/1354139.jpg",
+      "sha256": "13e7e4c6cc7eb22c6fc5b072c21322f02a804ca113c904bc6a7d2936121866e7"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e09.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/541/1354151.jpg",
+      "sha256": "9081191a34e8daee5fe5cd8203d41627aaf96a40f5ecd130057a8c3f96efffc9"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e10.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/541/1354221.jpg",
+      "sha256": "884a8ac13fe73bd10574b494ef5bb175e0fe2d1d51b6897bd527d96f0ce2dfb6"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e11.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/541/1354226.jpg",
+      "sha256": "a1203c2c5d01a9132df48d5f087c3b3c90d81c1e76f9bf833b6db072b634fe04"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e12.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/541/1354228.jpg",
+      "sha256": "bdfa4ac1c3cb3df1c2307b59fb04d5c1d18fea80ff06092fbc21a6fa589471af"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e13.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/541/1354549.jpg",
+      "sha256": "75a22e75ae99ae6e63ef3ec5535a2dd0097cce337b5f71ac4a2c7f31792ed6e8"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e14.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/541/1354574.jpg",
+      "sha256": "ee08c96221aa43381fa7bd5e570ad64eb6d9b0c8897a59da4dfba7b3db33101d"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e15.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/541/1354589.jpg",
+      "sha256": "7b59707bb9b31f935c83788d1d5b13e0f9701d0c09987351b1901104c669a78f"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e16.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/545/1362970.jpg",
+      "sha256": "9b68f413144162d0a47e3515c3134f1a826aa1525cf076f1e3eb6248a292f8c5"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e17.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/545/1364157.jpg",
+      "sha256": "7faf2b146e560d1093c323e4e378eccb569795030960f75ad385b91ab02e13c8"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e18.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/548/1371296.jpg",
+      "sha256": "6d7c54eba9b4a7aad17f131a55cb45d33abcaf995cfdc34aa6614c5060bf7515"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e19.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/430/1076945.jpg",
+      "sha256": "0de665c3f56d016192a0b1b848900e7a94f7421cf63f2bcf1ee73067a56757dc"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e20.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/431/1078509.jpg",
+      "sha256": "189d6bfb1d8a8250e4e2c3a86d73e5aec35fb24d3386bdb106e5ff4411c6d9e1"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e21.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/432/1080379.jpg",
+      "sha256": "f75d1fb524de3562a358c9c1d6b475136200a3b42a00ef48f4b8149c7c49e354"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e22.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/433/1082526.jpg",
+      "sha256": "6420ef8545bac55f0d08cab50e45bd0bb0eeaf7f91d65203c57487eeae6687f2"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e23.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/434/1085467.jpg",
+      "sha256": "8a25108bc23f247929aae2366c354af0b9b0d90786b7dd38885a68574d31ddea"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e24.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/435/1089388.jpg",
+      "sha256": "4f86f5c516791bb48a4812b24a19d946b8235b3f1bb33be5203d9dda6bc11dc9"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s01e25.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/551/1378590.jpg",
+      "sha256": "ae77af4c1a4147b1c4a233c4e9196739e82683fa4899301a093dc2a6aa08dff5"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s02e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/553/1382500.jpg",
+      "sha256": "ffed9c0b453c3c2352a1b6e2f11ed0e054fa456107cdf73bcc52004fc5ab4179"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s02e02.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/553/1382969.jpg",
+      "sha256": "808499c0fe4ac3c8a40e4935f416f3acc2ce4ed312b81a749bb655d83cd410ea"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s02e03.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/553/1383356.jpg",
+      "sha256": "98b80bfa1d01174d0367616092a28e3f1d6f36fdaf3597c22e5efcb56f77e549"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s02e04.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/553/1383358.jpg",
+      "sha256": "1fa468860927cc36fc9bd12860bc188049853bc5e637d4cd22dca2a759eb1a8f"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s02e05.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/553/1384744.jpg",
+      "sha256": "70971799ae7d1604d051680bfae3cca6a801ba3efcff745f2e5812c8d55b3fa3"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s02e06.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/556/1390024.jpg",
+      "sha256": "cef0fc3a4f9c34a2858fd2145ecfc4766298e3720eda9505096a9a3cd07751ac"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s02e07.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/556/1390032.jpg",
+      "sha256": "0540efe6584c024508d67dce3c31069c0696813026eb63137ee49df68c43d705"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s02e08.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/556/1390307.jpg",
+      "sha256": "e4b5692ea6523a63726c912531dfe8fa50f3ac4a9dc4df0f6f4948177ef43741"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s02e09.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/557/1393598.jpg",
+      "sha256": "cf53c4b913cb5dd11a7d7dcfec4850dbc9cd94132b12df8b3b0440739d7580c3"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s02e10.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/558/1395156.jpg",
+      "sha256": "d715d6cfa96d885488be96f43964ca140263cbe638cc7f84778c3decbb9ae249"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s02e11.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/558/1395166.jpg",
+      "sha256": "21b2f45c57e0b7a0e9b15405958111bfc1e2bbee50383540986b07563bb6c2b0"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s02e12.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/558/1395485.jpg",
+      "sha256": "3cad983ed8fd9ae6e02b5077b8ea1fba8e381aff29d5727e5e46a4da9149aae1"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s03e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/590/1476997.jpg",
+      "sha256": "378caa94025fabe3aaf361f688f2077a85a98501cc1bc6a78374a7c3eb54319d"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s03e02.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/592/1480130.jpg",
+      "sha256": "edc46cb01f84bd2a95f8e669401a69c4b0832e01e03e269e4ce5207fea26b419"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s03e03.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/594/1485136.jpg",
+      "sha256": "d34cec1c0c39333bc5e31055eba2e3bc8e9f15265b6c2e5788549955b289d469"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s03e04.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/594/1486464.jpg",
+      "sha256": "57e4bbf16f6d7abd25da76f040539c2fb17f3c2f00da918fc87fa9fab7e08b4a"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s03e05.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/597/1493406.jpg",
+      "sha256": "803ae9ce6314b8231057c1409cfd52c4c505637fba15bc51e8c196c01a0e0e60"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s03e06.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/597/1492608.jpg",
+      "sha256": "646b6616fd07fd6d4388d281be869d1cfde9b97b8a863e53cb943f6423d0896a"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s03e07.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/598/1495983.jpg",
+      "sha256": "bca1d5a8caad345c6a4d8560bac8e417c613345d6fcacb14635b3fd6b7c3eb19"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s03e08.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/599/1499225.jpg",
+      "sha256": "660ead2975880bba3d762676810691d4e67f15f3a3bffebc180f314a7323793b"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s03e09.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/600/1502309.jpg",
+      "sha256": "d5e699403f3c76d5dddfa15c0efdb38f0a13d4b8aafe4b31525a7111a4a010ad"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s03e10.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/602/1505574.jpg",
+      "sha256": "2cd7037d7d518b159465d5ed82485a405c48a6386053ce3d0124b6fe11b9aa15"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s03e11.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/603/1508469.jpg",
+      "sha256": "9c688a7d998adb2dcd2ba41cd0ba83805e86a48a7254b0913d56fdd317be9bf1"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s03e12.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/604/1511246.jpg",
+      "sha256": "fe81839d25fecc8adb308e85de088f43e9342cd9042bf764b97d4fd36cbd9a30"
+    },
+    {
+      "path": "assets/episodes/spy-x-family/s03e13.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/605/1513650.jpg",
+      "sha256": "2151e4a7d509ba9d95e2606619a2ed926230438e812669bf0d113186d46310ca"
+    },
+    {
+      "path": "assets/posters/kusuriya-no-hitorigoto.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/557/1394574.jpg",
+      "sha256": "8e9f739dd76a1c7cf1ef5a81386e7ada5b75666b094ca1f726c173d578b5fb48"
+    },
+    {
+      "path": "assets/backdrops/kusuriya-no-hitorigoto.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/643/1607751.jpg",
+      "sha256": "e153ac322644bec88dc59c977311d74499637479b21e25af52adff33710b71fc"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264539.jpg",
+      "sha256": "0c9f3da799f88edd6f513cbdcbfb6ff14f5753ea4fe4083b550679965a2b59bd"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e02.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264541.jpg",
+      "sha256": "979471b942cb36ff2d0b16b0eb76e3b1683e0a6acc77c4ec80815257f140e12f"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e03.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264542.jpg",
+      "sha256": "4e1f3e0b41d8f59cc5bc5785df0ff04987aff2725885362a80b2612b2c215d79"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e04.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264543.jpg",
+      "sha256": "886b55f00d7ebe884697636040c32930db3b312ad788b9acc5d37c907b48c481"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e05.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/557/1394685.jpg",
+      "sha256": "e415e77033fc2e2cb676905947da20e277150ba5c9f897bbee56c51bf6e52354"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e06.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264550.jpg",
+      "sha256": "e8e7e2553ab05aaa175c2495844fdb9cc22e7fa074c5c35e1bafbea873ca34a1"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e07.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264552.jpg",
+      "sha256": "d12ad0247d6f0aad832127a71d6e03f0cd808a0e5a220961784ab8c2143f78a0"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e08.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264553.jpg",
+      "sha256": "9728240a264ae540c804e13d81891752c83f8ceac5dbdf6a9890c4b9d982fb93"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e09.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264554.jpg",
+      "sha256": "3da2f53bcca81274d1f34a9e1c935c6334c2430219283042a84cba508b8a6dc1"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e10.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264557.jpg",
+      "sha256": "282f950fa62efd01f6126de912a86463bcabee59a23bb7cba25dc2a836e0668f"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e11.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264559.jpg",
+      "sha256": "2955d1c6e319d777a12e509797ff982081ca783f3e1a026c869d8e5e2d60ffc7"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e12.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/565/1412896.jpg",
+      "sha256": "01972590ca439d69d068e1661a30796ba68a92486d29ac84d354be925ad14d4b"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e13.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/565/1414133.jpg",
+      "sha256": "9427c1a57fa67dd109753d097f18f3a6babe7ca7889dce3e4e34e4dcffdb4f89"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e14.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264567.jpg",
+      "sha256": "9700119514a1d9cdae475448f15264cec6034b1eecb63859bbcb6791024cd219"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e15.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/567/1419844.jpg",
+      "sha256": "0af96b5b8d87f4d7183c3a98686692a18152c171e7f8e1863715a141d7c9f41d"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e16.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264571.jpg",
+      "sha256": "4cf32cecd2dd4cf8dd2f7548af5d2c94987fbc079f5c0a25e8ceb418e260305c"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e17.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264575.jpg",
+      "sha256": "2686c98f4e6faf26e1d3f0c024fa59a1670d13c79cf62eb668c24bdbd531c611"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e18.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264578.jpg",
+      "sha256": "7eeda5eb1a684b023e207172e795d40f6a25159ad9856df41945a2ebdd722657"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e19.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264581.jpg",
+      "sha256": "c9f045c35d7c3d707159bb74f4caa8a3b0e297186c33029964da848efd52b374"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e20.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/505/1264171.jpg",
+      "sha256": "feae750eae1c58ce4a9689cfe3e874e6440e9fbfebe94a313ae4619a7f35d1e9"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e21.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/506/1267425.jpg",
+      "sha256": "047cd3b88fbcc860f3ec643d76fc3fd5af2cc4e5d65d050aca353a2baea791b1"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e22.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/507/1269742.jpg",
+      "sha256": "2a56eecb25968c1cb402bdcf5d8d45512ca895401f2809c08d22e9b369f1aad8"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e23.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/508/1272458.jpg",
+      "sha256": "1c80e0263bd4526ae92c55c09aed0f535d63942230609729b13894b221d3e48a"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s01e24.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/570/1425145.jpg",
+      "sha256": "4e16f0e170ad0164fc29dc26ec9f40c3cf30d46502a4a22bca1467753d05bc34"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/551/1378458.jpg",
+      "sha256": "c2e941fee170107eddff324d426f34af47006bf6f2c168617f486fff2f7ea6b6"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e02.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/552/1381434.jpg",
+      "sha256": "ac3e3fb57c2196f24053f9cac33197d719044f7080a5039a1cf7576424cd00ea"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e03.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/553/1383416.jpg",
+      "sha256": "93aaf8c690bd2de94226bff625542d09bfc34461e3dc51f0dbea985a71572d42"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e04.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/554/1385553.jpg",
+      "sha256": "e2802c43830e0707c5439d7bd118aae0dc59b9212809e7493723a6a9428f9091"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e05.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/555/1387614.jpg",
+      "sha256": "f6712d8f779a2d9f3547dbc5479569a65738fd686d4a21a6522b46b45516afa2"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e06.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/572/1431411.jpg",
+      "sha256": "dac39a45ec4d814bcebb6b2715cedda3afdc30f12c457c90727b69a00abbc694"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e07.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/556/1392480.jpg",
+      "sha256": "54d4f2f9f5adfd0b1c2e46f6a9a25b18b46c2c88ffd7387de20c7fe24a32c0fd"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e08.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/557/1394734.jpg",
+      "sha256": "5704f52ebe2ae84023324e7b0d12f13f09c58cce54444d6fa1bf44d196512d0d"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e09.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/558/1397062.jpg",
+      "sha256": "6bc66c6fb17fb844474e1a65ed8302cbf4c88bd57152cf54962eecbc29316039"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e10.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/559/1399087.jpg",
+      "sha256": "bd5e05e23272c4f5eba754d0dc9bc5db3bbb266b48ef40d40fa8c7c22a25eadd"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e11.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/574/1436983.jpg",
+      "sha256": "1745b9ab7dfa9c7965aa54aaae7c51beed1acdc739c544e5c9743262a258ec79"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e12.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/574/1436989.jpg",
+      "sha256": "6e07ba1ab0ea4f8dbdd0a763640d82e90c490f778436f6e4ab89c29abbc85484"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e13.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/562/1406006.jpg",
+      "sha256": "d51b8225dd12d5b3bac76cc2ea9724d82e10b848d4990737c7314692b44be943"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e14.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/563/1408688.jpg",
+      "sha256": "b0cffe089f05fc5fcace881db21159fa236cc1741e1726bdb893e4d1f7f8f8a0"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e15.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/564/1411323.jpg",
+      "sha256": "1ba08281727443be8c68f030da1c1f0cfc15c597aec37091e102dce7e551fc57"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e16.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/574/1437480.jpg",
+      "sha256": "5fc55d18eaf75603595354ba0cb81209d0476aa36aba155d421b72390f3ab3b0"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e17.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/575/1437542.jpg",
+      "sha256": "09783765dedd8431398d4ef7a72498d30022b6dc22c8d0704b328d54560872d0"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e18.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/575/1437547.jpg",
+      "sha256": "35a9d0bffe452b0425dfb03bb950e62898e223409c13d1969161c2e493dacfee"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e19.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/575/1437593.jpg",
+      "sha256": "13d6aee136394fb99452bf49f39eb23688a7407aa3b89d2a66024e8ce230f0b4"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e20.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/571/1428102.jpg",
+      "sha256": "a444f3ad95076d03d0a52ad426efaecb6926188bd73ee4526370552eecea6a02"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e21.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/575/1437626.jpg",
+      "sha256": "c2419b58db2372caa0ab23e481c10686f8d438537f7b56aa28943af36eeff29c"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e22.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/575/1437655.jpg",
+      "sha256": "8c65f839b3c7614c1fd86074eb8c5d1e498f267f92db65c82c1421d13aead18a"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e23.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/576/1440431.jpg",
+      "sha256": "286947ead5f07e69bec2e77c0f4f303df78313c76035bedffed622b3142a8cc4"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s02e24.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/577/1442776.jpg",
+      "sha256": "149d863e87b5514de90a8ae8d6d19b60de49e2478adbcbe879019527c880f89e"
+    },
+    {
+      "path": "assets/episodes/kusuriya-no-hitorigoto/s03e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/643/1609989.jpg",
+      "sha256": "d53d807e355237bb42966a7167d1ad592feb247a182194e9b8a32bc1fa2c3211"
+    },
+    {
+      "path": "assets/posters/chainsmoker-cat.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/627/1568692.jpg",
+      "sha256": "9461798d14b39d5153db06bfdd0e2fba223f9604eec5c5acec587b7cb6eb7882"
+    },
+    {
+      "path": "assets/backdrops/chainsmoker-cat.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/632/1581053.jpg",
+      "sha256": "b54d92400235c50c46429527630b24b0be83ba20a8b1f55cad204c2553a47802"
+    },
+    {
+      "path": "assets/episodes/chainsmoker-cat/s01e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/632/1581053.jpg",
+      "sha256": "66bc9d0869231be9823bae65a4d5118262b85fe292dc76a8142275e1b72d17de"
+    },
+    {
+      "path": "assets/episodes/chainsmoker-cat/s01e02.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/632/1581054.jpg",
+      "sha256": "f29d6f11d42b3cc9f7fdb41f1ce00bf161bd43f20029373ce3aa024f8637c3fd"
+    },
+    {
+      "path": "assets/episodes/chainsmoker-cat/s01e03.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/632/1582001.jpg",
+      "sha256": "ab52a39c7704eadacbaa020e8b45c0929b9caf55fe0bcc27ce525adc90e0335f"
+    },
+    {
+      "path": "assets/episodes/chainsmoker-cat/s01e04.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/633/1584050.jpg",
+      "sha256": "894e75411b18053f8341c1d3a5793394015c60148268202ec74c7004453852ce"
+    },
+    {
+      "path": "assets/episodes/chainsmoker-cat/s01e05.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/634/1586941.jpg",
+      "sha256": "d2f88159d9321b82f632e302e2f7051a13e4b0c73ff74e881b21827e699530f3"
+    },
+    {
+      "path": "assets/episodes/chainsmoker-cat/s01e06.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/635/1589474.jpg",
+      "sha256": "ef919ff16d29ee52ef5684fa79a708698fc8c3c92cc9d8f597a10b91c4546866"
+    },
+    {
+      "path": "assets/episodes/chainsmoker-cat/s01e07.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/637/1593849.jpg",
+      "sha256": "b4c5363576e06697ea97777bf7ef60bac21a929d4367073a8ce96aa2412501f6"
+    },
+    {
+      "path": "assets/episodes/chainsmoker-cat/s01e08.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/637/1594437.jpg",
+      "sha256": "6f68894c10deaf778910ecea89ce3402bc2158fad2cc96c750b581e0bd5c9fd1"
+    },
+    {
+      "path": "assets/episodes/chainsmoker-cat/s01e09.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/639/1599808.jpg",
+      "sha256": "41c854e3e1549108e02f3e573eb37e94ec42f3292ffdf72e9f6e74d2ae516256"
+    },
+    {
+      "path": "assets/episodes/chainsmoker-cat/s01e10.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/640/1602293.jpg",
+      "sha256": "0458394ee7de27b164e8c86846d7ccc9a511ad9bd542e6819a5598cb7a1ff3a2"
+    },
+    {
+      "path": "assets/episodes/chainsmoker-cat/s01e11.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/642/1606126.jpg",
+      "sha256": "2b41c23ab67de016e5f95c41a0dbb82b574c7fd3b9e8e22ca96d2d80c181ee5d"
+    },
+    {
+      "path": "assets/posters/hanaori-san.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/632/1580499.jpg",
+      "sha256": "3b65d52c87849e98ef67420af1045b2491ec2a4bc80949ada90211ab3c8fe384"
+    },
+    {
+      "path": "assets/backdrops/hanaori-san.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/632/1580498.jpg",
+      "sha256": "bd057051c17d9715dc2a361b225c7c896c00675954b80c9f170c8dccb282e40b"
+    },
+    {
+      "path": "assets/episodes/hanaori-san/s01e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/632/1580498.jpg",
+      "sha256": "8cbb45c529f99d16f0649d7f68fae2fab264bbc385284614b4c5eabb3afac1e4"
+    },
+    {
+      "path": "assets/episodes/hanaori-san/s01e02.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/633/1582725.jpg",
+      "sha256": "8d1bcd4cb93b45607dfca02b5d225652db7f425d1faa29312022787364d230fe"
+    },
+    {
+      "path": "assets/episodes/hanaori-san/s01e03.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/633/1584735.jpg",
+      "sha256": "92846e6cb2699697ddd56b495ff8764d687ac57c4a0403d68944077040ea4d97"
+    },
+    {
+      "path": "assets/episodes/hanaori-san/s01e04.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/634/1587491.jpg",
+      "sha256": "be2cb94eaaa4f2e71f6704ee97df29f2ce0b8ac22832d1788480d2368ad9d29b"
+    },
+    {
+      "path": "assets/episodes/hanaori-san/s01e05.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/636/1590027.jpg",
+      "sha256": "adbbe5b23edccc8934cb8e73dbbe8f2c1372c450b6fe74b972b968184486468b"
+    },
+    {
+      "path": "assets/episodes/hanaori-san/s01e06.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/637/1592599.jpg",
+      "sha256": "dc0dfdf404073953b7cd4478d08cf4b776b7bd3c0e46f572c7db96444b602b96"
+    },
+    {
+      "path": "assets/episodes/hanaori-san/s01e07.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/637/1594877.jpg",
+      "sha256": "67703283b34601c3db76e867e05fec3a24fbb8a02c3263033abd8195325b077d"
+    },
+    {
+      "path": "assets/episodes/hanaori-san/s01e08.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/639/1597587.jpg",
+      "sha256": "00e7f36a6dee80417f6b90c79902a451b0470c37439d2eb6cb240b9236a47ea3"
+    },
+    {
+      "path": "assets/episodes/hanaori-san/s01e09.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/641/1603182.jpg",
+      "sha256": "58f08684387b396707cb9e5be78d3eef868fbfef52bf2f1472dc013ec0d67961"
+    },
+    {
+      "path": "assets/episodes/hanaori-san/s01e10.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/641/1603180.jpg",
+      "sha256": "b5f55298e520e68f29d4eca8ec5322b99fdeb53490038d63c6bd93614c97980b"
+    },
+    {
+      "path": "assets/episodes/hanaori-san/s01e11.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/642/1605483.jpg",
+      "sha256": "b84d8c309b31aec0cf6c0f6c39be4cd9b433ca820ab0fef911ffee6ccef54be7"
+    },
+    {
+      "path": "assets/episodes/hanaori-san/s01e12.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/medium_landscape/643/1607856.jpg",
+      "sha256": "e9335eb44fcc164d4f549b93c2fec29fd0f0493a65b73d807b59e0ca7fc38dbe"
+    },
+    {
+      "path": "assets/posters/harry-potter-1.jpg",
+      "sourceUrl": "https://xn--m3caztad1ecc6e8fe9g7bk.com/wp-content/uploads/2001/11/Harry-Potter-season-1.jpg.webp",
+      "sha256": "1244796c41044b6fbfad715cb2500a539f51fe3894e96470904aefe8bec0f34e"
+    },
+    {
+      "path": "assets/backdrops/harry-potter-1.jpg",
+      "sourceUrl": "https://image.tmdb.org/t/p/w780/hziiv14OpD73u9gAak4XDDfBKa2.jpg",
+      "sha256": "defcb857bb7844f1561ac362b9d4243da45c2d69b665e9919810b2e6832ad1a1"
+    },
+    {
+      "path": "assets/posters/harry-potter-2.jpg",
+      "sourceUrl": "https://www.kino-bochum.de/images/Breite_400px_RGB/p_25732.jpg",
+      "sha256": "2d4042d53eb5ceba9393c675151c48a3ab728b8dd0feef7e342469ee8a1b9ada"
+    },
+    {
+      "path": "assets/backdrops/harry-potter-2.jpg",
+      "sourceUrl": "https://image.tmdb.org/t/p/w780/1stUIsjawROZxjiCMtqqXqgfZWC.jpg",
+      "sha256": "8220fcfd37dc2e82f9516069dd096b40406314df72cef92ee96d845635a1304c"
+    },
+    {
+      "path": "assets/posters/harry-potter-3.jpg",
+      "sourceUrl": "https://xn--m3caztad1ecc6e8fe9g7bk.com/wp-content/uploads/2004/05/Harry-Potter-season-3.jpg.webp",
+      "sha256": "bb2752fa8f55ce984b8a08929eb158a641f6294d435298d6567d9f500f67af21"
+    },
+    {
+      "path": "assets/backdrops/harry-potter-3.jpg",
+      "sourceUrl": "https://image.tmdb.org/t/p/w780/obKmfNexgL4ZP5cAmzdL4KbHHYX.jpg",
+      "sha256": "0cbc633335244a7becbf79cde64962e2b4c9fe57cbb2f89bb5fe5da406d2a3bd"
+    },
+    {
+      "path": "assets/posters/harry-potter-4.jpg",
+      "sourceUrl": "https://xn--m3caztad1ecc6e8fe9g7bk.com/wp-content/uploads/2005/11/Harry-Potter-season-4.jpg.webp",
+      "sha256": "c2fb200334102a7e25f7af56832584941deafb499f579d402fae75caad568b1b"
+    },
+    {
+      "path": "assets/backdrops/harry-potter-4.jpg",
+      "sourceUrl": "https://image.tmdb.org/t/p/w780/5rrGVmRUuCKVbqUu41XIWTXJmNA.jpg",
+      "sha256": "9525b7531057cf3ff684a88ac35d4c89401c8d6fcc814dbc426ca1365124389b"
+    },
+    {
+      "path": "assets/posters/harry-potter-5.jpg",
+      "sourceUrl": "https://xn--m3caztad1ecc6e8fe9g7bk.com/wp-content/uploads/2007/07/Harry-Potter-season-5.jpg.webp",
+      "sha256": "777774edfdd7fea111ab35cc8dcc6ad497be2e88bc4be7e7fbfd2520ac72cbd3"
+    },
+    {
+      "path": "assets/backdrops/harry-potter-5.jpg",
+      "sourceUrl": "https://image.tmdb.org/t/p/w780/pkxPkHOPJjOvzfQOclANEBT8OfK.jpg",
+      "sha256": "ccb1b256371ce31ab92b65e0bfb1bfe207a63ff06e0a0750dbc1688455109181"
+    },
+    {
+      "path": "assets/posters/harry-potter-6.jpg",
+      "sourceUrl": "https://xn--m3caztad1ecc6e8fe9g7bk.com/wp-content/uploads/2009/07/Harry-Potter-season-6.jpg.webp",
+      "sha256": "65bd5f1f59e79751049c78ce5e21d725ada6a9219bbc1641788c11fe6893f3fd"
+    },
+    {
+      "path": "assets/backdrops/harry-potter-6.jpg",
+      "sourceUrl": "https://image.tmdb.org/t/p/w780/urDWNffjwmNi5IQaezw9GwqkUXa.jpg",
+      "sha256": "9f5a410e0f6b5f62340c7a2be06feed2181d0d83ee41510711080b0d13178607"
+    },
+    {
+      "path": "assets/posters/harry-potter-7.jpg",
+      "sourceUrl": "https://xn--m3caztad1ecc6e8fe9g7bk.com/wp-content/uploads/2010/11/Harry-Potter-season-7-1.jpg.webp",
+      "sha256": "a0c917d1502ea269dfbfb2140bff6fb9817bc1f070ad68f9397126f336dfc42a"
+    },
+    {
+      "path": "assets/backdrops/harry-potter-7.jpg",
+      "sourceUrl": "https://image.tmdb.org/t/p/w780/AqLcLsGGTzAjm3pCCq0CZCQrp6m.jpg",
+      "sha256": "60e6b7efab2e1ff52299c7b24c82da371c2b985a74d5ad2e876d59dc3c8b2057"
+    },
+    {
+      "path": "assets/posters/harry-potter-8.jpg",
+      "sourceUrl": "https://image.tmdb.org/t/p/w500/c54HpQmuwXjHq2C9wmoACjxoom3.jpg",
+      "sha256": "2d58a4f991d4e16f4cc1db15a6f2a35755a0ebca3a694bb0f57486f8f01d9e32"
+    },
+    {
+      "path": "assets/backdrops/harry-potter-8.jpg",
+      "sourceUrl": "https://image.tmdb.org/t/p/w780/n5A7brJCjejceZmHyujwUTVgQNC.jpg",
+      "sha256": "8c4e0feafd335f01b444e9093d09e7796b625a7fb9216acdca28f97255e57a81"
+    },
+    {
+      "path": "assets/posters/harry-potter.jpg",
+      "sourceUrl": "https://image.tmdb.org/t/p/w500/eM6f6kdb12XDmZfkEzqTWQ14SHF.jpg",
+      "sha256": "1d67065eae1af2d74dc488c3ae7299ff723f81bb3991c125ad453812f884cea0"
+    },
+    {
+      "path": "assets/posters/oroka-na-tenshi-wa-akuma-to-odoru.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/614/1536665.jpg",
+      "sha256": "bf5f6874f78c6a8bec23f7b798db0e187a907ed56534cc909c07946ceabbb3d8"
+    },
+    {
+      "path": "assets/backdrops/oroka-na-tenshi-wa-akuma-to-odoru.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/493/1233293.jpg",
+      "sha256": "d320340fe12d850247644cd17702ade086cfac316a03823de2e13f696a5c2206"
+    },
+    {
+      "path": "assets/episodes/oroka-na-tenshi-wa-akuma-to-odoru/s01e01.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/506/1265609.jpg",
+      "sha256": "d2890c19200c1598f2afbf950f0104147a50770afc3e621a74746e88bf851842"
+    },
+    {
+      "path": "assets/episodes/oroka-na-tenshi-wa-akuma-to-odoru/s01e02.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/506/1265610.jpg",
+      "sha256": "e71d147d1860afd1b6ca59c6526d9e1872643ca429ee1b5674bd344a8e85eefd"
+    },
+    {
+      "path": "assets/episodes/oroka-na-tenshi-wa-akuma-to-odoru/s01e03.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/506/1265611.jpg",
+      "sha256": "65011eed2a2ff17b60b7c502ad0e74504c28c264c62b0e3ea22ba9164c7b718f"
+    },
+    {
+      "path": "assets/episodes/oroka-na-tenshi-wa-akuma-to-odoru/s01e04.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/506/1265612.jpg",
+      "sha256": "f3850462bd6c70bb1daea6753eee1a6cbbb30cb9df4a7b0bec6a7ce040aa45ae"
+    },
+    {
+      "path": "assets/episodes/oroka-na-tenshi-wa-akuma-to-odoru/s01e05.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/506/1265613.jpg",
+      "sha256": "beb64384e0c61c5106ae2a408746100972bf0a5fe526e25e029dec64742fbe6e"
+    },
+    {
+      "path": "assets/episodes/oroka-na-tenshi-wa-akuma-to-odoru/s01e06.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/506/1265615.jpg",
+      "sha256": "6a826a44e3cf3334caa2288b7a5a40fe94c5c657761abc632decc6bc494f8c71"
+    },
+    {
+      "path": "assets/episodes/oroka-na-tenshi-wa-akuma-to-odoru/s01e07.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/506/1265616.jpg",
+      "sha256": "6fc0f00912822850443be5634a48ee2f15d7e9f364d87be381b134b1baaf4762"
+    },
+    {
+      "path": "assets/episodes/oroka-na-tenshi-wa-akuma-to-odoru/s01e08.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/506/1265617.jpg",
+      "sha256": "3acbee7079d0458f001d6b050fa765bde2623145cd49aa52ae23d7ec95616da0"
+    },
+    {
+      "path": "assets/episodes/oroka-na-tenshi-wa-akuma-to-odoru/s01e09.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/507/1267898.jpg",
+      "sha256": "0e12ac6b62b191baac87577f185131a545713b961f424a3ea22d971da76df6b2"
+    },
+    {
+      "path": "assets/episodes/oroka-na-tenshi-wa-akuma-to-odoru/s01e10.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/508/1270321.jpg",
+      "sha256": "6c76366a10c355d340301115ba9af28df78eef085e2149e1d985f82dfd1a35c4"
+    },
+    {
+      "path": "assets/episodes/oroka-na-tenshi-wa-akuma-to-odoru/s01e11.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/509/1273192.jpg",
+      "sha256": "ab9cf6e2b9bdb01d33968b531b889ce94284b0999205f65e935f274c6618fe77"
+    },
+    {
+      "path": "assets/episodes/oroka-na-tenshi-wa-akuma-to-odoru/s01e12.jpg",
+      "sourceUrl": "https://static.tvmaze.com/uploads/images/original_untouched/510/1275541.jpg",
+      "sha256": "d680137467a17378da436fd270d4682ce70436f14354a54a68375bcffac09304"
+    }
+  ],
+  "matches": [
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 1,
+      "episode": 1,
+      "name": "Pilot",
+      "source": "https://www.tvmaze.com/episodes/14308/rick-and-morty-1x01-pilot",
+      "image": "/assets/episodes/rick-and-morty/s01e01.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 1,
+      "episode": 2,
+      "name": "Lawnmower Dog",
+      "source": "https://www.tvmaze.com/episodes/14309/rick-and-morty-1x02-lawnmower-dog",
+      "image": "/assets/episodes/rick-and-morty/s01e02.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 1,
+      "episode": 3,
+      "name": "Anatomy Park",
+      "source": "https://www.tvmaze.com/episodes/14310/rick-and-morty-1x03-anatomy-park",
+      "image": "/assets/episodes/rick-and-morty/s01e03.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 1,
+      "episode": 4,
+      "name": "M. Night Shaym-Aliens!",
+      "source": "https://www.tvmaze.com/episodes/14311/rick-and-morty-1x04-m-night-shaym-aliens",
+      "image": "/assets/episodes/rick-and-morty/s01e04.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 1,
+      "episode": 5,
+      "name": "Meeseeks and Destroy",
+      "source": "https://www.tvmaze.com/episodes/14312/rick-and-morty-1x05-meeseeks-and-destroy",
+      "image": "/assets/episodes/rick-and-morty/s01e05.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 1,
+      "episode": 6,
+      "name": "Rick Potion #9",
+      "source": "https://www.tvmaze.com/episodes/14313/rick-and-morty-1x06-rick-potion-9",
+      "image": "/assets/episodes/rick-and-morty/s01e06.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 1,
+      "episode": 7,
+      "name": "Raising Gazorpazorp",
+      "source": "https://www.tvmaze.com/episodes/14314/rick-and-morty-1x07-raising-gazorpazorp",
+      "image": "/assets/episodes/rick-and-morty/s01e07.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 1,
+      "episode": 8,
+      "name": "Rixty Minutes",
+      "source": "https://www.tvmaze.com/episodes/14315/rick-and-morty-1x08-rixty-minutes",
+      "image": "/assets/episodes/rick-and-morty/s01e08.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 1,
+      "episode": 9,
+      "name": "Something Ricked This Way Comes",
+      "source": "https://www.tvmaze.com/episodes/14316/rick-and-morty-1x09-something-ricked-this-way-comes",
+      "image": "/assets/episodes/rick-and-morty/s01e09.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 1,
+      "episode": 10,
+      "name": "Close Rick-Counters of the Rick Kind",
+      "source": "https://www.tvmaze.com/episodes/14317/rick-and-morty-1x10-close-rick-counters-of-the-rick-kind",
+      "image": "/assets/episodes/rick-and-morty/s01e10.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 1,
+      "episode": 11,
+      "name": "Ricksy Business",
+      "source": "https://www.tvmaze.com/episodes/14318/rick-and-morty-1x11-ricksy-business",
+      "image": "/assets/episodes/rick-and-morty/s01e11.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 2,
+      "episode": 1,
+      "name": "A Rickle in Time",
+      "source": "https://www.tvmaze.com/episodes/157166/rick-and-morty-2x01-a-rickle-in-time",
+      "image": "/assets/episodes/rick-and-morty/s02e01.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 2,
+      "episode": 2,
+      "name": "Mortynight Run",
+      "source": "https://www.tvmaze.com/episodes/183053/rick-and-morty-2x02-mortynight-run",
+      "image": "/assets/episodes/rick-and-morty/s02e02.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 2,
+      "episode": 3,
+      "name": "Auto Erotic Assimilation",
+      "source": "https://www.tvmaze.com/episodes/201178/rick-and-morty-2x03-auto-erotic-assimilation",
+      "image": "/assets/episodes/rick-and-morty/s02e03.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 2,
+      "episode": 4,
+      "name": "Total Rickall",
+      "source": "https://www.tvmaze.com/episodes/201179/rick-and-morty-2x04-total-rickall",
+      "image": "/assets/episodes/rick-and-morty/s02e04.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 2,
+      "episode": 5,
+      "name": "Get Schwifty",
+      "source": "https://www.tvmaze.com/episodes/201180/rick-and-morty-2x05-get-schwifty",
+      "image": "/assets/episodes/rick-and-morty/s02e05.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 2,
+      "episode": 6,
+      "name": "The Ricks Must Be Crazy",
+      "source": "https://www.tvmaze.com/episodes/201181/rick-and-morty-2x06-the-ricks-must-be-crazy",
+      "image": "/assets/episodes/rick-and-morty/s02e06.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 2,
+      "episode": 7,
+      "name": "Big Trouble in Little Sanchez",
+      "source": "https://www.tvmaze.com/episodes/211831/rick-and-morty-2x07-big-trouble-in-little-sanchez",
+      "image": "/assets/episodes/rick-and-morty/s02e07.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 2,
+      "episode": 8,
+      "name": "Interdimensional Cable 2: Tempting Fate",
+      "source": "https://www.tvmaze.com/episodes/211832/rick-and-morty-2x08-interdimensional-cable-2-tempting-fate",
+      "image": "/assets/episodes/rick-and-morty/s02e08.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 2,
+      "episode": 9,
+      "name": "Look Who's Purging Now",
+      "source": "https://www.tvmaze.com/episodes/211833/rick-and-morty-2x09-look-whos-purging-now",
+      "image": "/assets/episodes/rick-and-morty/s02e09.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 2,
+      "episode": 10,
+      "name": "The Wedding Squanchers",
+      "source": "https://www.tvmaze.com/episodes/211834/rick-and-morty-2x10-the-wedding-squanchers",
+      "image": "/assets/episodes/rick-and-morty/s02e10.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 3,
+      "episode": 1,
+      "name": "The Rickshank Rickdemption",
+      "source": "https://www.tvmaze.com/episodes/1119144/rick-and-morty-3x01-the-rickshank-rickdemption",
+      "image": "/assets/episodes/rick-and-morty/s03e01.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 3,
+      "episode": 2,
+      "name": "Rickmancing the Stone",
+      "source": "https://www.tvmaze.com/episodes/1144079/rick-and-morty-3x02-rickmancing-the-stone",
+      "image": "/assets/episodes/rick-and-morty/s03e02.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 3,
+      "episode": 3,
+      "name": "Pickle Rick",
+      "source": "https://www.tvmaze.com/episodes/1247370/rick-and-morty-3x03-pickle-rick",
+      "image": "/assets/episodes/rick-and-morty/s03e03.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 3,
+      "episode": 4,
+      "name": "Vindicators 3: The Return of Worldender",
+      "source": "https://www.tvmaze.com/episodes/1247371/rick-and-morty-3x04-vindicators-3-the-return-of-worldender",
+      "image": "/assets/episodes/rick-and-morty/s03e04.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 3,
+      "episode": 5,
+      "name": "The Whirly Dirly Conspiracy",
+      "source": "https://www.tvmaze.com/episodes/1264543/rick-and-morty-3x05-the-whirly-dirly-conspiracy",
+      "image": "/assets/episodes/rick-and-morty/s03e05.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 3,
+      "episode": 6,
+      "name": "Rest and Ricklaxation",
+      "source": "https://www.tvmaze.com/episodes/1264544/rick-and-morty-3x06-rest-and-ricklaxation",
+      "image": "/assets/episodes/rick-and-morty/s03e06.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 3,
+      "episode": 7,
+      "name": "The Ricklantis Mixup",
+      "source": "https://www.tvmaze.com/episodes/1269493/rick-and-morty-3x07-the-ricklantis-mixup",
+      "image": "/assets/episodes/rick-and-morty/s03e07.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 3,
+      "episode": 8,
+      "name": "Morty's Mind Blowers",
+      "source": "https://www.tvmaze.com/episodes/1269494/rick-and-morty-3x08-mortys-mind-blowers",
+      "image": "/assets/episodes/rick-and-morty/s03e08.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 3,
+      "episode": 9,
+      "name": "The ABC's of Beth",
+      "source": "https://www.tvmaze.com/episodes/1285112/rick-and-morty-3x09-the-abcs-of-beth",
+      "image": "/assets/episodes/rick-and-morty/s03e09.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 3,
+      "episode": 10,
+      "name": "The Rickchurian Mortydate",
+      "source": "https://www.tvmaze.com/episodes/1285113/rick-and-morty-3x10-the-rickchurian-mortydate",
+      "image": "/assets/episodes/rick-and-morty/s03e10.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 4,
+      "episode": 1,
+      "name": "Edge of Tomorty: Rick, Die, Rickpeat",
+      "source": "https://www.tvmaze.com/episodes/1729610/rick-and-morty-4x01-edge-of-tomorty-rick-die-rickpeat",
+      "image": "/assets/episodes/rick-and-morty/s04e01.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 4,
+      "episode": 2,
+      "name": "The Old Man and the Seat",
+      "source": "https://www.tvmaze.com/episodes/1751878/rick-and-morty-4x02-the-old-man-and-the-seat",
+      "image": "/assets/episodes/rick-and-morty/s04e02.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 4,
+      "episode": 3,
+      "name": "One Crew Over the Crewcoo's Morty",
+      "source": "https://www.tvmaze.com/episodes/1751879/rick-and-morty-4x03-one-crew-over-the-crewcoos-morty",
+      "image": "/assets/episodes/rick-and-morty/s04e03.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 4,
+      "episode": 4,
+      "name": "Claw and Hoarder: Special Ricktim's Morty",
+      "source": "https://www.tvmaze.com/episodes/1751880/rick-and-morty-4x04-claw-and-hoarder-special-ricktims-morty",
+      "image": "/assets/episodes/rick-and-morty/s04e04.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 4,
+      "episode": 5,
+      "name": "Rattlestar Ricklactica",
+      "source": "https://www.tvmaze.com/episodes/1751881/rick-and-morty-4x05-rattlestar-ricklactica",
+      "image": "/assets/episodes/rick-and-morty/s04e05.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 4,
+      "episode": 6,
+      "name": "Never Ricking Morty",
+      "source": "https://www.tvmaze.com/episodes/1827600/rick-and-morty-4x06-never-ricking-morty",
+      "image": "/assets/episodes/rick-and-morty/s04e06.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 4,
+      "episode": 7,
+      "name": "Promortyus",
+      "source": "https://www.tvmaze.com/episodes/1830517/rick-and-morty-4x07-promortyus",
+      "image": "/assets/episodes/rick-and-morty/s04e07.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 4,
+      "episode": 8,
+      "name": "The Vat of Acid Episode",
+      "source": "https://www.tvmaze.com/episodes/1839342/rick-and-morty-4x08-the-vat-of-acid-episode",
+      "image": "/assets/episodes/rick-and-morty/s04e08.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 4,
+      "episode": 9,
+      "name": "Childrick of Mort",
+      "source": "https://www.tvmaze.com/episodes/1839343/rick-and-morty-4x09-childrick-of-mort",
+      "image": "/assets/episodes/rick-and-morty/s04e09.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 4,
+      "episode": 10,
+      "name": "Star Mort Rickturn of the Jerri",
+      "source": "https://www.tvmaze.com/episodes/1839344/rick-and-morty-4x10-star-mort-rickturn-of-the-jerri",
+      "image": "/assets/episodes/rick-and-morty/s04e10.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 5,
+      "episode": 1,
+      "name": "Mort Dinner Rick Andre",
+      "source": "https://www.tvmaze.com/episodes/2055782/rick-and-morty-5x01-mort-dinner-rick-andre",
+      "image": "/assets/episodes/rick-and-morty/s05e01.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 5,
+      "episode": 2,
+      "name": "Mortyplicity",
+      "source": "https://www.tvmaze.com/episodes/2111926/rick-and-morty-5x02-mortyplicity",
+      "image": "/assets/episodes/rick-and-morty/s05e02.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 5,
+      "episode": 3,
+      "name": "A Rickconvenient Mort",
+      "source": "https://www.tvmaze.com/episodes/2115503/rick-and-morty-5x03-a-rickconvenient-mort",
+      "image": "/assets/episodes/rick-and-morty/s05e03.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 5,
+      "episode": 4,
+      "name": "Rickdependence Spray",
+      "source": "https://www.tvmaze.com/episodes/2121946/rick-and-morty-5x04-rickdependence-spray",
+      "image": "/assets/episodes/rick-and-morty/s05e04.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 5,
+      "episode": 5,
+      "name": "Amortycan Grickfitti",
+      "source": "https://www.tvmaze.com/episodes/2125581/rick-and-morty-5x05-amortycan-grickfitti",
+      "image": "/assets/episodes/rick-and-morty/s05e05.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 5,
+      "episode": 6,
+      "name": "Rick & Morty's Thanksploitation Spectacular",
+      "source": "https://www.tvmaze.com/episodes/2127407/rick-and-morty-5x06-rick-mortys-thanksploitation-spectacular",
+      "image": "/assets/episodes/rick-and-morty/s05e06.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 5,
+      "episode": 7,
+      "name": "Gotron Jerrysis Rickvangelion",
+      "source": "https://www.tvmaze.com/episodes/2127409/rick-and-morty-5x07-gotron-jerrysis-rickvangelion",
+      "image": "/assets/episodes/rick-and-morty/s05e07.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 5,
+      "episode": 8,
+      "name": "Rickternal Friendshine of the Spotless Mort",
+      "source": "https://www.tvmaze.com/episodes/2130798/rick-and-morty-5x08-rickternal-friendshine-of-the-spotless-mort",
+      "image": "/assets/episodes/rick-and-morty/s05e08.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 5,
+      "episode": 9,
+      "name": "Forgetting Sarick Mortshall",
+      "source": "https://www.tvmaze.com/episodes/2130799/rick-and-morty-5x09-forgetting-sarick-mortshall",
+      "image": "/assets/episodes/rick-and-morty/s05e09.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 5,
+      "episode": 10,
+      "name": "Rickmurai Jack",
+      "source": "https://www.tvmaze.com/episodes/2130800/rick-and-morty-5x10-rickmurai-jack",
+      "image": "/assets/episodes/rick-and-morty/s05e10.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 6,
+      "episode": 1,
+      "name": "Solaricks",
+      "source": "https://www.tvmaze.com/episodes/2367135/rick-and-morty-6x01-solaricks",
+      "image": "/assets/episodes/rick-and-morty/s06e01.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 6,
+      "episode": 2,
+      "name": "Rick: A Mort Well Lived",
+      "source": "https://www.tvmaze.com/episodes/2383531/rick-and-morty-6x02-rick-a-mort-well-lived",
+      "image": "/assets/episodes/rick-and-morty/s06e02.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 6,
+      "episode": 3,
+      "name": "Bethic Twinstinct",
+      "source": "https://www.tvmaze.com/episodes/2388198/rick-and-morty-6x03-bethic-twinstinct",
+      "image": "/assets/episodes/rick-and-morty/s06e03.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 6,
+      "episode": 4,
+      "name": "Night Family",
+      "source": "https://www.tvmaze.com/episodes/2392927/rick-and-morty-6x04-night-family",
+      "image": "/assets/episodes/rick-and-morty/s06e04.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 6,
+      "episode": 5,
+      "name": "Final DeSmithation",
+      "source": "https://www.tvmaze.com/episodes/2399914/rick-and-morty-6x05-final-desmithation",
+      "image": "/assets/episodes/rick-and-morty/s06e05.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 6,
+      "episode": 6,
+      "name": "JuRicksic Mort",
+      "source": "https://www.tvmaze.com/episodes/2401619/rick-and-morty-6x06-juricksic-mort",
+      "image": "/assets/episodes/rick-and-morty/s06e06.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 6,
+      "episode": 7,
+      "name": "Full Meta Jackrick",
+      "source": "https://www.tvmaze.com/episodes/2424848/rick-and-morty-6x07-full-meta-jackrick",
+      "image": "/assets/episodes/rick-and-morty/s06e07.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 6,
+      "episode": 8,
+      "name": "Analyze Piss",
+      "source": "https://www.tvmaze.com/episodes/2433276/rick-and-morty-6x08-analyze-piss",
+      "image": "/assets/episodes/rick-and-morty/s06e08.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 6,
+      "episode": 9,
+      "name": "A Rick in King Mortur's Mort",
+      "source": "https://www.tvmaze.com/episodes/2436430/rick-and-morty-6x09-a-rick-in-king-morturs-mort",
+      "image": "/assets/episodes/rick-and-morty/s06e09.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 6,
+      "episode": 10,
+      "name": "Ricktional Mortpoon's Rickmas Mortcation",
+      "source": "https://www.tvmaze.com/episodes/2439172/rick-and-morty-6x10-ricktional-mortpoons-rickmas-mortcation",
+      "image": "/assets/episodes/rick-and-morty/s06e10.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 7,
+      "episode": 1,
+      "name": "How Poopy Got His Poop Back",
+      "source": "https://www.tvmaze.com/episodes/2629188/rick-and-morty-7x01-how-poopy-got-his-poop-back",
+      "image": "/assets/episodes/rick-and-morty/s07e01.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 7,
+      "episode": 2,
+      "name": "The Jerrick Trap",
+      "source": "https://www.tvmaze.com/episodes/2639834/rick-and-morty-7x02-the-jerrick-trap",
+      "image": "/assets/episodes/rick-and-morty/s07e02.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 7,
+      "episode": 3,
+      "name": "Air Force Wong",
+      "source": "https://www.tvmaze.com/episodes/2664562/rick-and-morty-7x03-air-force-wong",
+      "image": "/assets/episodes/rick-and-morty/s07e03.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 7,
+      "episode": 4,
+      "name": "That's Amorte",
+      "source": "https://www.tvmaze.com/episodes/2667017/rick-and-morty-7x04-thats-amorte",
+      "image": "/assets/episodes/rick-and-morty/s07e04.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 7,
+      "episode": 5,
+      "name": "Unmortricken",
+      "source": "https://www.tvmaze.com/episodes/2667018/rick-and-morty-7x05-unmortricken",
+      "image": "/assets/episodes/rick-and-morty/s07e05.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 7,
+      "episode": 6,
+      "name": "Rickfending Your Mort",
+      "source": "https://www.tvmaze.com/episodes/2667019/rick-and-morty-7x06-rickfending-your-mort",
+      "image": "/assets/episodes/rick-and-morty/s07e06.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 7,
+      "episode": 7,
+      "name": "Wet Kuat Amortican Summer",
+      "source": "https://www.tvmaze.com/episodes/2667020/rick-and-morty-7x07-wet-kuat-amortican-summer",
+      "image": "/assets/episodes/rick-and-morty/s07e07.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 7,
+      "episode": 8,
+      "name": "Rise of the Numbericons: The Movie",
+      "source": "https://www.tvmaze.com/episodes/2667021/rick-and-morty-7x08-rise-of-the-numbericons-the-movie",
+      "image": "/assets/episodes/rick-and-morty/s07e08.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 7,
+      "episode": 9,
+      "name": "Mort: Ragnarick",
+      "source": "https://www.tvmaze.com/episodes/2667022/rick-and-morty-7x09-mort-ragnarick",
+      "image": "/assets/episodes/rick-and-morty/s07e09.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "rick-and-morty",
+      "showId": 216,
+      "season": 7,
+      "episode": 10,
+      "name": "Fear No Mort",
+      "source": "https://www.tvmaze.com/episodes/2667023/rick-and-morty-7x10-fear-no-mort",
+      "image": "/assets/episodes/rick-and-morty/s07e10.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 1,
+      "episode": 1,
+      "name": "The Man Who Became a Kaiju",
+      "source": "https://www.tvmaze.com/episodes/2793960/kaiju-no-8-1x01-the-man-who-became-a-kaiju",
+      "image": "/assets/episodes/kaiju-no-8/s01e01.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 1,
+      "episode": 2,
+      "name": "The Kaiju Who Defeats Kaiju",
+      "source": "https://www.tvmaze.com/episodes/2828501/kaiju-no-8-1x02-the-kaiju-who-defeats-kaiju",
+      "image": "/assets/episodes/kaiju-no-8/s01e02.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 1,
+      "episode": 3,
+      "name": "Revenge Match",
+      "source": "https://www.tvmaze.com/episodes/2833825/kaiju-no-8-1x03-revenge-match",
+      "image": "/assets/episodes/kaiju-no-8/s01e03.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 1,
+      "episode": 4,
+      "name": "Fortitude 9.8",
+      "source": "https://www.tvmaze.com/episodes/2833826/kaiju-no-8-1x04-fortitude-98",
+      "image": "/assets/episodes/kaiju-no-8/s01e04.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 1,
+      "episode": 5,
+      "name": "Joining Up!",
+      "source": "https://www.tvmaze.com/episodes/2833827/kaiju-no-8-1x05-joining-up",
+      "image": "/assets/episodes/kaiju-no-8/s01e05.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 1,
+      "episode": 6,
+      "name": "Sagamihara Neutralization Operation At Daybreak",
+      "source": "https://www.tvmaze.com/episodes/2833828/kaiju-no-8-1x06-sagamihara-neutralization-operation-at-daybreak",
+      "image": "/assets/episodes/kaiju-no-8/s01e06.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 1,
+      "episode": 7,
+      "name": "Kaiju No. 9",
+      "source": "https://www.tvmaze.com/episodes/2833829/kaiju-no-8-1x07-kaiju-no-9",
+      "image": "/assets/episodes/kaiju-no-8/s01e07.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 1,
+      "episode": 8,
+      "name": "Welcome to the Defense Force",
+      "source": "https://www.tvmaze.com/episodes/2833830/kaiju-no-8-1x08-welcome-to-the-defense-force",
+      "image": "/assets/episodes/kaiju-no-8/s01e08.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 1,
+      "episode": 9,
+      "name": "Attack on Tachikawa Base",
+      "source": "https://www.tvmaze.com/episodes/2833831/kaiju-no-8-1x09-attack-on-tachikawa-base",
+      "image": "/assets/episodes/kaiju-no-8/s01e09.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 1,
+      "episode": 10,
+      "name": "Secret Revealed",
+      "source": "https://www.tvmaze.com/episodes/2833832/kaiju-no-8-1x10-secret-revealed",
+      "image": "/assets/episodes/kaiju-no-8/s01e10.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 1,
+      "episode": 11,
+      "name": "Kaiju No. 8 Captured",
+      "source": "https://www.tvmaze.com/episodes/2833833/kaiju-no-8-1x11-kaiju-no-8-captured",
+      "image": "/assets/episodes/kaiju-no-8/s01e11.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 1,
+      "episode": 12,
+      "name": "Kafka Hibino",
+      "source": "https://www.tvmaze.com/episodes/2833834/kaiju-no-8-1x12-kafka-hibino",
+      "image": "/assets/episodes/kaiju-no-8/s01e12.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 2,
+      "episode": 1,
+      "name": "Kaiju Weapon",
+      "source": "https://www.tvmaze.com/episodes/3269108/kaiju-no-8-2x01-kaiju-weapon",
+      "image": "/assets/episodes/kaiju-no-8/s02e01.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 2,
+      "episode": 2,
+      "name": "The Next Generation's Trial",
+      "source": "https://www.tvmaze.com/episodes/3306987/kaiju-no-8-2x02-the-next-generations-trial",
+      "image": "/assets/episodes/kaiju-no-8/s02e02.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 2,
+      "episode": 3,
+      "name": "The Strongest Division",
+      "source": "https://www.tvmaze.com/episodes/3306988/kaiju-no-8-2x03-the-strongest-division",
+      "image": "/assets/episodes/kaiju-no-8/s02e03.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 2,
+      "episode": 4,
+      "name": "The Man Called Isao Shinomiya",
+      "source": "https://www.tvmaze.com/episodes/3306989/kaiju-no-8-2x04-the-man-called-isao-shinomiya",
+      "image": "/assets/episodes/kaiju-no-8/s02e04.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 2,
+      "episode": 5,
+      "name": "I Want to Be Strong",
+      "source": "https://www.tvmaze.com/episodes/3306990/kaiju-no-8-2x05-i-want-to-be-strong",
+      "image": "/assets/episodes/kaiju-no-8/s02e05.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 2,
+      "episode": 6,
+      "name": "Compatible User",
+      "source": "https://www.tvmaze.com/episodes/3306991/kaiju-no-8-2x06-compatible-user",
+      "image": "/assets/episodes/kaiju-no-8/s02e06.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 2,
+      "episode": 7,
+      "name": "Wall",
+      "source": "https://www.tvmaze.com/episodes/3306992/kaiju-no-8-2x07-wall",
+      "image": "/assets/episodes/kaiju-no-8/s02e07.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 2,
+      "episode": 8,
+      "name": "Destiny",
+      "source": "https://www.tvmaze.com/episodes/3306993/kaiju-no-8-2x08-destiny",
+      "image": "/assets/episodes/kaiju-no-8/s02e08.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 2,
+      "episode": 9,
+      "name": "Omen",
+      "source": "https://www.tvmaze.com/episodes/3306994/kaiju-no-8-2x09-omen",
+      "image": "/assets/episodes/kaiju-no-8/s02e09.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 2,
+      "episode": 10,
+      "name": "Cataclysms",
+      "source": "https://www.tvmaze.com/episodes/3306995/kaiju-no-8-2x10-cataclysms",
+      "image": "/assets/episodes/kaiju-no-8/s02e10.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kaiju-no-8",
+      "showId": 73362,
+      "season": 2,
+      "episode": 11,
+      "name": "Second Wave",
+      "source": "https://www.tvmaze.com/episodes/3306996/kaiju-no-8-2x11-second-wave",
+      "image": "/assets/episodes/kaiju-no-8/s02e11.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 1,
+      "episode": 1,
+      "name": "The Death Row Convict and the Executioner",
+      "source": "https://www.tvmaze.com/episodes/2501915/hells-paradise-1x01-the-death-row-convict-and-the-executioner",
+      "image": "/assets/episodes/jigokuraku/s01e01.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 1,
+      "episode": 2,
+      "name": "Screening and Choosing",
+      "source": "https://www.tvmaze.com/episodes/2512870/hells-paradise-1x02-screening-and-choosing",
+      "image": "/assets/episodes/jigokuraku/s01e02.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 1,
+      "episode": 3,
+      "name": "Weakness and Strength",
+      "source": "https://www.tvmaze.com/episodes/2512871/hells-paradise-1x03-weakness-and-strength",
+      "image": "/assets/episodes/jigokuraku/s01e03.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 1,
+      "episode": 4,
+      "name": "Hell and Paradise",
+      "source": "https://www.tvmaze.com/episodes/2512872/hells-paradise-1x04-hell-and-paradise",
+      "image": "/assets/episodes/jigokuraku/s01e04.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 1,
+      "episode": 5,
+      "name": "The Samurai and the Woman",
+      "source": "https://www.tvmaze.com/episodes/2517091/hells-paradise-1x05-the-samurai-and-the-woman",
+      "image": "/assets/episodes/jigokuraku/s01e05.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 1,
+      "episode": 6,
+      "name": "Heart and Reason",
+      "source": "https://www.tvmaze.com/episodes/2517092/hells-paradise-1x06-heart-and-reason",
+      "image": "/assets/episodes/jigokuraku/s01e06.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 1,
+      "episode": 7,
+      "name": "Flowers and Offerings",
+      "source": "https://www.tvmaze.com/episodes/2517093/hells-paradise-1x07-flowers-and-offerings",
+      "image": "/assets/episodes/jigokuraku/s01e07.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 1,
+      "episode": 8,
+      "name": "Student and Master",
+      "source": "https://www.tvmaze.com/episodes/2517094/hells-paradise-1x08-student-and-master",
+      "image": "/assets/episodes/jigokuraku/s01e08.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 1,
+      "episode": 9,
+      "name": "Gods and People",
+      "source": "https://www.tvmaze.com/episodes/2517095/hells-paradise-1x09-gods-and-people",
+      "image": "/assets/episodes/jigokuraku/s01e09.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 1,
+      "episode": 10,
+      "name": "Yin and Yang",
+      "source": "https://www.tvmaze.com/episodes/2517096/hells-paradise-1x10-yin-and-yang",
+      "image": "/assets/episodes/jigokuraku/s01e10.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 1,
+      "episode": 11,
+      "name": "Weak and Strong",
+      "source": "https://www.tvmaze.com/episodes/2517097/hells-paradise-1x11-weak-and-strong",
+      "image": "/assets/episodes/jigokuraku/s01e11.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 1,
+      "episode": 12,
+      "name": "Umbrella and Ink",
+      "source": "https://www.tvmaze.com/episodes/2517098/hells-paradise-1x12-umbrella-and-ink",
+      "image": "/assets/episodes/jigokuraku/s01e12.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 1,
+      "episode": 13,
+      "name": "Dreams and Reality",
+      "source": "https://www.tvmaze.com/episodes/2517099/hells-paradise-1x13-dreams-and-reality",
+      "image": "/assets/episodes/jigokuraku/s01e13.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 2,
+      "episode": 1,
+      "name": "Dawn and Confusion",
+      "source": "https://www.tvmaze.com/episodes/3476337/hells-paradise-2x01-dawn-and-confusion",
+      "image": "/assets/episodes/jigokuraku/s02e01.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 2,
+      "episode": 2,
+      "name": "Reality and Fantasy",
+      "source": "https://www.tvmaze.com/episodes/3519600/hells-paradise-2x02-reality-and-fantasy",
+      "image": "/assets/episodes/jigokuraku/s02e02.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 2,
+      "episode": 3,
+      "name": "Immutability and Change",
+      "source": "https://www.tvmaze.com/episodes/3519601/hells-paradise-2x03-immutability-and-change",
+      "image": "/assets/episodes/jigokuraku/s02e03.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 2,
+      "episode": 4,
+      "name": "The Samurai Code and Carnage",
+      "source": "https://www.tvmaze.com/episodes/3519602/hells-paradise-2x04-the-samurai-code-and-carnage",
+      "image": "/assets/episodes/jigokuraku/s02e04.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 2,
+      "episode": 5,
+      "name": "Humans and Sages",
+      "source": "https://www.tvmaze.com/episodes/3519603/hells-paradise-2x05-humans-and-sages",
+      "image": "/assets/episodes/jigokuraku/s02e05.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 2,
+      "episode": 6,
+      "name": "Conflict and Growing Together",
+      "source": "https://www.tvmaze.com/episodes/3519604/hells-paradise-2x06-conflict-and-growing-together",
+      "image": "/assets/episodes/jigokuraku/s02e06.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 2,
+      "episode": 7,
+      "name": "Two People and One Person",
+      "source": "https://www.tvmaze.com/episodes/3519605/hells-paradise-2x07-two-people-and-one-person",
+      "image": "/assets/episodes/jigokuraku/s02e07.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 2,
+      "episode": 8,
+      "name": "Chrysanthemum and Peach",
+      "source": "https://www.tvmaze.com/episodes/3519606/hells-paradise-2x08-chrysanthemum-and-peach",
+      "image": "/assets/episodes/jigokuraku/s02e08.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 2,
+      "episode": 9,
+      "name": "Love and Karma",
+      "source": "https://www.tvmaze.com/episodes/3519607/hells-paradise-2x09-love-and-karma",
+      "image": "/assets/episodes/jigokuraku/s02e09.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 2,
+      "episode": 10,
+      "name": "Master and Student",
+      "source": "https://www.tvmaze.com/episodes/3519608/hells-paradise-2x10-master-and-student",
+      "image": "/assets/episodes/jigokuraku/s02e10.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 2,
+      "episode": 11,
+      "name": "Ephemeralness and Fire",
+      "source": "https://www.tvmaze.com/episodes/3519609/hells-paradise-2x11-ephemeralness-and-fire",
+      "image": "/assets/episodes/jigokuraku/s02e11.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "jigokuraku",
+      "showId": 65876,
+      "season": 2,
+      "episode": 12,
+      "name": "Endings and Beginnings",
+      "source": "https://www.tvmaze.com/episodes/3519610/hells-paradise-2x12-endings-and-beginnings",
+      "image": "/assets/episodes/jigokuraku/s02e12.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 1,
+      "name": "Operation Strix",
+      "source": "https://www.tvmaze.com/episodes/2292327/spyfamily-1x01-operation-strix",
+      "image": "/assets/episodes/spy-x-family/s01e01.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 2,
+      "name": "Secure a Wife",
+      "source": "https://www.tvmaze.com/episodes/2305515/spyfamily-1x02-secure-a-wife",
+      "image": "/assets/episodes/spy-x-family/s01e02.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 3,
+      "name": "Prepare for the Interview",
+      "source": "https://www.tvmaze.com/episodes/2305516/spyfamily-1x03-prepare-for-the-interview",
+      "image": "/assets/episodes/spy-x-family/s01e03.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 4,
+      "name": "The Prestigious School's Interview",
+      "source": "https://www.tvmaze.com/episodes/2305517/spyfamily-1x04-the-prestigious-schools-interview",
+      "image": "/assets/episodes/spy-x-family/s01e04.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 5,
+      "name": "Will They Pass Or Fail?",
+      "source": "https://www.tvmaze.com/episodes/2305518/spyfamily-1x05-will-they-pass-or-fail",
+      "image": "/assets/episodes/spy-x-family/s01e05.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 6,
+      "name": "The Friendship Scheme",
+      "source": "https://www.tvmaze.com/episodes/2305519/spyfamily-1x06-the-friendship-scheme",
+      "image": "/assets/episodes/spy-x-family/s01e06.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 7,
+      "name": "The Target's Second Son",
+      "source": "https://www.tvmaze.com/episodes/2305520/spyfamily-1x07-the-targets-second-son",
+      "image": "/assets/episodes/spy-x-family/s01e07.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 8,
+      "name": "The Counter-Secret Police Cover Operation",
+      "source": "https://www.tvmaze.com/episodes/2305521/spyfamily-1x08-the-counter-secret-police-cover-operation",
+      "image": "/assets/episodes/spy-x-family/s01e08.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 9,
+      "name": "Show Off How In Love You Are",
+      "source": "https://www.tvmaze.com/episodes/2305522/spyfamily-1x09-show-off-how-in-love-you-are",
+      "image": "/assets/episodes/spy-x-family/s01e09.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 10,
+      "name": "The Great Dodgeball Plan",
+      "source": "https://www.tvmaze.com/episodes/2305523/spyfamily-1x10-the-great-dodgeball-plan",
+      "image": "/assets/episodes/spy-x-family/s01e10.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 11,
+      "name": "Stella",
+      "source": "https://www.tvmaze.com/episodes/2305524/spyfamily-1x11-stella",
+      "image": "/assets/episodes/spy-x-family/s01e11.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 12,
+      "name": "Penguin Park",
+      "source": "https://www.tvmaze.com/episodes/2305525/spyfamily-1x12-penguin-park",
+      "image": "/assets/episodes/spy-x-family/s01e12.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 13,
+      "name": "Project Apple",
+      "source": "https://www.tvmaze.com/episodes/2382488/spyfamily-1x13-project-apple",
+      "image": "/assets/episodes/spy-x-family/s01e13.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 14,
+      "name": "Disarm the Time Bomb",
+      "source": "https://www.tvmaze.com/episodes/2382489/spyfamily-1x14-disarm-the-time-bomb",
+      "image": "/assets/episodes/spy-x-family/s01e14.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 15,
+      "name": "A New Family Member",
+      "source": "https://www.tvmaze.com/episodes/2382490/spyfamily-1x15-a-new-family-member",
+      "image": "/assets/episodes/spy-x-family/s01e15.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 16,
+      "name": "Yor's Kitchen / The Informant's Great Romance Plan",
+      "source": "https://www.tvmaze.com/episodes/2382491/spyfamily-1x16-yors-kitchen-the-informants-great-romance-plan",
+      "image": "/assets/episodes/spy-x-family/s01e16.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 17,
+      "name": "Carry Out the Griffin Plan / Fullmetal Lady / Omelet Rice♡",
+      "source": "https://www.tvmaze.com/episodes/2382492/spyfamily-1x17-carry-out-the-griffin-plan-fullmetal-lady-omelet-rice",
+      "image": "/assets/episodes/spy-x-family/s01e17.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 18,
+      "name": "Uncle the Private Tutor / Daybreak",
+      "source": "https://www.tvmaze.com/episodes/2382493/spyfamily-1x18-uncle-the-private-tutor-daybreak",
+      "image": "/assets/episodes/spy-x-family/s01e18.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 19,
+      "name": "A Revenge Plot Against Desmond / Mama Becomes the Wind",
+      "source": "https://www.tvmaze.com/episodes/2382494/spyfamily-1x19-a-revenge-plot-against-desmond-mama-becomes-the-wind",
+      "image": "/assets/episodes/spy-x-family/s01e19.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 20,
+      "name": "Investigate the General Hospital / Decipher the Perplexing Code",
+      "source": "https://www.tvmaze.com/episodes/2382495/spyfamily-1x20-investigate-the-general-hospital-decipher-the-perplexing-code",
+      "image": "/assets/episodes/spy-x-family/s01e20.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 21,
+      "name": "Nightfall / First Fit of Jealousy",
+      "source": "https://www.tvmaze.com/episodes/2382496/spyfamily-1x21-nightfall-first-fit-of-jealousy",
+      "image": "/assets/episodes/spy-x-family/s01e21.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 22,
+      "name": "The Underground Tennis Tournament: The Campbelldon",
+      "source": "https://www.tvmaze.com/episodes/2382497/spyfamily-1x22-the-underground-tennis-tournament-the-campbelldon",
+      "image": "/assets/episodes/spy-x-family/s01e22.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 23,
+      "name": "The Unwavering Path",
+      "source": "https://www.tvmaze.com/episodes/2382498/spyfamily-1x23-the-unwavering-path",
+      "image": "/assets/episodes/spy-x-family/s01e23.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 24,
+      "name": "The Role of a Mother and Wife / Shopping With Friends",
+      "source": "https://www.tvmaze.com/episodes/2382499/spyfamily-1x24-the-role-of-a-mother-and-wife-shopping-with-friends",
+      "image": "/assets/episodes/spy-x-family/s01e24.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 1,
+      "episode": 25,
+      "name": "First Contact",
+      "source": "https://www.tvmaze.com/episodes/2382500/spyfamily-1x25-first-contact",
+      "image": "/assets/episodes/spy-x-family/s01e25.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 2,
+      "episode": 1,
+      "name": "Follow Papa and Mama",
+      "source": "https://www.tvmaze.com/episodes/2645676/spyfamily-2x01-follow-papa-and-mama",
+      "image": "/assets/episodes/spy-x-family/s02e01.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 2,
+      "episode": 2,
+      "name": "Bond's Strategy to Stay Alive / Damian's Field Research Trip",
+      "source": "https://www.tvmaze.com/episodes/2662099/spyfamily-2x02-bonds-strategy-to-stay-alive-damians-field-research-trip",
+      "image": "/assets/episodes/spy-x-family/s02e02.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 2,
+      "episode": 3,
+      "name": "Mission and Family / The Elegant Bondman / The Heart of a Child/Waking Up",
+      "source": "https://www.tvmaze.com/episodes/2662100/spyfamily-2x03-mission-and-family-the-elegant-bondman-the-heart-of-a-childwaking-up",
+      "image": "/assets/episodes/spy-x-family/s02e03.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 2,
+      "episode": 4,
+      "name": "The Pastry of Knowledge / The Informant's Great Romance Plan II",
+      "source": "https://www.tvmaze.com/episodes/2662101/spyfamily-2x04-the-pastry-of-knowledge-the-informants-great-romance-plan-ii",
+      "image": "/assets/episodes/spy-x-family/s02e04.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 2,
+      "episode": 5,
+      "name": "Plan to Cross the Border",
+      "source": "https://www.tvmaze.com/episodes/2662102/spyfamily-2x05-plan-to-cross-the-border",
+      "image": "/assets/episodes/spy-x-family/s02e05.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 2,
+      "episode": 6,
+      "name": "The Fearsome Luxury Cruise Ship",
+      "source": "https://www.tvmaze.com/episodes/2662103/spyfamily-2x06-the-fearsome-luxury-cruise-ship",
+      "image": "/assets/episodes/spy-x-family/s02e06.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 2,
+      "episode": 7,
+      "name": "Who Is This Mission For?",
+      "source": "https://www.tvmaze.com/episodes/2662104/spyfamily-2x07-who-is-this-mission-for",
+      "image": "/assets/episodes/spy-x-family/s02e07.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 2,
+      "episode": 8,
+      "name": "The Symphony Upon the Ship / Sis's Herb Tea",
+      "source": "https://www.tvmaze.com/episodes/2662105/spyfamily-2x08-the-symphony-upon-the-ship-siss-herb-tea",
+      "image": "/assets/episodes/spy-x-family/s02e08.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 2,
+      "episode": 9,
+      "name": "The Hand That Connects to the Future",
+      "source": "https://www.tvmaze.com/episodes/2662106/spyfamily-2x09-the-hand-that-connects-to-the-future",
+      "image": "/assets/episodes/spy-x-family/s02e09.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 2,
+      "episode": 10,
+      "name": "Enjoy the Resort to the Fullest / Bragging About Vacation",
+      "source": "https://www.tvmaze.com/episodes/2662107/spyfamily-2x10-enjoy-the-resort-to-the-fullest-bragging-about-vacation",
+      "image": "/assets/episodes/spy-x-family/s02e10.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 2,
+      "episode": 11,
+      "name": "Berlint in Love / Nightfall's Daily Life",
+      "source": "https://www.tvmaze.com/episodes/2662108/spyfamily-2x11-berlint-in-love-nightfalls-daily-life",
+      "image": "/assets/episodes/spy-x-family/s02e11.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 2,
+      "episode": 12,
+      "name": "Part of the Family",
+      "source": "https://www.tvmaze.com/episodes/2662109/spyfamily-2x12-part-of-the-family",
+      "image": "/assets/episodes/spy-x-family/s02e12.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 3,
+      "episode": 1,
+      "name": "Berlint Panic | The Informant and Nightfall",
+      "source": "https://www.tvmaze.com/episodes/3345933/spyfamily-3x01-berlint-panic-the-informant-and-nightfall",
+      "image": "/assets/episodes/spy-x-family/s03e01.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 3,
+      "episode": 2,
+      "name": "Avoid Getting Tonitrus Bolts | ■■■■'s Memories I",
+      "source": "https://www.tvmaze.com/episodes/3379648/spyfamily-3x02-avoid-getting-tonitrus-bolts-s-memories-i",
+      "image": "/assets/episodes/spy-x-family/s03e02.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 3,
+      "episode": 3,
+      "name": "■■■■'s Memories II",
+      "source": "https://www.tvmaze.com/episodes/3388341/spyfamily-3x03-s-memories-ii",
+      "image": "/assets/episodes/spy-x-family/s03e03.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 3,
+      "episode": 4,
+      "name": "Behind the Scandal | The Path to an Imperial Scholar",
+      "source": "https://www.tvmaze.com/episodes/3388342/spyfamily-3x04-behind-the-scandal-the-path-to-an-imperial-scholar",
+      "image": "/assets/episodes/spy-x-family/s03e04.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 3,
+      "episode": 5,
+      "name": "The Mommy-Friends Scheme",
+      "source": "https://www.tvmaze.com/episodes/3388343/spyfamily-3x05-the-mommy-friends-scheme",
+      "image": "/assets/episodes/spy-x-family/s03e05.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 3,
+      "episode": 6,
+      "name": "White Jealousy | The Eden College Busjacking Incident",
+      "source": "https://www.tvmaze.com/episodes/3388344/spyfamily-3x06-white-jealousy-the-eden-college-busjacking-incident",
+      "image": "/assets/episodes/spy-x-family/s03e06.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 3,
+      "episode": 7,
+      "name": "The Red Circus",
+      "source": "https://www.tvmaze.com/episodes/3388345/spyfamily-3x07-the-red-circus",
+      "image": "/assets/episodes/spy-x-family/s03e07.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 3,
+      "episode": 8,
+      "name": "Take Down the Busjacker",
+      "source": "https://www.tvmaze.com/episodes/3388346/spyfamily-3x08-take-down-the-busjacker",
+      "image": "/assets/episodes/spy-x-family/s03e08.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 3,
+      "episode": 9,
+      "name": "Anya's Era Has Come",
+      "source": "https://www.tvmaze.com/episodes/3388347/spyfamily-3x09-anyas-era-has-come",
+      "image": "/assets/episodes/spy-x-family/s03e09.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 3,
+      "episode": 10,
+      "name": "Austin's Troubles | A Normal Mixer | Moon Landing",
+      "source": "https://www.tvmaze.com/episodes/3388348/spyfamily-3x10-austins-troubles-a-normal-mixer-moon-landing",
+      "image": "/assets/episodes/spy-x-family/s03e10.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 3,
+      "episode": 11,
+      "name": "Extreme Level 3 Situation",
+      "source": "https://www.tvmaze.com/episodes/3388349/spyfamily-3x11-extreme-level-3-situation",
+      "image": "/assets/episodes/spy-x-family/s03e11.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 3,
+      "episode": 12,
+      "name": "Battle to the Death in the Sewers",
+      "source": "https://www.tvmaze.com/episodes/3388350/spyfamily-3x12-battle-to-the-death-in-the-sewers",
+      "image": "/assets/episodes/spy-x-family/s03e12.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "spy-x-family",
+      "showId": 59698,
+      "season": 3,
+      "episode": 13,
+      "name": "A World Where We Cannot Survive",
+      "source": "https://www.tvmaze.com/episodes/3388351/spyfamily-3x13-a-world-where-we-cannot-survive",
+      "image": "/assets/episodes/spy-x-family/s03e13.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 1,
+      "name": "Maomao",
+      "source": "https://www.tvmaze.com/episodes/2629800/the-apothecary-diaries-1x01-maomao",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e01.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 2,
+      "name": "Chilly Apothecary",
+      "source": "https://www.tvmaze.com/episodes/2629801/the-apothecary-diaries-1x02-chilly-apothecary",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e02.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 3,
+      "name": "The Unsettling Matter of the Spirit",
+      "source": "https://www.tvmaze.com/episodes/2629802/the-apothecary-diaries-1x03-the-unsettling-matter-of-the-spirit",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e03.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 4,
+      "name": "The Threat",
+      "source": "https://www.tvmaze.com/episodes/2670203/the-apothecary-diaries-1x04-the-threat",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e04.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 5,
+      "name": "Covert Operations",
+      "source": "https://www.tvmaze.com/episodes/2675997/the-apothecary-diaries-1x05-covert-operations",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e05.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 6,
+      "name": "The Garden Party",
+      "source": "https://www.tvmaze.com/episodes/2676341/the-apothecary-diaries-1x06-the-garden-party",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e06.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 7,
+      "name": "Homecoming",
+      "source": "https://www.tvmaze.com/episodes/2676342/the-apothecary-diaries-1x07-homecoming",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e07.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 8,
+      "name": "Wheat Stalks",
+      "source": "https://www.tvmaze.com/episodes/2676343/the-apothecary-diaries-1x08-wheat-stalks",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e08.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 9,
+      "name": "Suicide or Murder?",
+      "source": "https://www.tvmaze.com/episodes/2676344/the-apothecary-diaries-1x09-suicide-or-murder",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e09.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 10,
+      "name": "Honey",
+      "source": "https://www.tvmaze.com/episodes/2676345/the-apothecary-diaries-1x10-honey",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e10.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 11,
+      "name": "Reducing Two to One",
+      "source": "https://www.tvmaze.com/episodes/2676346/the-apothecary-diaries-1x11-reducing-two-to-one",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e11.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 12,
+      "name": "The Eunuch and the Courtesan",
+      "source": "https://www.tvmaze.com/episodes/2676347/the-apothecary-diaries-1x12-the-eunuch-and-the-courtesan",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e12.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 13,
+      "name": "Serving in the Outer Court",
+      "source": "https://www.tvmaze.com/episodes/2676348/the-apothecary-diaries-1x13-serving-in-the-outer-court",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e13.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 14,
+      "name": "The New Pure Consort",
+      "source": "https://www.tvmaze.com/episodes/2676349/the-apothecary-diaries-1x14-the-new-pure-consort",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e14.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 15,
+      "name": "Raw Fish",
+      "source": "https://www.tvmaze.com/episodes/2676350/the-apothecary-diaries-1x15-raw-fish",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e15.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 16,
+      "name": "Lead",
+      "source": "https://www.tvmaze.com/episodes/2676351/the-apothecary-diaries-1x16-lead",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e16.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 17,
+      "name": "A Jaunt Around Town",
+      "source": "https://www.tvmaze.com/episodes/2676352/the-apothecary-diaries-1x17-a-jaunt-around-town",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e17.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 18,
+      "name": "Lakan",
+      "source": "https://www.tvmaze.com/episodes/2676353/the-apothecary-diaries-1x18-lakan",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e18.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 19,
+      "name": "Chance or Something More",
+      "source": "https://www.tvmaze.com/episodes/2676354/the-apothecary-diaries-1x19-chance-or-something-more",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e19.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 20,
+      "name": "Thornapple",
+      "source": "https://www.tvmaze.com/episodes/2676355/the-apothecary-diaries-1x20-thornapple",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e20.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 21,
+      "name": "How to Buy Out a Contract",
+      "source": "https://www.tvmaze.com/episodes/2676356/the-apothecary-diaries-1x21-how-to-buy-out-a-contract",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e21.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 22,
+      "name": "Blue Roses",
+      "source": "https://www.tvmaze.com/episodes/2676357/the-apothecary-diaries-1x22-blue-roses",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e22.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 23,
+      "name": "Balsam and Woodsorrel",
+      "source": "https://www.tvmaze.com/episodes/2676358/the-apothecary-diaries-1x23-balsam-and-woodsorrel",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e23.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 1,
+      "episode": 24,
+      "name": "Jinshi and Maomao",
+      "source": "https://www.tvmaze.com/episodes/2676359/the-apothecary-diaries-1x24-jinshi-and-maomao",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s01e24.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 1,
+      "name": "Maomao and Maomao",
+      "source": "https://www.tvmaze.com/episodes/3038249/the-apothecary-diaries-2x01-maomao-and-maomao",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e01.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 2,
+      "name": "Caravan",
+      "source": "https://www.tvmaze.com/episodes/3107844/the-apothecary-diaries-2x02-caravan",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e02.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 3,
+      "name": "Corpse Fungus",
+      "source": "https://www.tvmaze.com/episodes/3107845/the-apothecary-diaries-2x03-corpse-fungus",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e03.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 4,
+      "name": "Mirror",
+      "source": "https://www.tvmaze.com/episodes/3107846/the-apothecary-diaries-2x04-mirror",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e04.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 5,
+      "name": "Moon Fairy",
+      "source": "https://www.tvmaze.com/episodes/3107847/the-apothecary-diaries-2x05-moon-fairy",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e05.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 6,
+      "name": "The Crystal Pavilion, for the Third Time",
+      "source": "https://www.tvmaze.com/episodes/3107848/the-apothecary-diaries-2x06-the-crystal-pavilion-for-the-third-time",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e06.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 7,
+      "name": "The Shrine of Choosing",
+      "source": "https://www.tvmaze.com/episodes/3107849/the-apothecary-diaries-2x07-the-shrine-of-choosing",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e07.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 8,
+      "name": "The Empress Dowager",
+      "source": "https://www.tvmaze.com/episodes/3107850/the-apothecary-diaries-2x08-the-empress-dowager",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e08.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 9,
+      "name": "The Late Emperor",
+      "source": "https://www.tvmaze.com/episodes/3107851/the-apothecary-diaries-2x09-the-late-emperor",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e09.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 10,
+      "name": "A Ghost Story",
+      "source": "https://www.tvmaze.com/episodes/3107852/the-apothecary-diaries-2x10-a-ghost-story",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e10.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 11,
+      "name": "The Hunt",
+      "source": "https://www.tvmaze.com/episodes/3107853/the-apothecary-diaries-2x11-the-hunt",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e11.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 12,
+      "name": "Ka Zuigetsu",
+      "source": "https://www.tvmaze.com/episodes/3107854/the-apothecary-diaries-2x12-ka-zuigetsu",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e12.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 13,
+      "name": "The Baths",
+      "source": "https://www.tvmaze.com/episodes/3107855/the-apothecary-diaries-2x13-the-baths",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e13.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 14,
+      "name": "The Dancing Ghost",
+      "source": "https://www.tvmaze.com/episodes/3107856/the-apothecary-diaries-2x14-the-dancing-ghost",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e14.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 15,
+      "name": "Ice",
+      "source": "https://www.tvmaze.com/episodes/3107857/the-apothecary-diaries-2x15-ice",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e15.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 16,
+      "name": "Festering Resentment",
+      "source": "https://www.tvmaze.com/episodes/3107858/the-apothecary-diaries-2x16-festering-resentment",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e16.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 17,
+      "name": "The Fox Village",
+      "source": "https://www.tvmaze.com/episodes/3107859/the-apothecary-diaries-2x17-the-fox-village",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e17.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 18,
+      "name": "Lantern Plant",
+      "source": "https://www.tvmaze.com/episodes/3107860/the-apothecary-diaries-2x18-lantern-plant",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e18.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 19,
+      "name": "Festival",
+      "source": "https://www.tvmaze.com/episodes/3107861/the-apothecary-diaries-2x19-festival",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e19.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 20,
+      "name": "The Stronghold",
+      "source": "https://www.tvmaze.com/episodes/3107862/the-apothecary-diaries-2x20-the-stronghold",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e20.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 21,
+      "name": "Taibon",
+      "source": "https://www.tvmaze.com/episodes/3107863/the-apothecary-diaries-2x21-taibon",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e21.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 22,
+      "name": "Royal Guard",
+      "source": "https://www.tvmaze.com/episodes/3107864/the-apothecary-diaries-2x22-royal-guard",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e22.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 23,
+      "name": "The Shi Clan",
+      "source": "https://www.tvmaze.com/episodes/3107865/the-apothecary-diaries-2x23-the-shi-clan",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e23.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 2,
+      "episode": 24,
+      "name": "The Beginning",
+      "source": "https://www.tvmaze.com/episodes/3107866/the-apothecary-diaries-2x24-the-beginning",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s02e24.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "kusuriya-no-hitorigoto",
+      "showId": 67017,
+      "season": 3,
+      "episode": 1,
+      "name": "Locusts",
+      "source": "https://www.tvmaze.com/episodes/3701185/the-apothecary-diaries-3x01-locusts",
+      "image": "/assets/episodes/kusuriya-no-hitorigoto/s03e01.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "chainsmoker-cat",
+      "showId": 92274,
+      "season": 1,
+      "episode": 1,
+      "name": "I'm Yani Neko, Nya",
+      "source": "https://www.tvmaze.com/episodes/3635612/yani-neko-1x01-im-yani-neko-nya",
+      "image": "/assets/episodes/chainsmoker-cat/s01e01.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "chainsmoker-cat",
+      "showId": 92274,
+      "season": 1,
+      "episode": 2,
+      "name": "Meet My Juniors, Nya",
+      "source": "https://www.tvmaze.com/episodes/3668021/yani-neko-1x02-meet-my-juniors-nya",
+      "image": "/assets/episodes/chainsmoker-cat/s01e02.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "chainsmoker-cat",
+      "showId": 92274,
+      "season": 1,
+      "episode": 3,
+      "name": "I'm More Straight Than Funny, Nya",
+      "source": "https://www.tvmaze.com/episodes/3668027/yani-neko-1x03-im-more-straight-than-funny-nya",
+      "image": "/assets/episodes/chainsmoker-cat/s01e03.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "chainsmoker-cat",
+      "showId": 92274,
+      "season": 1,
+      "episode": 4,
+      "name": "Freaks All Around Me, Nya",
+      "source": "https://www.tvmaze.com/episodes/3668028/yani-neko-1x04-freaks-all-around-me-nya",
+      "image": "/assets/episodes/chainsmoker-cat/s01e04.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "chainsmoker-cat",
+      "showId": 92274,
+      "season": 1,
+      "episode": 5,
+      "name": "We're Off to a Secret Place, Nya",
+      "source": "https://www.tvmaze.com/episodes/3668029/yani-neko-1x05-were-off-to-a-secret-place-nya",
+      "image": "/assets/episodes/chainsmoker-cat/s01e05.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "chainsmoker-cat",
+      "showId": 92274,
+      "season": 1,
+      "episode": 6,
+      "name": "Summer Starts and Ends Here, Nya",
+      "source": "https://www.tvmaze.com/episodes/3668030/yani-neko-1x06-summer-starts-and-ends-here-nya",
+      "image": "/assets/episodes/chainsmoker-cat/s01e06.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "chainsmoker-cat",
+      "showId": 92274,
+      "season": 1,
+      "episode": 7,
+      "name": "Meow was born from parents too",
+      "source": "https://www.tvmaze.com/episodes/3668031/yani-neko-1x07-meow-was-born-from-parents-too",
+      "image": "/assets/episodes/chainsmoker-cat/s01e07.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "chainsmoker-cat",
+      "showId": 92274,
+      "season": 1,
+      "episode": 8,
+      "name": "Even the cats are running around in December!",
+      "source": "https://www.tvmaze.com/episodes/3668032/yani-neko-1x08-even-the-cats-are-running-around-in-december",
+      "image": "/assets/episodes/chainsmoker-cat/s01e08.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "chainsmoker-cat",
+      "showId": 92274,
+      "season": 1,
+      "episode": 9,
+      "name": "Nya's little sister is very popular",
+      "source": "https://www.tvmaze.com/episodes/3668034/yani-neko-1x09-nyas-little-sister-is-very-popular",
+      "image": "/assets/episodes/chainsmoker-cat/s01e09.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "chainsmoker-cat",
+      "showId": 92274,
+      "season": 1,
+      "episode": 10,
+      "name": "I'm Gonnya Enjoy the Outing Too, Nya",
+      "source": "https://www.tvmaze.com/episodes/3668035/yani-neko-1x10-im-gonnya-enjoy-the-outing-too-nya",
+      "image": "/assets/episodes/chainsmoker-cat/s01e10.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "chainsmoker-cat",
+      "showId": 92274,
+      "season": 1,
+      "episode": 11,
+      "name": "Meows in Kyoto",
+      "source": "https://www.tvmaze.com/episodes/3668036/yani-neko-1x11-meows-in-kyoto",
+      "image": "/assets/episodes/chainsmoker-cat/s01e11.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "hanaori-san",
+      "showId": 92620,
+      "season": 1,
+      "episode": 1,
+      "name": "When Ryusei Met Meteor...",
+      "source": "https://www.tvmaze.com/episodes/3648742/hanaori-san-still-wants-to-fight-in-the-next-life-1x01-when-ryusei-met-meteor",
+      "image": "/assets/episodes/hanaori-san/s01e01.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "hanaori-san",
+      "showId": 92620,
+      "season": 1,
+      "episode": 2,
+      "name": "The Witches of Oz",
+      "source": "https://www.tvmaze.com/episodes/3670200/hanaori-san-still-wants-to-fight-in-the-next-life-1x02-the-witches-of-oz",
+      "image": "/assets/episodes/hanaori-san/s01e02.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "hanaori-san",
+      "showId": 92620,
+      "season": 1,
+      "episode": 3,
+      "name": "Midnight Run",
+      "source": "https://www.tvmaze.com/episodes/3670201/hanaori-san-still-wants-to-fight-in-the-next-life-1x03-midnight-run",
+      "image": "/assets/episodes/hanaori-san/s01e03.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "hanaori-san",
+      "showId": 92620,
+      "season": 1,
+      "episode": 4,
+      "name": "Those Who Can't Be Forgiven",
+      "source": "https://www.tvmaze.com/episodes/3670202/hanaori-san-still-wants-to-fight-in-the-next-life-1x04-those-who-cant-be-forgiven",
+      "image": "/assets/episodes/hanaori-san/s01e04.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "hanaori-san",
+      "showId": 92620,
+      "season": 1,
+      "episode": 5,
+      "name": "Much Ado About Nothing",
+      "source": "https://www.tvmaze.com/episodes/3670204/hanaori-san-still-wants-to-fight-in-the-next-life-1x05-much-ado-about-nothing",
+      "image": "/assets/episodes/hanaori-san/s01e05.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "hanaori-san",
+      "showId": 92620,
+      "season": 1,
+      "episode": 6,
+      "name": "Pulp Fiction",
+      "source": "https://www.tvmaze.com/episodes/3670205/hanaori-san-still-wants-to-fight-in-the-next-life-1x06-pulp-fiction",
+      "image": "/assets/episodes/hanaori-san/s01e06.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "hanaori-san",
+      "showId": 92620,
+      "season": 1,
+      "episode": 7,
+      "name": "Seven",
+      "source": "https://www.tvmaze.com/episodes/3701050/hanaori-san-still-wants-to-fight-in-the-next-life-1x07-seven",
+      "image": "/assets/episodes/hanaori-san/s01e07.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "hanaori-san",
+      "showId": 92620,
+      "season": 1,
+      "episode": 8,
+      "name": "Training Day",
+      "source": "https://www.tvmaze.com/episodes/3701051/hanaori-san-still-wants-to-fight-in-the-next-life-1x08-training-day",
+      "image": "/assets/episodes/hanaori-san/s01e08.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "hanaori-san",
+      "showId": 92620,
+      "season": 1,
+      "episode": 9,
+      "name": "Scream",
+      "source": "https://www.tvmaze.com/episodes/3701052/hanaori-san-still-wants-to-fight-in-the-next-life-1x09-scream",
+      "image": "/assets/episodes/hanaori-san/s01e09.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "hanaori-san",
+      "showId": 92620,
+      "season": 1,
+      "episode": 10,
+      "name": "Triangle of Sadness",
+      "source": "https://www.tvmaze.com/episodes/3701053/hanaori-san-still-wants-to-fight-in-the-next-life-1x10-triangle-of-sadness",
+      "image": "/assets/episodes/hanaori-san/s01e10.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "hanaori-san",
+      "showId": 92620,
+      "season": 1,
+      "episode": 11,
+      "name": "Romeo and Juliet",
+      "source": "https://www.tvmaze.com/episodes/3701054/hanaori-san-still-wants-to-fight-in-the-next-life-1x11-romeo-and-juliet",
+      "image": "/assets/episodes/hanaori-san/s01e11.jpg",
+      "kind": "episode-still"
+    },
+    {
+      "itemId": "hanaori-san",
+      "showId": 92620,
+      "season": 1,
+      "episode": 12,
+      "name": "Love Actually",
+      "source": "https://www.tvmaze.com/episodes/3701055/hanaori-san-still-wants-to-fight-in-the-next-life-1x12-love-actually",
+      "image": "/assets/episodes/hanaori-san/s01e12.jpg",
+      "kind": "episode-still"
+    }
+  ],
+  "failed": []
+}

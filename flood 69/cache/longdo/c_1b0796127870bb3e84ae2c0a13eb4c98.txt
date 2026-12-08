@@ -1,0 +1,1 @@
+{"road":"ทางคู่ขนานถนนเทพรัตน","dir":"forward","speed":18,"source":"real-time","lon":100.720322,"lat":13.628395}

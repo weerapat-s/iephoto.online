@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Global Pulse 2026 | New Year Countdown</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --accent-cyan: #00f3ff;
+            --accent-pink: #ff0055;
+            --accent-purple: #bd00ff;
+            --glass-bg: rgba(10, 10, 15, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Rajdhani', sans-serif;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* --- Background Effects --- */
+        .bg-gradient-glow {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+            z-index: -2;
+        }
+
+        /* --- Glassmorphism Panels --- */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            border-radius: 24px;
+        }
+
+        /* --- Typography & Effects --- */
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+        
+        .text-glow-cyan { text-shadow: 0 0 15px rgba(0, 243, 255, 0.5); }
+        .text-glow-pink { text-shadow: 0 0 20px rgba(255, 0, 85, 0.6); }
+
+        .gradient-text {
+            background: linear-gradient(to right, #fff, #a5f3fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- 3D Container --- */
+        #canvas-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            opacity: 0.8; /* Slightly dim so text pops */
+        }
+
+        /* --- Layout --- */
+        #main-ui {
+            position: absolute;
+            z-index: 20;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Let clicks pass to 3D scene where empty */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .content-card {
+            pointer-events: auto;
+            width: 90%;
+            max-width: 700px;
+            padding: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            #main-ui {
+                justify-content: flex-end; /* Push to bottom on mobile */
+                padding-bottom: 2rem;
+            }
+            .content-card {
+                width: 95%;
+                padding: 1.5rem;
+                border-radius: 20px;
+                background: rgba(5, 5, 10, 0.8); /* Darker on mobile for readability */
+            }
+            .countdown-digit {
+                font-size: 3rem !important;
+            }
+            .countdown-label {
+                font-size: 0.65rem !important;
+            }
+        }
+
+        /* --- Decorative --- */
+        .scan-line {
+            width: 100%; height: 100%;
+            position: absolute;
+            z-index: 5;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 243, 255, 0.02) 51%);
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+
+        /* --- Celebration --- */
+        #celebration-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        #celebration-overlay.active { opacity: 1; pointer-events: all; }
+
+        #fireworks-canvas {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+        }
+
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient-glow"></div>
+    <div id="canvas-container"></div>
+    <div class="scan-line"></div>
+
+    <!-- UI Container -->
+    <div id="main-ui">
+        <!-- Top Info (Mobile: Top, Desktop: Inside Card) -->
+        <div class="absolute top-6 w-full flex justify-between px-6 pointer-events-auto md:hidden">
+            <div class="glass-panel px-3 py-1 text-xs font-bold text-cyan-300 tracking-wider">
+                <span class="inline-block w-2 h-2 bg-green-400 rounded-full mr-1 animate-pulse"></span> LIVE
+            </div>
+            <div id="mobile-utc" class="glass-panel px-3 py-1 text-xs font-mono text-gray-300">
+                00:00 UTC
+            </div>
+        </div>
+
+        <!-- Main Card -->
+        <div class="glass-panel content-card animate-float">
+            <!-- Desktop Header -->
+            <div class="hidden md:flex justify-between items-center mb-6 border-b border-white/10 pb-4">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 bg-cyan-400 rounded-full shadow-[0_0_10px_#00f3ff]"></span>
+                    <span class="text-sm font-bold tracking-[0.2em] text-cyan-200">GLOBAL TARGET SYSTEM</span>
+                </div>
+                <div id="desktop-utc" class="font-mono text-cyan-400/80 text-sm">00:00:00 UTC</div>
+            </div>
+
+            <!-- Target Location -->
+            <div class="text-center mb-6">
+                <div class="text-xs text-pink-400 font-bold tracking-widest uppercase mb-1">Incoming New Year</div>
+                <h1 id="city-name" class="text-4xl md:text-6xl font-black font-orbitron gradient-text mb-1 uppercase tracking-tight">LOADING...</h1>
+                <h2 id="country-name" class="text-sm md:text-lg text-gray-400 font-light tracking-[0.2em] uppercase">SATELLITE SYNCING</h2>
+            </div>
+
+            <!-- Countdown -->
+            <div class="flex justify-center items-center gap-2 md:gap-6 mb-8">
+                <div class="text-center w-20 md:w-28">
+                    <div id="d-hours" class="countdown-digit text-4xl md:text-6xl font-orbitron font-bold text-white leading-none">00</div>
+                    <div class="countdown-label text-[10px] md:text-xs text-cyan-400/70 mt-2 tracking-widest uppercase">Hours</div>
+                </div>
+                <div class="text-2xl md:text-4xl text-gray-600 font-light mb-4">:</div>
+                <div class="text-center w-20 md:w-28">
+                    <div id="d-minutes" class="countdown-digit text-4xl md:text-6xl font-orbitron font-bold text-white leading-none">00</div>
+                    <div class="countdown-label text-[10px] md:text-xs text-cyan-400/70 mt-2 tracking-widest uppercase">Minutes</div>
+                </div>
+                <div class="text-2xl md:text-4xl text-gray-600 font-light mb-4">:</div>
+                <div class="text-center w-20 md:w-28">
+                    <div id="d-seconds" class="countdown-digit text-4xl md:text-6xl font-orbitron font-bold text-cyan-300 text-glow-cyan leading-none">00</div>
+                    <div class="countdown-label text-[10px] md:text-xs text-cyan-400/70 mt-2 tracking-widest uppercase">Seconds</div>
+                </div>
+            </div>
+
+            <!-- Footer Stats -->
+            <div class="grid grid-cols-2 gap-4 border-t border-white/10 pt-4">
+                <div class="text-left">
+                    <div class="text-[10px] text-gray-500 uppercase tracking-wider">Coordinates</div>
+                    <div id="coordinates" class="font-mono text-xs md:text-sm text-pink-400/80">00.00°N, 00.00°E</div>
+                </div>
+                <div class="text-right">
+                    <div class="text-[10px] text-gray-500 uppercase tracking-wider">Status</div>
+                    <div class="font-orbitron text-xs md:text-sm text-cyan-400/80">TRACKING ACTIVE</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration Overlay -->
+    <div id="celebration-overlay">
+        <canvas id="fireworks-canvas"></canvas>
+        <div class="relative z-10 text-center p-6 w-full max-w-2xl">
+            <h1 class="text-7xl md:text-9xl font-orbitron font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-400 mb-2 drop-shadow-[0_0_25px_rgba(255,255,255,0.5)]">
+                2026
+            </h1>
+            <h2 class="text-2xl md:text-5xl font-bold text-cyan-400 mb-8 uppercase tracking-[0.2em] text-glow-cyan">
+                Happy New Year
+            </h2>
+            
+            <div class="glass-panel inline-block px-10 py-6 border-pink-500/30 transform hover:scale-105 transition-transform duration-500">
+                <span id="celebrating-city" class="text-2xl md:text-4xl font-orbitron text-white uppercase text-glow-pink">BANGKOK</span>
+            </div>
+            
+            <div class="mt-12 flex flex-col items-center gap-2">
+                <p class="text-gray-400 font-mono text-xs uppercase tracking-widest">Next Destination In</p>
+                <div class="text-3xl font-orbitron text-white w-16 h-16 rounded-full border border-white/20 flex items-center justify-center bg-white/5 backdrop-blur-md">
+                    <span id="switch-countdown">120</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. CONFIGURATION & DATA ---
+        const TARGET_YEAR = 2026;
+        
+        // Hoisted Variables (Fixed)
+        let targetLat = 0, targetLon = 0;
+        let currentLat = 0, currentLon = 0;
+
+        // Major Cities & Timezones
+        const timezones = [
+            { city: "Kiritimati", country: "Kiribati", offset: 14, lat: 1.87, lon: -157.36 },
+            { city: "Auckland", country: "New Zealand", offset: 13, lat: -36.84, lon: 174.76 },
+            { city: "Sydney", country: "Australia", offset: 11, lat: -33.86, lon: 151.20 },
+            { city: "Tokyo", country: "Japan", offset: 9, lat: 35.67, lon: 139.65 },
+            { city: "Beijing", country: "China", offset: 8, lat: 39.90, lon: 116.40 },
+            { city: "Bangkok", country: "Thailand", offset: 7, lat: 13.75, lon: 100.50 },
+            { city: "Dhaka", country: "Bangladesh", offset: 6, lat: 23.81, lon: 90.41 },
+            { city: "Dubai", country: "UAE", offset: 4, lat: 25.20, lon: 55.27 },
+            { city: "Moscow", country: "Russia", offset: 3, lat: 55.75, lon: 37.61 },
+            { city: "Paris", country: "France", offset: 1, lat: 48.85, lon: 2.35 },
+            { city: "London", country: "UK", offset: 0, lat: 51.50, lon: -0.12 },
+            { city: "Rio de Janeiro", country: "Brazil", offset: -3, lat: -22.90, lon: -43.17 },
+            { city: "New York", country: "USA", offset: -5, lat: 40.71, lon: -74.00 },
+            { city: "Chicago", country: "USA", offset: -6, lat: 41.87, lon: -87.62 },
+            { city: "Los Angeles", country: "USA", offset: -8, lat: 34.05, lon: -118.24 },
+            { city: "Honolulu", country: "USA", offset: -10, lat: 21.30, lon: -157.85 },
+            { city: "Alofi", country: "Niue", offset: -11, lat: -19.05, lon: -169.91 }
+        ];
+
+        // --- 2. LOGIC ENGINE ---
+        
+        const UI = {
+            city: document.getElementById('city-name'),
+            country: document.getElementById('country-name'),
+            h: document.getElementById('d-hours'),
+            m: document.getElementById('d-minutes'),
+            s: document.getElementById('d-seconds'),
+            utcDesk: document.getElementById('desktop-utc'),
+            utcMob: document.getElementById('mobile-utc'),
+            coords: document.getElementById('coordinates'),
+            celebration: document.getElementById('celebration-overlay'),
+            celebrationCity: document.getElementById('celebrating-city'),
+            switchTimer: document.getElementById('switch-countdown')
+        };
+
+        let isCelebrating = false;
+        
+        function updateLogic() {
+            const now = new Date();
+            const utcNow = now.getTime() + (now.getTimezoneOffset() * 60000);
+            
+            // Update UTC display
+            const utcString = new Date().toUTCString().split(' ')[4];
+            UI.utcDesk.textContent = utcString + " UTC";
+            UI.utcMob.textContent = utcString.substring(0, 5) + " UTC";
+
+            // 1. Determine target timezone
+            let bestCandidate = null;
+
+            for (let i = 0; i < timezones.length; i++) {
+                const tz = timezones[i];
+                const tzOffsetMs = tz.offset * 60 * 60 * 1000;
+                
+                // Target: Jan 1 00:00 of that zone converted to UTC
+                const targetMidnightUTC = Date.UTC(TARGET_YEAR, 0, 1, 0, 0, 0) - tzOffsetMs;
+                const celebrationEndUTC = targetMidnightUTC + (2 * 60 * 1000); // +2 Minutes
+
+                if (utcNow < celebrationEndUTC) {
+                    bestCandidate = { ...tz, midnightUTC: targetMidnightUTC, endUTC: celebrationEndUTC };
+                    break; 
+                }
+            }
+
+            if (!bestCandidate) {
+                UI.city.textContent = "CELEBRATION";
+                UI.country.textContent = "COMPLETE";
+                UI.h.textContent = "00"; UI.m.textContent = "00"; UI.s.textContent = "00";
+                return;
+            }
+
+            // Update UI
+            UI.city.textContent = bestCandidate.city;
+            UI.country.textContent = bestCandidate.country;
+            UI.coords.textContent = `${Math.abs(bestCandidate.lat).toFixed(2)}°${bestCandidate.lat>=0?'N':'S'}, ${Math.abs(bestCandidate.lon).toFixed(2)}°${bestCandidate.lon>=0?'E':'W'}`;
+            
+            // Update 3D Target
+            if (targetLon !== bestCandidate.lon) {
+                targetLat = bestCandidate.lat;
+                targetLon = bestCandidate.lon;
+            }
+
+            const diff = bestCandidate.midnightUTC - utcNow;
+
+            if (diff <= 0) {
+                // Celebration Mode
+                if (!isCelebrating) startCelebration(bestCandidate.city);
+                
+                const remainingCelebration = Math.ceil((bestCandidate.endUTC - utcNow) / 1000);
+                UI.switchTimer.textContent = remainingCelebration > 0 ? remainingCelebration : 0;
+            } else {
+                // Countdown Mode
+                if (isCelebrating) stopCelebration();
+                
+                const hours = Math.floor(diff / (1000 * 60 * 60));
+                const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+                UI.h.textContent = hours.toString().padStart(2, '0');
+                UI.m.textContent = mins.toString().padStart(2, '0');
+                UI.s.textContent = secs.toString().padStart(2, '0');
+            }
+        }
+
+        function startCelebration(city) {
+            isCelebrating = true;
+            UI.celebration.classList.add('active');
+            UI.celebrationCity.textContent = city;
+            launchFireworks();
+        }
+
+        function stopCelebration() {
+            isCelebrating = false;
+            UI.celebration.classList.remove('active');
+            stopFireworks();
+        }
+
+        setInterval(updateLogic, 1000);
+        updateLogic();
+
+        // --- 3. THREE.JS 3D GLOBE ---
+        
+        let scene, camera, renderer, globe, stars;
+
+        function initThree() {
+            const container = document.getElementById('canvas-container');
+            
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x050505, 0.002);
+
+            camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+            
+            // Adjust camera z based on screen width
+            camera.position.z = window.innerWidth < 768 ? 22 : 18;
+            camera.position.y = window.innerWidth < 768 ? 6 : 4; // Shift up slightly on mobile
+
+            renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            // Create Globe
+            const geometry = new THREE.IcosahedronGeometry(5, 5); 
+            
+            // Darker, sleeker material
+            const materialSolid = new THREE.MeshPhongMaterial({ 
+                color: 0x0a0a0a,
+                emissive: 0x001133,
+                emissiveIntensity: 0.2,
+                shininess: 50,
+                flatShading: false
+            });
+            const globeCore = new THREE.Mesh(geometry, materialSolid);
+            
+            // Wireframe
+            const materialWire = new THREE.MeshBasicMaterial({ 
+                color: 0x00f3ff, 
+                wireframe: true,
+                transparent: true,
+                opacity: 0.15
+            });
+            const globeWire = new THREE.Mesh(geometry, materialWire);
+            
+            globe = new THREE.Group();
+            globe.add(globeCore);
+            globe.add(globeWire);
+
+            // Add Atmosphere Halo
+            const haloGeo = new THREE.SphereGeometry(5.2, 32, 32);
+            const haloMat = new THREE.MeshBasicMaterial({
+                color: 0x0044ff,
+                transparent: true,
+                opacity: 0.1,
+                side: THREE.BackSide
+            });
+            const halo = new THREE.Mesh(haloGeo, haloMat);
+            globe.add(halo);
+
+            // Orbital Rings
+            const ringGeo = new THREE.TorusGeometry(7.5, 0.02, 16, 100);
+            const ringMat = new THREE.MeshBasicMaterial({ color: 0xff0055, transparent: true, opacity: 0.4 });
+            const ring = new THREE.Mesh(ringGeo, ringMat);
+            ring.rotation.x = Math.PI / 2;
+            ring.rotation.y = Math.PI / 8;
+            globe.add(ring);
+
+            const ringGeo2 = new THREE.TorusGeometry(9, 0.01, 16, 100);
+            const ringMat2 = new THREE.MeshBasicMaterial({ color: 0x00f3ff, transparent: true, opacity: 0.3 });
+            const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
+            ring2.rotation.x = Math.PI / 1.8;
+            globe.add(ring2);
+
+            scene.add(globe);
+
+            // Stars
+            const starGeo = new THREE.BufferGeometry();
+            const starCount = 1500;
+            const posArray = new Float32Array(starCount * 3);
+            for(let i=0; i < starCount * 3; i++) posArray[i] = (Math.random() - 0.5) * 150;
+            starGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            const starMat = new THREE.PointsMaterial({ size: 0.1, color: 0xffffff, transparent: true, opacity: 0.6 });
+            stars = new THREE.Points(starGeo, starMat);
+            scene.add(stars);
+
+            // Lights
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+            scene.add(ambientLight);
+            
+            const sunLight = new THREE.DirectionalLight(0xffffff, 1);
+            sunLight.position.set(10, 10, 10);
+            scene.add(sunLight);
+            
+            const backLight = new THREE.SpotLight(0xff0055, 2);
+            backLight.position.set(-10, 0, -5);
+            backLight.lookAt(0,0,0);
+            scene.add(backLight);
+
+            animate();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Rotate Globe to Target
+            const targetRotY = -targetLon * (Math.PI / 180) - (Math.PI / 2); 
+            const targetRotX = targetLat * (Math.PI / 180);
+
+            globe.rotation.y += (targetRotY - globe.rotation.y) * 0.05;
+            globe.rotation.x += (targetRotX - globe.rotation.x) * 0.05;
+
+            // Idle Animations
+            stars.rotation.y += 0.0003;
+            globe.children[2].rotation.z -= 0.002; // Ring 1
+            globe.children[3].rotation.z += 0.001; // Ring 2
+
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            
+            // Adjust camera on resize
+            camera.position.z = window.innerWidth < 768 ? 22 : 18;
+            camera.position.y = window.innerWidth < 768 ? 6 : 4;
+
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        initThree();
+
+        // --- 4. FIREWORKS (Same logic, slightly better colors) ---
+        const fwCanvas = document.getElementById('fireworks-canvas');
+        const fwCtx = fwCanvas.getContext('2d');
+        let fwParticles = [];
+        let fwRunning = false;
+        let fwAnimationId;
+
+        function resizeFwCanvas() {
+            fwCanvas.width = window.innerWidth;
+            fwCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeFwCanvas);
+        resizeFwCanvas();
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6 + 2;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.02 + 0.01;
+                this.gravity = 0.08;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += this.gravity;
+                this.vx *= 0.98; // Air resistance
+                this.vy *= 0.98;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                fwCtx.save();
+                fwCtx.globalAlpha = this.alpha;
+                fwCtx.fillStyle = this.color;
+                fwCtx.shadowBlur = 10;
+                fwCtx.shadowColor = this.color;
+                fwCtx.beginPath();
+                fwCtx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+                fwCtx.fill();
+                fwCtx.restore();
+            }
+        }
+
+        function launchFireworks() {
+            if(fwRunning) return;
+            fwRunning = true;
+            loopFireworks();
+        }
+
+        function stopFireworks() {
+            fwRunning = false;
+            cancelAnimationFrame(fwAnimationId);
+            fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+            fwParticles = [];
+        }
+
+        function createExplosion() {
+            const x = Math.random() * fwCanvas.width;
+            const y = Math.random() * (fwCanvas.height * 0.6); // Higher up
+            const colors = ['#00f3ff', '#ff0055', '#bd00ff', '#ffffff'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            for (let i = 0; i < 80; i++) { // More particles
+                fwParticles.push(new Particle(x, y, color));
+            }
+        }
+
+        function loopFireworks() {
+            if(!fwRunning) return;
+            
+            fwCtx.globalCompositeOperation = 'destination-out';
+            fwCtx.fillStyle = 'rgba(0, 0, 0, 0.2)'; // Slower trail fade
+            fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+            fwCtx.globalCompositeOperation = 'lighter';
+
+            if (Math.random() < 0.08) createExplosion();
+
+            for (let i = fwParticles.length - 1; i >= 0; i--) {
+                const p = fwParticles[i];
+                p.update();
+                p.draw();
+                if (p.alpha <= 0) fwParticles.splice(i, 1);
+            }
+
+            fwAnimationId = requestAnimationFrame(loopFireworks);
+        }
+
+    </script>
+</body>
+</html>

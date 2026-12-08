@@ -1,0 +1,1 @@
+{"meta":{"hasmore":false,"start":0,"end":-1,"keyword":"ประตูระบายน้ำคลองหลวงแพ่ง","lon":101.471,"lat":13.593},"data":[]}

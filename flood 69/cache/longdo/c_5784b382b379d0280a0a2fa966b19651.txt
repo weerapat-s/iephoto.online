@@ -1,0 +1,1 @@
+{"meta":{"hasmore":false,"start":0,"end":-1,"keyword":"กทม.-เชียงใหม่","lon":100.518,"lat":13.762},"data":[]}

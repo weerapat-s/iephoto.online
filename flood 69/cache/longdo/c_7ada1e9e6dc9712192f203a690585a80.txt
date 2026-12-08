@@ -1,0 +1,1 @@
+{"meta":{"hasmore":false,"start":0,"end":-1,"keyword":"สถานีวิจัยดาราศาสตร์","lon":98.789,"lat":18.938},"data":[]}

@@ -1,0 +1,1 @@
+{"road":"ถนนส่วนบุคคล","dir":"forward","speed":6,"source":"predicted","lon":100.604889,"lat":13.768796}

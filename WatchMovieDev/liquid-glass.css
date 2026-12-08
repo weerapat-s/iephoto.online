@@ -1,0 +1,418 @@
+/* WatchMovie / Liquid Glass. A single presentation layer over the existing UI. */
+:root {
+    color-scheme: dark;
+    --primary: #fb536b; --primary-light: #ff8292; --primary-dark: #db3451;
+    --accent: #f6a7ac; --accent-light: #ffd0d2;
+    --bg-deep: #080b13; --bg-surface: #111621;
+    --text-primary: #f4f5fa; --text-secondary: #b5bccb; --text-muted: #919aaa;
+    --glass-border: rgba(231, 239, 255, .16);
+    --liquid-bg: rgba(23, 31, 46, .6);
+    --glass-rim: inset 0 1px 0 rgba(255,255,255,.27), inset 0 -1px 0 rgba(255,255,255,.04);
+    --glass-surface: linear-gradient(125deg, rgba(255,255,255,.09), rgba(255,255,255,.025) 45%, rgba(171,192,255,.045)), rgba(18,24,37,.64);
+}
+body { background: var(--bg-deep); font-family: 'Inter', 'Noto Sans Thai', sans-serif; }
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 88% 8%, #25304c55, transparent 44%), radial-gradient(ellipse at 8% 60%, #56283233, transparent 48%); }
+.noir-ambient-system { opacity: .12; }
+.noir-stars-1, .noir-stars-2, .noir-grid-overlay, .noir-ambient-orb { display: none; }
+[hidden] { display: none !important; }
+button, a, input, [tabindex] { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #bed7ff !important; outline-offset: 4px; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+.navbar-wrapper { padding: 20px 32px 0; }
+#navbar { max-width: 1500px; height: 68px; padding: 0 22px; border-radius: 24px; background: var(--glass-surface); border: 1px solid var(--glass-border); box-shadow: var(--glass-rim), 0 12px 40px #0005; backdrop-filter: blur(30px) saturate(155%); -webkit-backdrop-filter: blur(30px) saturate(155%); }
+#navbar.scrolled { background: linear-gradient(120deg,#ffffff0a,#ffffff03),#131a27e8; transform: none; }
+#navbar .nav-inner { gap: 20px; }
+#navbar .nav-logo { order: 0; flex-shrink: 0; }
+#navbar .nav-links { order: 1; flex: 1; justify-content: center; gap: 4px; overflow: visible; }
+#navbar .search-box { order: 2; width: 190px; min-width: 0; max-width: 230px; flex: 0 1 210px; background: #ffffff06; box-shadow: inset 0 1px 2px #ffffff0a; border-color: #ffffff14; }
+#navbar .nav-profile-dropdown { order: 4; margin: 0; }
+#navbar .nav-right { order: 3; margin: 0; gap: 8px; }
+.netflix-brand-n { width: 34px; height: 36px; display: grid; place-items: center; background: linear-gradient(145deg,#ff718a,#cf2946); border-radius: 11px; font-size: 22px; color: white; text-shadow: none; box-shadow: inset 0 1px 0 #ffffff66,0 4px 18px #ee446b22; }
+.brand-text { font-size: 17px; letter-spacing: -.6px; }
+#navbar .nav-link { color: #b5bdcc; padding: 9px 13px; font-size: 13px; white-space: nowrap; box-shadow: none; }
+#navbar .nav-link.active { background: #ffffff12; border: 1px solid #ffffff20; color: #fff; box-shadow: var(--glass-rim); }
+#navbar .nav-link:hover { color: white; background: #ffffff0d; }
+#nav-analytics, #nav-monitoring, #navMyNetflixBtn, #btnNavGoogleLogin, #btnNotifications { display: none !important; }
+.netflix-avatar-pill { padding: 0; border: 0; background: none; box-shadow: none; gap: 7px; }
+.netflix-avatar-pill .profile-badge-name { display: none; }
+.netflix-smiley-avatar { width: 35px; height: 35px; border-radius: 12px; background: linear-gradient(135deg,#687aa1,#3a4664); box-shadow: inset 0 1px 0 #ffffff44; }
+#navbar .nav-profile-dropdown .profile-menu-panel { left: auto; right: 0; top: 52px; }
+.glass-dropdown, .glass-card, .glass-controls, .glass-footer, .netflix-episodes-popup { background: var(--glass-surface); border-color: var(--glass-border); box-shadow: var(--glass-rim),0 20px 70px #0005; backdrop-filter: blur(28px) saturate(145%); -webkit-backdrop-filter: blur(28px) saturate(145%); }
+#section-home { padding: 114px 32px 0; max-width: 1600px; margin: auto; }
+#heroBanner { min-height: 550px; height: min(66vw,650px); max-height: 72vh; padding: 55px 0 65px; border-radius: 32px; border: 1px solid #ffffff1f; box-shadow: var(--glass-rim), 0 24px 90px #0006; background: #121923; }
+#heroBg { background-position: center 35%; transform: scale(1.01); }
+#heroBanner .hero-overlay { background: linear-gradient(90deg,rgba(8,13,22,.94) 0%,rgba(8,13,22,.82) 26%,rgba(8,13,22,.32) 59%,rgba(8,13,22,.03) 100%),linear-gradient(0deg,rgba(8,13,22,.88),transparent 55%); }
+#heroBanner .hero-vignette { background: linear-gradient(180deg,#080d1626,transparent 45%,#080d1626); }
+#heroBanner .hero-content { margin: 0 4.5%; max-width: 570px; animation: none; }
+.hero-brand-series { gap: 10px; margin-bottom: 24px; }
+.netflix-n-badge { color: #ff8796; font-size: 17px; text-shadow: none; }
+.hero-series-label { color: #d6dce9; font-size: 10px; letter-spacing: 3.5px; font-weight: 600; }
+#heroTitle { font-family: 'Noto Sans Thai','Inter',sans-serif !important; font-size: clamp(32px,4.3vw,60px); line-height: 1.17; letter-spacing: -1.8px; font-weight: 700; text-shadow: 0 3px 28px #0003; margin-bottom: 21px; }
+#heroMetaRow { gap: 11px; margin-bottom: 21px; }
+.hero-match-pill { color: #c3dcc6; font-size: 13px; }
+.hero-maturity-badge, .hero-quality-badge { border-color: #ffffff36; color: #d9dfeb; background: #ffffff08; padding: 2px 6px; font-size: 10px; }
+.hero-seasons-badge, .hero-thai-dub-badge { font-size: 12px; color: #c6cdd8; background: transparent; border: none; padding: 0; }
+#heroDesc { max-width: 470px; color: #b8c1d0; font-size: 14px; line-height: 1.95; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 30px; }
+.hero-actions { gap: 10px; flex-wrap: wrap; }
+.hero-actions .btn { min-height: 48px; padding: 12px 21px; font-size: 13px; border-radius: 15px; font-weight: 600; transition: transform .2s, background .2s; }
+#heroPlay { background: #f4f5f9; color: #0e1522; border: 1px solid #fff9; box-shadow: 0 4px 20px #0002; }
+#heroPlay:hover { background: #fff; transform: translateY(-2px); }
+#heroInfo { background: linear-gradient(125deg,#ffffff1f,#ffffff0a); color: #eff2fa; border: 1px solid #ffffff30; box-shadow: var(--glass-rim); backdrop-filter: blur(20px); }
+#heroMyListBtn { width: 48px; padding: 0; background: #ffffff0c; border: 1px solid #ffffff30; box-shadow: var(--glass-rim); color: #fff; border-radius: 50%; }
+#heroResumeBtn { min-height: 48px; padding: 10px 18px; border-radius: 15px; background: #fa657e22; border: 1px solid #fa657e55; box-shadow: none; animation: none; }
+#heroResumeBtn::before, #heroResumeBtn::after { display: none; }
+.hero-indicators { bottom: 24px; left: auto; right: 35px; transform: none; gap: 7px; }
+.hero-dot { width: 6px; height: 6px; background: #ffffff4d; border: 0; }
+.hero-dot.active { width: 24px; background: #e9edf7; box-shadow: none; }
+#homeRows { margin-top: 35px; padding: 0; }
+.content-row { margin-bottom: 36px; }
+.row-header { padding: 0 0 18px; }
+.row-header-wrap { justify-content: space-between; width: 100%; gap: 12px; }
+.section-title-wrap { gap: 0; border: none; }
+.section-title-wrap > svg { display: none; }
+.row-title { font-size: 20px; font-weight: 600; letter-spacing: -.4px; border: none; padding: 0; }
+.row-title::before, .row-title::after { display: none; }
+.row-subtitle-tag { color: #7f8b9f; font-size: 11px; background: none; border: 0; padding: 0; font-weight: 400; }
+.row-scroll { gap: 17px; padding: 3px 0 12px; scroll-snap-type: x proximity; scrollbar-width: none; }
+.row-scroll::-webkit-scrollbar { display: none; }
+.content-card { flex-shrink: 0; width: 180px; cursor: pointer; scroll-snap-align: start; border: none; background: none; }
+.content-card .card-poster { border-radius: 18px; border: 1px solid #ffffff19; box-shadow: inset 0 1px 0 #ffffff20, 0 10px 28px #0004; overflow: hidden; }
+.content-card:hover { transform: translateY(-4px); }
+.content-card:hover .card-poster { border-color: #ffffff55; box-shadow: 0 14px 35px #0006; }
+.card-info { padding: 12px 2px 0; }
+.card-title { font-family: 'Noto Sans Thai',sans-serif !important; font-size: 13px; font-weight: 500; color: #dce2ef; }
+.card-sub { font-size: 11px; color: #7c889c; margin-top: 4px; }
+.card-badge { font-size: 9px; padding: 4px 8px; top: 10px; left: 10px; background: #101621b3; color: #e4e9f3; border-color: #ffffff30; box-shadow: var(--glass-rim); }
+.badge-match { background: #0c1426b3; color: #d0e1dc; font-size: 10px; }
+.row-nav-btn { width: 33px; height: 46px; top: 40%; border: 1px solid #ffffff20; border-radius: 12px; background: #182333a6; backdrop-filter: blur(16px); box-shadow: var(--glass-rim); }
+.row-nav-btn.prev { left: -12px; } .row-nav-btn.next { right: -12px; }
+.content-card.netflix-top10-card { width: 208px; }
+.netflix-top10-card .card-poster { width: 145px; }
+.top10-rank-num { color: #080b13; -webkit-text-stroke: 1.5px #64748b; font-size: 100px; margin-right: -20px; text-shadow: none; font-family: 'Inter',sans-serif; letter-spacing: -8px; }
+.netflix-top10-card:hover .top10-rank-num { color: #080b13; -webkit-text-stroke: 1.5px #d7e4fa; text-shadow: none; }
+.landscape-card, .frequent-card { width: 310px; }
+.landscape-time-left { color: #8f9bb0; font-size: 11px; }
+.card-progress-fill { background: #f67b8d; box-shadow: none; }
+.glass-footer { background: transparent; border: 0; border-top: 1px solid #ffffff0c; box-shadow: none; margin: 35px 32px 0; }
+.footer-inner { padding: 35px 0; } .footer-logo { font-size: 20px; } .footer-text, .footer-sub { color: #69758c; font-size: 11px; }
+.section-header { padding-top: 115px; }
+.detail-section { padding-top: 96px; }
+.detail-hero { height: 260px; }
+.detail-info { max-width: 1100px; margin: 25px auto; padding: 24px; border: 1px solid #ffffff14; border-radius: 24px; background: var(--glass-surface); box-shadow: var(--glass-rim); }
+.detail-title { font-family: 'Noto Sans Thai',sans-serif; line-height: 1.4; }
+.btn-glass, .netflix-pill-btn, .netflix-icon-btn, .netflix-ctrl-btn, .netflix-back-btn { background: #ffffff0d; border-color: #ffffff24; box-shadow: var(--glass-rim); border-radius: 12px; }
+.btn-primary { background: linear-gradient(130deg,#fc6c81,#d9405f); box-shadow: inset 0 1px 0 #ffffff40; }
+#nativeVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; z-index: 3; }
+.player-loading { position: absolute; inset: 0; z-index: 15; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px; pointer-events: none; background: #0009; color: #c9d3e4; font-size: 13px; }
+.player-spinner { width: 38px; height: 38px; border: 2px solid #ffffff1a; border-top-color: #e9efff; border-radius: 50%; animation: glass-spin .8s linear infinite; }
+@keyframes glass-spin { to { transform: rotate(360deg); } }
+#playerContainer .netflix-top-bar { top: 16px; left: 16px; right: 16px; padding: 12px 16px; border-radius: 19px; border: 1px solid #ffffff1f; background: linear-gradient(120deg,#ffffff10,#ffffff04),#1119279c; backdrop-filter: blur(24px); box-shadow: var(--glass-rim); gap: 12px; }
+#playerContainer .netflix-top-left { min-width: 0; }
+#playerContainer .netflix-title-group { min-width: 0; }
+#playerContainer .netflix-show-title { font-size: 14px; }
+#playerContainer .netflix-ep-title { font-size: 11px; color: #9daec6; }
+#playerContainer .netflix-top-right { gap: 7px; }
+#playerContainer .cinema-server-pills { gap: 5px; }
+#playerContainer .cinema-server-pill { font-size: 10px; padding: 7px 9px; background: #ffffff07; border-color: #ffffff22; box-shadow: none; }
+#playerContainer .cinema-server-pill.active { background: #f56b8326; border-color: #f56b8360; color: #ffb7c3; }
+#playerContainer .netflix-watching-overlay { display: none; }
+#playerContainer .netflix-bottom-bar { left: 16px; right: 16px; bottom: 16px; padding: 13px 17px; border-radius: 21px; border: 1px solid #ffffff1f; background: linear-gradient(125deg,#ffffff0e,#ffffff03),#101726ad; box-shadow: var(--glass-rim); backdrop-filter: blur(26px) saturate(130%); }
+.netflix-controls-row { gap: 10px; }
+.netflix-ctrl-group-right { gap: 7px; }
+.netflix-ctrl-group-center { display: none; }
+.netflix-ctrl-btn { min-width: 36px; min-height: 36px; padding: 8px; color: #e9eef9; }
+.netflix-pill-btn { font-size: 11px; padding: 9px 11px; }
+.netflix-timeline-played { background: linear-gradient(90deg,#ffa9b8,#ef6680); box-shadow: none; }
+.netflix-timeline-scrubber { background: #f8d5dd; box-shadow: 0 0 0 3px #f8d5dd1c; }
+.netflix-time-display { font-size: 11px; color: #c1cee0; }
+.netflix-volume-slider { width: 70px; accent-color: #f3869c; }
+.netflix-floating-skips { right: 30px; bottom: 140px; }
+#btnSkipIntro { display: none; }
+.netflix-skip-btn { font-size: 11px; padding: 9px 13px; border-radius: 12px; background: #162032b0; border-color: #ffffff30; box-shadow: var(--glass-rim); backdrop-filter: blur(20px); }
+#playerContainer .player-troubleshoot-banner { top: 110px; bottom: auto; left: 24px; right: 24px; z-index: 40; border-color: #efa2b544; border-radius: 18px; background: #201823f2; box-shadow: var(--glass-rim); flex-wrap: wrap; }
+#playerContainer[data-playback-status="error"] .player-troubleshoot-banner { opacity: 1 !important; visibility: visible !important; transform: none !important; pointer-events: auto !important; }
+.player-external .netflix-ctrl-group-left, .player-external #btnSpeed, .player-external .netflix-timeline-wrapper { display: none; }
+.netflix-episodes-popup { border-radius: 26px; background: linear-gradient(125deg,#ffffff0b,#ffffff02),#131b2aeb; }
+.drawer-header { border-bottom-color: #ffffff12; background: none; }
+.drawer-brand-n { color: #ffa4b5; text-shadow: none; }
+.drawer-ep-card { border-color: #ffffff12; border-radius: 16px; background: #ffffff04; }
+.drawer-ep-card.active { background: #ff789c12; border-color: #f685a24d; }
+.season-tab.active, .filter-pill.active { background: #ffffff17; border-color: #ffffff32; color: #f5f7fb; box-shadow: var(--glass-rim); }
+@media (min-width: 1450px) { .content-card { width: 200px; } #heroBanner .hero-content { max-width: 600px; } }
+@media (max-width: 1100px) {
+    #navbar .nav-inner { gap: 12px; } #navbar .search-box { flex-basis: 170px; } #navbar .nav-link { padding: 8px 9px; font-size: 12px; }
+    #playerContainer .cinema-server-pills { display: none; }
+    #btnToggleAmbient { display: none; }
+}
+@media (max-width: 800px) {
+    .navbar-wrapper { padding: 12px 16px 0; } #navbar { height: 60px; padding: 0 15px; border-radius: 20px; }
+    #navbar .brand-text { font-size: 14px; } #navbar .nav-links { display: none; } #navbar .search-box { margin-left: auto; max-width: 220px; flex: 1; }
+    #navbar .nav-toggle { display: flex; } #navbar .nav-right { order: 5; } #btnSurpriseMe { display: none; }
+    #navbar .nav-links.mobile-open { display: flex; position: absolute; top: 70px; left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 12px; border: 1px solid #ffffff24; border-radius: 20px; background: #192131f5; backdrop-filter: blur(30px); box-shadow: var(--glass-rim),0 20px 50px #0008; }
+    #section-home { padding: 88px 16px 0; }
+    #heroBanner { min-height: 510px; height: 65vh; max-height: 620px; border-radius: 25px; padding: 45px 0; align-items: flex-end; }
+    #heroBanner .hero-content { max-width: 88%; margin: 0 6%; }
+    #heroBanner .hero-overlay { background: linear-gradient(0deg,#080d16f5 0%,#080d16da 26%,#080d1655 65%,#080d161a); }
+    #heroBg { background-position: 60% top; }
+    #heroTitle { max-width: 530px; font-size: clamp(30px,5.7vw,42px); letter-spacing: -.8px; }
+    .hero-brand-series { margin-bottom: 15px; } #heroDesc { font-size: 12px; line-height: 1.8; -webkit-line-clamp: 2; margin-bottom: 20px; }
+    .hero-indicators { right: 25px; bottom: 20px; } #heroMetaRow { gap: 9px; margin-bottom: 14px; }
+    .hero-actions .btn { min-height: 43px; padding: 10px 15px; font-size: 12px; } #heroMyListBtn { width: 43px; padding: 0; }
+    .row-title { font-size: 17px; } .row-subtitle-tag { display: none; } .content-card { width: 148px; }
+    .row-scroll { gap: 12px; } .content-card.netflix-top10-card { width: 174px; } .netflix-top10-card .card-poster { width: 123px; } .top10-rank-num { font-size: 86px; }
+    .landscape-card, .frequent-card { width: 260px; } .content-row { margin-bottom: 25px; } .row-header { padding-bottom: 13px; }
+    .detail-info { margin: 18px 16px; padding: 18px; } .detail-poster { width: 90px; border-radius: 12px; }
+    .detail-meta-row { gap: 15px; } .detail-title { font-size: 23px; } .detail-synopsis { font-size: 12px; }
+    #playerContainer .netflix-top-bar { left: 8px; right: 8px; top: 8px; padding: 8px; gap: 6px; border-radius: 14px; }
+    #playerContainer .netflix-ep-title { display: none; } #playerContainer .netflix-top-right { gap: 4px; }
+    #btnTopAmbientToggle, #btnPopoutPlayer, #btnToggleFullscreen { display: none; } #btnCinemaBack span { display: none; }
+    #playerContainer .netflix-bottom-bar { left: 8px; right: 8px; bottom: 8px; padding: 6px 10px 10px; border-radius: 16px; }
+    .netflix-controls-row { gap: 5px; flex-wrap: nowrap; } .netflix-ctrl-group-left,.netflix-ctrl-group-right { gap: 4px; }
+    .netflix-ctrl-btn { min-width: 32px; min-height: 34px; padding: 6px; } .netflix-pill-btn { padding: 7px; font-size: 10px; }
+    .netflix-volume-slider, #toggleMarathon span, #toggleMarathon strong, #btnToggleEpisodesDrawer span { display: none; }
+    .netflix-timeline-wrapper { margin-bottom: 3px; gap: 7px; padding: 8px 0; } .netflix-floating-skips { display: none; }
+    #playerContainer .player-troubleshoot-banner { top: 75px; left: 14px; right: 14px; padding: 12px; }
+    .troubleshoot-text { font-size: 12px; } .troubleshoot-actions { flex-wrap: wrap; }
+    .netflix-episodes-popup { width: calc(100vw - 24px) !important; max-height: 85dvh; border-radius: 20px; }
+    .drawer-header { padding: 16px; flex-wrap: wrap; gap: 12px; } .drawer-title { font-size: 16px; }
+}
+@media (max-width: 480px) {
+    #navbar .nav-inner { gap: 9px; } #navbar .brand-text { display: none; } #navbar .search-box { height: 34px; } #navbar .nav-profile-dropdown { display: flex; }
+    #navbar .netflix-smiley-avatar { width: 30px; height: 30px; } .netflix-avatar-pill .chevron-svg { display: none; }
+    #heroBanner { min-height: 515px; max-height: 70vh; } #heroTitle { font-size: 34px; line-height: 1.25; }
+    #heroResumeBtn { display: none; } #heroDesc { -webkit-line-clamp: 3; } .hero-quality-badge { display: none; }
+    .hero-series-label { font-size: 9px; letter-spacing: 2.5px; } #homeRows { margin-top: 27px; }
+    #playerContainer .netflix-show-title { font-size: 12px; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #btnTopEpisodes { display: none; } #playerContainer .netflix-icon-btn { width: 30px; height: 30px; padding: 6px; }
+    .netflix-ctrl-btn { min-width: 28px; padding: 5px; } .netflix-ctrl-btn svg { width: 15px; height: 15px; } #nextEp { display: none; }
+    #btnSpeed { font-size: 10px; } .netflix-back-btn { padding: 7px; }
+    .netflix-time-display { min-width: 32px; font-size: 10px; } .detail-meta-row { align-items: flex-start; }
+    .detail-poster { display: none; } .detail-title { font-size: 21px; } .glass-footer { margin: 20px 16px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+@supports not (backdrop-filter: blur(1px)) {
+    #navbar, .glass-dropdown, .netflix-episodes-popup, #playerContainer .netflix-bottom-bar { background: #161e2ff5; }
+}
+
+#heroInfo { background: linear-gradient(125deg,#ffffff20,#ffffff08) !important; border: 1px solid #ffffff30 !important; box-shadow: var(--glass-rim) !important; }
+.drawer-close-btn { background: #ffffff0d; border: 1px solid #ffffff26; box-shadow: var(--glass-rim); border-radius: 12px; color: #dfe7f7; }
+.drawer-season-tab.active { background: #ffffff19; color: #f2f5fa; border-color: #ffffff36; box-shadow: var(--glass-rim); }
+.drawer-playing-badge { background: #d1667a; box-shadow: none; }
+.drawer-ep-card.active { box-shadow: 0 0 0 1px #e9bec94d; }
+
+@media (max-width: 1100px) { #cinemaServerPills { display: none !important; } }
+@media (max-width: 800px) {
+    #toggleMarathon { display: inline-flex; }
+    #playerContainer .netflix-ctrl-btn { width: auto; }
+    .hero-content { left: auto; right: auto; bottom: auto; }
+}
+body.netflix-cinema-active .player-area, body.netflix-cinema-active .glass-player { height: 100dvh !important; }
+
+/* Cinematic layout: full-bleed artwork and quiet chrome, with glass on controls. */
+:root { --bg-deep: #101010; --primary: #e50914; --primary-light: #f53e48; --accent: #ef8f98; }
+body { background: #101010; }
+body::before, .noir-ambient-system { display: none; }
+.navbar-wrapper { padding: 0; }
+#navbar { height: 76px; max-width: none; padding: 0 4%; border: 0; border-radius: 0; background: linear-gradient(180deg,#070707e6,#07070799,#07070700); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+#navbar::before { display: none; }
+#navbar.scrolled { background: #111111ec; box-shadow: none; backdrop-filter: blur(20px); }
+#navbar .nav-inner { gap: 28px; }
+#navbar .nav-links { justify-content: flex-start; gap: 14px; }
+#navbar .nav-link { padding: 8px 0; border: 0; border-radius: 0; font-weight: 400; color: #bababa; background: none; }
+#navbar .nav-link.active { background: none; border: none; box-shadow: none; color: white; font-weight: 600; }
+#navbar .nav-link:hover { background: none; color: #fff; }
+#navbar .search-box, #navbar .search-box:focus-within {
+    border-radius: 6px !important; height: 36px; background: #10101099; border: 1px solid #ffffff50; box-shadow: none; padding: 0 11px; flex-basis: 205px; min-width: 100px;
+}
+#navbar .search-box::before, #navbar .search-box::after { display: none; }
+#navbar .search-box input { width: 100%; min-width: 0; border-radius: 0; height: 100%; font-size: 12px; }
+.netflix-brand-n { color: #e50914; background: none; box-shadow: none; border-radius: 0; font-size: 29px; width: 26px; }
+.netflix-smiley-avatar { border-radius: 5px; }
+#section-home { padding: 0; max-width: none; }
+#heroBanner { border: 0; border-radius: 0; box-shadow: none; min-height: 630px; height: 83vh; max-height: 920px; padding: 145px 0 130px; align-items: center; }
+#heroBg { background-position: center 25%; }
+#heroBanner .hero-overlay { background: linear-gradient(90deg,#101010dc 0%,#101010a8 28%,#10101013 64%),linear-gradient(0deg,#101010 0%,#10101088 12%,transparent 45%); }
+#heroBanner .hero-vignette { background: none; }
+#heroBanner .hero-content { margin-left: 4%; max-width: 530px; }
+#heroTitle { font-size: clamp(38px,4.6vw,68px); font-weight: 800; letter-spacing: -1.8px; line-height: 1.19; }
+.hero-brand-series { margin-bottom: 20px; }
+.hero-series-label { letter-spacing: 3px; font-size: 10px; }
+#heroDesc { color: #e0e0e0; font-size: 15px; line-height: 1.8; }
+.hero-actions .btn { border-radius: 5px; min-height: 46px; font-size: 14px; padding: 11px 24px; }
+#heroInfo { background: #ffffff20 !important; border: 1px solid #ffffff26 !important; box-shadow: inset 0 1px 0 #ffffff15 !important; }
+#heroMyListBtn { width: 46px; border-radius: 50%; padding: 0; }
+#heroResumeBtn { border-radius: 5px; padding: 11px 20px; background: #e5091426; border-color: #e5091444; }
+#heroIndicators { bottom: 85px; right: 4%; }
+#homeRows { position: relative; z-index: 11; margin-top: -56px; padding: 0 4%; }
+.content-row { margin-bottom: 30px; }
+.row-header { padding-bottom: 13px; }
+.row-title { font-size: 21px; font-weight: 600; }
+.row-subtitle-tag { display: none; }
+.row-scroll { gap: 9px; padding: 3px 0 8px; }
+.content-card .card-poster { border-radius: 5px; border: 0; box-shadow: none; }
+.content-card:hover .card-poster { border: 0; box-shadow: none; }
+.content-card:hover { transform: translateY(-3px); }
+.card-badge, .badge-match { border-radius: 3px; border: 0; box-shadow: none; font-size: 9px; padding: 3px 5px; }
+.card-info { padding: 8px 1px 0; }
+.card-title { color: #d6d6d6; font-size: 12px; }
+.card-sub { color: #888; }
+.card-play { border-radius: 50%; box-shadow: none; }
+.landscape-card { width: 310px; }
+.card-progress-bar { height: 3px; bottom: 0; border-radius: 0; }
+.card-progress-fill { background: #e50914; box-shadow: none; }
+.row-nav-btn { border-radius: 3px; border: 0; background: #080808b3; box-shadow: none; }
+.glass-footer { margin-left: 4%; margin-right: 4%; }
+.detail-info { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.detail-actions .btn, .season-tab, .ep-btn { border-radius: 5px; }
+.episode-grid { gap: 8px; }
+.btn-primary { background: #e50914; border-radius: 5px; box-shadow: none; }
+#playerContainer .netflix-top-bar { background: linear-gradient(180deg,#000b,#0005,#0000); top: 0; left: 0; right: 0; padding: 20px 26px 35px; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; }
+#playerContainer .netflix-bottom-bar { background: linear-gradient(0deg,#000e,#0009 65%,transparent); left: 0; right: 0; bottom: 0; padding: 38px 28px 22px; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; }
+#playerContainer .netflix-ctrl-btn { background: none; border: 0; box-shadow: none; border-radius: 4px; min-width: 38px; min-height: 40px; padding: 7px; color: white; }
+#playerContainer .netflix-ctrl-btn svg { width: 23px; height: 23px; }
+#playerContainer .netflix-ctrl-btn:hover { background: #ffffff12; }
+#playerContainer .netflix-back-btn, #playerContainer .netflix-icon-btn { background: #ffffff08; border: 1px solid #ffffff16; box-shadow: none; border-radius: 6px; }
+#btnToggleEpisodesDrawer { border-radius: 6px; background: #ffffff0d; color: white; border: 1px solid #ffffff26; box-shadow: inset 0 1px 0 #ffffff16; }
+#toggleMarathon, #btnToggleAmbient { background: none; border: 0; box-shadow: none; }
+.netflix-timeline-played { background: #e50914; }
+.netflix-timeline-scrubber { background: #e50914; box-shadow: none; }
+.netflix-volume-slider { accent-color: #e50914; }
+#netflixDropdownWrapper { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; }
+#netflixEpisodeDropdownMenu { position: fixed; right: auto; bottom: auto; margin: 0; max-width: calc(100vw - 24px); display: none; pointer-events: auto; background: linear-gradient(130deg,#ffffff08,#ffffff02),#191919f5; border: 1px solid #ffffff26; border-radius: 10px; box-shadow: inset 0 1px 0 #ffffff16,0 16px 50px #000b; backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); animation: none; }
+#netflixDropdownWrapper.open #netflixEpisodeDropdownMenu { display: flex; }
+.dropdown-menu-header { padding: 16px 18px 12px; background: none; border-bottom: 1px solid #ffffff12; }
+.dropdown-header-info { display: flex; flex-direction: row; align-items: center; gap: 10px; }
+#episodeMenuTitle { font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dropdown-count-badge { white-space: nowrap; background: none; color: #919191; padding: 0; font-size: 11px; }
+.dropdown-close-btn { width: 28px; height: 28px; padding: 0; justify-content: center; border: 0; background: none; color: #aaa; font-size: 24px; font-weight: 400; }
+.dropdown-close-btn:hover { background: #ffffff12; color: white; border: 0; transform: none; }
+.dropdown-seasons-row { padding: 12px 18px 8px; align-items: center; justify-content: space-between; gap: 12px; overflow: visible; }
+.dropdown-seasons-row label { color: #aaa; font-size: 12px; }
+#episodeSeasonSelect { max-width: 78%; border: 1px solid #666; border-radius: 4px; background: #242424; color: #fff; padding: 7px 28px 7px 10px; font: 12px 'Noto Sans Thai',sans-serif; cursor: pointer; }
+.dropdown-search-wrap { padding: 6px 18px 12px; background: none; border-bottom: 1px solid #ffffff12; }
+.dropdown-search-input { min-width: 0; font-size: 12px; }
+.dropdown-episodes-list { padding: 0; gap: 0; min-height: 90px; }
+.dropdown-ep-item { width: 100%; border: 0; border-bottom: 1px solid #ffffff0c; background: none; border-radius: 0; padding: 13px 16px; gap: 12px; color: white; font-family: 'Noto Sans Thai',sans-serif; text-align: left; }
+.dropdown-ep-item:hover { background: #ffffff0b; transform: none; border-color: #ffffff0c; }
+.dropdown-ep-item.active { background: #ffffff10; border-left: 3px solid #e50914; border-bottom-color: #ffffff0c; padding-left: 13px; box-shadow: none; }
+.dropdown-ep-number { width: 20px; flex-shrink: 0; text-align: center; font: 18px 'Inter',sans-serif; color: #aaa; }
+.dropdown-ep-thumbnail { width: 104px; height: 59px; flex-shrink: 0; border-radius: 4px; overflow: hidden; position: relative; background: #111; }
+.dropdown-ep-thumbnail img { width: 100%; height: 100%; object-fit: cover; }
+.dropdown-thumb-play { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; background: #0004; }
+.dropdown-thumb-play svg { width: 22px; height: 22px; }
+.dropdown-ep-item:hover .dropdown-thumb-play { opacity: 1; }
+.dropdown-ep-details { min-width: 0; flex: 1; gap: 6px; }
+.dropdown-ep-title { font-size: 12px; font-weight: 600; }
+.dropdown-ep-sub { font-size: 10px; color: #999; }
+.dropdown-ep-duration { color: #aaa; font-size: 10px; white-space: nowrap; }
+.dropdown-empty { padding: 25px; text-align: center; color: #999; font-size: 13px; }
+@media (max-width: 1100px) {
+    #navbar .nav-inner { gap: 18px; } #navbar .nav-links { gap: 12px; }
+    #navbar .search-box { flex-basis: 175px; }
+}
+@media (max-width: 800px) {
+    #navbar { height: 66px; padding: 0 20px; } #navbar .nav-inner { gap: 14px; }
+    #navbar .nav-links.mobile-open { top: 65px; left: 16px; right: 16px; border-radius: 7px; background: #161616f5; }
+    #navbar .nav-links.mobile-open .nav-link { padding: 10px 12px; }
+    #navbar .search-box, #navbar .search-box:focus-within { height: 34px; border-radius: 5px !important; flex-basis: 140px; }
+    #heroBanner { height: 76vh; min-height: 570px; max-height: 760px; padding: 120px 0 95px; align-items: flex-end; }
+    #heroBanner .hero-content { margin: 0 6%; max-width: 90%; }
+    #heroBanner .hero-overlay { background: linear-gradient(0deg,#101010 0%,#101010e6 22%,#10101073 53%,#1010100a 90%); }
+    #heroTitle { font-size: 39px; letter-spacing: -.9px; }
+    #heroDesc { font-size: 13px; -webkit-line-clamp: 2; }
+    #homeRows { margin-top: -47px; padding: 0 5%; }
+    .row-title { font-size: 17px; } .row-scroll { gap: 8px; }
+    #heroIndicators { bottom: 68px; }
+    #playerContainer .netflix-top-bar { padding: 12px 12px 28px; }
+    #playerContainer .netflix-bottom-bar { padding: 26px 12px 12px; }
+    #playerContainer .netflix-ctrl-btn { min-width: 32px; min-height: 36px; padding: 5px; }
+    #playerContainer .netflix-ctrl-btn svg { width: 20px; height: 20px; }
+    .netflix-timeline-wrapper { margin-bottom: 4px; }
+    .dropdown-ep-thumbnail { width: 92px; height: 52px; }
+    .dropdown-ep-item { padding: 11px 12px; gap: 10px; }
+    .dropdown-ep-item.active { padding-left: 9px; }
+    .dropdown-ep-duration { display: none; }
+}
+@media (max-width: 480px) {
+    #navbar { padding: 0 16px; } #navbar .nav-inner { gap: 10px; }
+    #navbar .brand-text { display: none; } #navbar .search-box { max-width: none; }
+    #navbar .netflix-brand-n { font-size: 28px; width: 24px; }
+    #navbar .search-box input { font-size: 12px; } .netflix-smiley-avatar { width: 30px; height: 30px; }
+    #heroBanner { min-height: 550px; height: 75vh; padding-bottom: 95px; }
+    #heroTitle { font-size: 37px; max-width: 330px; } #heroDesc { -webkit-line-clamp: 2; line-height: 1.8; }
+    .hero-actions { gap: 8px; } .hero-actions .btn { padding: 10px 16px; font-size: 12px; min-height: 42px; }
+    #heroMyListBtn { width: 42px; padding: 0; } .hero-brand-series { margin-bottom: 17px; }
+    #btnToggleEpisodesDrawer .dropdown-chevron-svg { display: none; }
+    #nextEp { display: inline-flex; }
+    #playerContainer .netflix-ctrl-btn { min-width: 28px; min-height: 34px; padding: 4px; }
+    #playerContainer .netflix-ctrl-btn svg { width: 18px; height: 18px; }
+    .netflix-ctrl-group-right, .netflix-ctrl-group-left { gap: 3px; }
+    #btnToggleEpisodesDrawer { padding: 6px; } #toggleMarathon { padding: 5px; }
+}
+
+#btnFloatingEpisodes, #btnTopEpisodes, #btnTopAmbientToggle, #btnToggleAmbient, #btnToggleFullscreen, #cinemaServerPills { display: none !important; }
+.content-card.landscape-card .card-poster, .content-card.netflix-top10-card .card-poster { border-radius: 5px !important; }
+.auto-next-overlay { background: none; align-items: flex-end; justify-content: flex-end; padding: 0 28px 125px; pointer-events: none; }
+.auto-next-card { max-width: 360px; width: auto; padding: 22px; border-radius: 8px; background: #181818ed; border: 1px solid #ffffff24; box-shadow: 0 8px 35px #0009; pointer-events: auto; }
+.auto-next-prompt { margin-bottom: 10px; font-size: 12px; }
+.countdown-ring { width: 44px; height: 44px; margin: 0 auto 10px; }
+.countdown-num { font-size: 18px; }
+.next-ep-name { font-size: 13px; }
+.auto-next-btns .btn { padding: 9px 14px; border-radius: 4px; font-size: 11px; }
+@media(max-width:800px) { .auto-next-overlay { padding: 0 14px 110px; } .auto-next-card { padding: 16px; max-width: 300px; } }
+
+.netflix-floating-skips { display: none !important; }
+@media(max-width:800px) {
+    #btnToggleEpisodesDrawer::after { content: 'ตอน ▾'; font-size: 10px; white-space: nowrap; }
+    #btnToggleEpisodesDrawer { min-width: 54px; gap: 4px; }
+}
+
+/* Authentication is the first view. Content stays inert until Firebase confirms a session. */
+body.auth-required { overflow: hidden; }
+.auth-required #mainContent, .auth-required > .navbar-wrapper, .auth-required > .footer,
+.auth-required #netflixDropdownWrapper, .auth-required #netflixQuickPreview { display: none !important; }
+.login-screen { position: fixed; inset: 0; z-index: 1100; overflow-y: auto; min-height: 100dvh; background: #080808; color: #fff; }
+.login-screen::after { content: ''; position: absolute; inset: 0; min-height: 100%; pointer-events: none; background: linear-gradient(90deg,#080808b0,#08080850 45%,#080808b3),linear-gradient(0deg,#080808 0%,#08080877 35%,#08080888 100%); }
+.login-artwork { position: absolute; inset: -100px -60px; display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; transform: rotate(-9deg) scale(1.05); opacity: .36; overflow: hidden; }
+.login-artwork img { width: 100%; height: 100%; object-fit: cover; min-height: 320px; filter: saturate(.6); }
+.login-header { position: relative; z-index: 2; max-width: 1440px; padding: 32px 5%; margin: auto; display: flex; align-items: center; justify-content: space-between; }
+.login-brand { font: 800 24px 'Manrope','Inter',sans-serif; display: inline-flex; align-items: center; gap: 6px; letter-spacing: -.7px; }
+.login-brand > span { color: #e50914; font-size: 34px; }
+.login-language { padding: 7px 13px; color: #c5c5c5; font-size: 11px; border: 1px solid #ffffff30; border-radius: 4px; }
+.login-layout { position: relative; z-index: 2; max-width: 1120px; min-height: calc(100dvh - 200px); padding: 35px 40px 70px; margin: auto; display: grid; grid-template-columns: 1fr 410px; align-items: center; gap: 100px; }
+.login-eyebrow { display: block; color: #d59ba0; font: 500 10px 'Inter',sans-serif; letter-spacing: 3px; margin-bottom: 25px; }
+.login-intro h1 { font: 700 clamp(44px,5vw,70px)/1.25 'Noto Sans Thai',sans-serif; letter-spacing: -2px; margin-bottom: 24px; }
+.login-intro > p { color: #b6b6b6; font-size: 16px; line-height: 1.8; }
+.login-feature { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; color: #989898; font-size: 11px; margin-top: 40px; }
+.login-feature i { width: 3px; height: 3px; background: #a56969; border-radius: 50%; }
+.login-panel { padding: 40px; background: linear-gradient(140deg,#ffffff07,#ffffff02),#0c0c0ce6; border: 1px solid #ffffff18; border-radius: 12px; box-shadow: inset 0 1px 0 #ffffff0d,0 24px 80px #0005; backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+.login-panel h2 { font-size: 27px; font-weight: 650; letter-spacing: -.6px; }
+.login-description { color: #909090; font-size: 12px; margin: 8px 0 27px; }
+#loginForm { display: flex; flex-direction: column; gap: 8px; }
+#loginForm label { font-size: 11px; color: #b8b8b8; margin-top: 7px; }
+#loginForm input { width: 100%; min-width: 0; height: 47px; padding: 12px 14px; border: 1px solid #ffffff30; border-radius: 5px; background: #ffffff06; font-size: 13px; color: #fff; }
+#loginForm input::placeholder { color: #636363; }
+.login-password-wrap { position: relative; }
+#loginForm .login-password-wrap input { padding-right: 60px; }
+#btnShowPassword { position: absolute; right: 10px; top: 0; bottom: 0; color: #aaa; font-size: 10px; padding: 6px; }
+.login-submit { background: #e50914; color: white; border-radius: 5px; min-height: 46px; font-size: 13px; font-weight: 600; margin-top: 17px; }
+.login-submit:hover { background: #c70710; }
+.login-divider { display: flex; align-items: center; gap: 14px; margin: 21px 0; color: #727272; font-size: 11px; }
+.login-divider::before,.login-divider::after { content: ''; height: 1px; background: #ffffff12; flex: 1; }
+.login-google { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 45px; border-radius: 5px; border: 1px solid #ffffff33; background: #ffffff08; font-size: 12px; color: #e7e7e7; }
+.login-google:hover { background: #ffffff12; }
+.login-message { font-size: 12px; line-height: 1.7; margin-top: 17px; color: #c0c0c0; }
+.login-message.error { color: #ffb6b9; padding: 10px 12px; border-radius: 4px; background: #e5091417; border: 1px solid #e509142c; }
+.login-note { margin-top: 25px; color: #777; font-size: 10px; line-height: 1.9; }
+.login-footer { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 15px; max-width: 1300px; padding: 20px 5% 25px; margin: auto; color: #626262; font-size: 10px; }
+.login-footer a:hover { text-decoration: underline; }
+@media(max-width:950px) { .login-layout { gap: 45px; padding-left: 30px; padding-right: 30px; grid-template-columns: 1fr 370px; } .login-panel { padding: 30px; } .login-intro h1 { font-size: 48px; } }
+@media(max-width:700px) {
+    .login-header { padding: 20px 24px; } .login-brand { font-size: 19px; } .login-brand > span { font-size: 28px; }
+    .login-layout { display: block; max-width: 450px; min-height: calc(100dvh - 150px); padding: 30px 24px 35px; }
+    .login-intro { display: none; } .login-panel { padding: 30px 26px; border-radius: 9px; }
+    .login-panel h2 { font-size: 26px; } .login-artwork { grid-template-columns: repeat(3,1fr); gap: 8px; opacity: .24; inset: -30px -100px; }
+    .login-footer { padding: 15px 24px 24px; font-size: 9px; flex-wrap: wrap; }
+}

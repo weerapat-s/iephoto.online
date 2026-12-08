@@ -1,0 +1,52 @@
+# Pathum Thani Smart Water Level Monitoring System
+# Unified Apache Configuration & API Rewrites (Subfolder & Root Safe)
+
+# หน้าแรก = แผนที่กล้องและสถานการณ์น้ำ · แดชบอร์ดสถานีเดิมอยู่ที่ /dashboard (หรือ /index.php)
+DirectoryIndex map.php index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Prevent looping if physical file exists
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Camera Hub (แผนที่กล้องเต็มจอ): / และ /map (ลิงก์เดิม) · แดชบอร์ดสถานี: /dashboard
+    RewriteRule ^map/?$ map.php [L,QSA]
+    RewriteRule ^dashboard$ index.php [L,QSA]
+    # เอกสาร API และแหล่งข้อมูล (api-docs.json = รายการเดียวกันแบบ JSON)
+    RewriteRule ^api-docs/?$ api-docs.php [L,QSA]
+    RewriteRule ^api-docs\.json$ api-docs.php?format=json [L,QSA]
+
+    # Station Monitor URLs: /s/{station}
+    RewriteRule ^s/([a-zA-Z0-9_\-]+)/?$ monitor.php?station=$1 [L,QSA]
+
+    # Stations Discovery API: /api/stations
+    RewriteRule ^api/stations/?$ api/stations.php [L,QSA]
+
+    # Station Sub-Resource APIs: /api/{station}/{action}
+    RewriteRule ^api/([a-zA-Z0-9_\-]+)/([a-zA-Z0-9_\-]+)/?$ api/station.php?station=$1&action=$2 [L,QSA]
+
+    # Legacy Flask API Compatibility (pathumthani-water-level-api-main)
+    RewriteRule ^status/?$ api/status.php [L,QSA]
+    RewriteRule ^api/calibration/frame/?$ api/calibration.php?action=frame [L,QSA]
+    RewriteRule ^api/calibration/?$ api/calibration.php [L,QSA]
+    RewriteRule ^calibrate/?$ admin/calibration.php [L,QSA]
+
+    # ThaiWater National Standard API Alias: /Runoff -> api/thaiwater.php (สสน. A002.1)
+    RewriteRule ^Runoff/?$ api/thaiwater.php [L,QSA]
+    RewriteRule ^api/Runoff/?$ api/thaiwater.php [L,QSA]
+</IfModule>
+
+# Enable CORS for external interoperability — เฉพาะการอ่าน (GET/HEAD/OPTIONS)
+# การเขียน (POST เช่น บันทึกค่าสอบเทียบ) และ api/admin-auth.php ใช้ได้จากหน้าเว็บนี้เท่านั้น จึงไม่ส่ง header CORS
+<IfModule mod_headers.c>
+    <IfModule mod_setenvif.c>
+        SetEnvIf Request_Method "^(GET|HEAD|OPTIONS)$" PUBLIC_CORS=1
+        SetEnvIf Request_URI "/api/admin-auth\.php$" !PUBLIC_CORS
+        Header set Access-Control-Allow-Origin "*" env=PUBLIC_CORS
+        Header set Access-Control-Allow-Methods "GET, OPTIONS" env=PUBLIC_CORS
+        Header set Access-Control-Allow-Headers "Content-Type, Authorization, Accept" env=PUBLIC_CORS
+    </IfModule>
+</IfModule>

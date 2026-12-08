@@ -1,0 +1,1 @@
+{"road":"ถนนบางขุนเทียน","dir":"forward","speed":9,"source":"real-time","lon":100.429955,"lat":13.658487}

@@ -1,0 +1,1 @@
+{"road":"จรัญสนิทวงศ์ 76","dir":"forward","speed":6,"source":"predicted","lon":100.505852,"lat":13.792854}

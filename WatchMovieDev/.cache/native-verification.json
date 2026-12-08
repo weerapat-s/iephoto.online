@@ -1,0 +1,24 @@
+[
+  {
+    "source": "40943",
+    "adapter": "anifume",
+    "status": 206,
+    "type": "video/mp4",
+    "signature": "ftyp",
+    "bytesRead": 1024
+  },
+  {
+    "source": "41392",
+    "adapter": "anifume",
+    "status": 206,
+    "type": "video/mp4",
+    "signature": "ftyp",
+    "bytesRead": 1024
+  },
+  {
+    "source": "mushoku-tensei-s3-e1",
+    "adapter": "animeruka",
+    "playlist": true,
+    "segmentCount": 142
+  }
+]

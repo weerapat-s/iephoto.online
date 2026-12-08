@@ -1,0 +1,1 @@
+{"geocode":"101101","country":"ประเทศไทย","province":"กรุงเทพมหานคร","district":"เขตลาดกระบัง","subdistrict":"แขวงลาดกระบัง","postcode":"10520","road":"ซอยเกกีงาม 1","road_lon":100.770699,"road_lat":13.726199,"road_char":6}

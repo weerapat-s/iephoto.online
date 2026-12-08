@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>หัวตะเข้: อู่ต่อเรือแห่งกาลเวลา | The Living Museum</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Niramit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'boat-wood': '#3E2723',     // ไม้เรือเก่า
+                        'boat-rust': '#8D6E63',     // สนิม/ไม้แดง
+                        'water-deep': '#004D40',    // น้ำลึก
+                        'water-teal': '#00695C',    // น้ำเขียวมรกต
+                        'gold-antique': '#C6A87C',  // ทองโบราณ
+                        'canvas': '#F5F5F0',        // สีผ้าใบเรือ
+                    },
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        thai: ['Niramit', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'wood-texture': "url('https://www.transparenttextures.com/patterns/wood-pattern.png')",
+                        'noise': "url('https://www.transparenttextures.com/patterns/noise.png')",
+                        'water-flow': "linear-gradient(to bottom, rgba(0,77,64,0.8), rgba(62,39,35,0.9))"
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'wave': 'wave 8s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        wave: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Glassmorphism Classes */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .glass-dark {
+            background: rgba(62, 39, 35, 0.7); /* boat-wood opacity */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F5F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8D6E63;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3E2723;
+        }
+
+        .text-shadow-gold {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 20px rgba(198, 168, 124, 0.6);
+        }
+
+        /* Reveal Animation Class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-boat-wood text-canvas font-sans selection:bg-gold-antique selection:text-boat-wood overflow-x-hidden">
+
+    <!-- ================= NAV BAR (Glassmorphism) ================= -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-4 md:px-12 border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-4 z-50">
+                <div class="glass w-14 h-14 rounded-full flex items-center justify-center border-2 border-gold-antique/50 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gold-antique/20 group-hover:bg-gold-antique/40 transition-colors"></div>
+                    <i data-feather="anchor" class="text-gold-antique w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-white font-bold text-xl leading-tight drop-shadow-md font-thai tracking-wide">
+                        หัวตะเข้
+                    </h1>
+                    <p class="text-gold-antique text-xs font-light tracking-[0.2em] uppercase">
+                        The Old Boatyard
+                    </p>
+                </div>
+            </div>
+
+            <!-- Desktop Menu (Glass Pill) -->
+            <div class="hidden md:flex items-center gap-1 glass rounded-full px-2 py-2">
+                <a href="#home" class="px-6 py-2 rounded-full hover:bg-gold-antique hover:text-boat-wood transition-all text-sm font-medium uppercase tracking-wider">หน้าหลัก</a>
+                <a href="#history" class="px-6 py-2 rounded-full hover:bg-gold-antique hover:text-boat-wood transition-all text-sm font-medium uppercase tracking-wider">ตำนานอู่เรือ</a>
+                <a href="#wisdom" class="px-6 py-2 rounded-full hover:bg-gold-antique hover:text-boat-wood transition-all text-sm font-medium uppercase tracking-wider">คลังปัญญา</a>
+                <a href="#video-intro" class="px-6 py-2 rounded-full hover:bg-gold-antique hover:text-boat-wood transition-all text-sm font-medium uppercase tracking-wider">วิดีโอ</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" onclick="toggleMobileMenu()" class="md:hidden z-50 text-white w-10 h-10 flex items-center justify-center glass rounded-full">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-boat-wood/95 backdrop-blur-xl z-40 transform translate-x-full transition-transform duration-300 flex flex-col justify-center items-center gap-8 md:hidden">
+        <a href="#home" onclick="toggleMobileMenu()" class="text-2xl text-gold-antique font-thai">หน้าหลัก</a>
+        <a href="#history" onclick="toggleMobileMenu()" class="text-2xl text-white font-thai hover:text-gold-antique">ตำนานอู่เรือ</a>
+        <a href="#wisdom" onclick="toggleMobileMenu()" class="text-2xl text-white font-thai hover:text-gold-antique">คลังปัญญา</a>
+        <a href="#video-intro" onclick="toggleMobileMenu()" class="text-2xl text-white font-thai hover:text-gold-antique">วิดีโอแนะนำ</a>
+    </div>
+
+    <!-- ================= HERO SECTION (Original Image) ================= -->
+    <header id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background: ORIGINAL IMAGE -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjucLDw9z5aLz2qtMEqL0Ut-dbqZwUUJKmZb90mdE4B9DI-Y3CVD_2JKL4d_JPr9kKVDL4xvjTVnY-zakjjLEKxcJXWDchSKHOcFTLjXDheqKEaXufeDvVMue6V7NWWd3kj0CC4KSjwykDcvv5i0GhETITiamU6BTQekGOKi1Payr2vg2yyILkegveH9wE" 
+                 class="w-full h-full object-cover scale-110" 
+                 alt="Huatakhe Canal Original">
+            <!-- Overlay to blend with Boatyard Theme -->
+            <div class="absolute inset-0 bg-gradient-to-b from-boat-wood/80 via-water-deep/40 to-boat-wood"></div>
+            <div class="absolute bottom-0 left-0 w-[200%] h-32 bg-gradient-to-t from-water-teal/30 to-transparent animate-wave opacity-30"></div>
+        </div>
+
+        <!-- Content Glass Panel -->
+        <div class="relative z-10 text-center px-6 reveal active">
+            <div class="glass p-8 md:p-16 rounded-[3rem] border-t border-white/20 shadow-2xl backdrop-blur-md max-w-4xl mx-auto relative overflow-hidden">
+                <!-- Decor lines -->
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1px] h-20 bg-gradient-to-b from-gold-antique to-transparent"></div>
+
+                <div class="inline-flex items-center gap-3 mb-8 px-5 py-2 glass rounded-full animate-float">
+                    <i data-feather="anchor" class="w-4 h-4 text-gold-antique"></i>
+                    <span class="text-gold-antique text-xs md:text-sm tracking-[0.3em] uppercase font-bold">The Spirit of Boat Builder</span>
+                </div>
+                
+                <h1 class="font-serif text-5xl md:text-8xl text-white mb-4 font-bold leading-none text-shadow-gold tracking-tight">
+                    HUATAKHE
+                </h1>
+                <h2 class="text-2xl md:text-5xl text-gold-antique font-thai font-light tracking-wide mb-8">
+                    "ลมหายใจแห่งอู่เรือเก่า"
+                </h2>
+                
+                <p class="text-gray-200 text-base md:text-lg font-thai font-light max-w-2xl mx-auto leading-relaxed mb-10 opacity-90">
+                    ย้อนรอยวิถีช่างไม้และสายน้ำ ณ ชุมชนหัวตะเข้<br>
+                    ที่ซึ่งไม้กระดานและสายน้ำหลอมรวมเป็นจิตวิญญาณ
+                </p>
+                
+                <a href="#wisdom" class="group inline-flex items-center gap-3 bg-gold-antique text-boat-wood px-8 py-4 rounded-full font-bold transition-all hover:bg-white hover:scale-105 shadow-[0_0_20px_rgba(198,168,124,0.3)]">
+                    <span>เปิดตำราภูมิปัญญา</span>
+                    <i data-feather="compass" class="group-hover:rotate-45 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= HISTORY SECTION (Original Images) ================= -->
+    <section id="history" class="py-24 relative overflow-hidden bg-boat-wood">
+        <!-- Background Texture -->
+        <div class="absolute inset-0 bg-wood-texture opacity-10"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+                
+                <!-- Text Content -->
+                <div class="lg:w-1/2 space-y-8 reveal">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-[1px] bg-gold-antique"></div>
+                        <span class="text-gold-antique font-bold uppercase tracking-[0.2em] text-xs">River Heritage</span>
+                    </div>
+                    <h2 class="font-thai text-4xl md:text-5xl font-bold text-white leading-tight">
+                        จากอู่ต่อเรือ...<br>
+                        <span class="text-gold-antique italic font-serif">สู่พื้นที่สร้างสรรค์</span>
+                    </h2>
+                    <div class="glass p-6 rounded-2xl border-l-4 border-gold-antique">
+                        <p class="text-gray-300 leading-loose font-thai text-lg text-justify font-light">
+                            "หัวตะเข้" ในอดีตไม่ได้เป็นเพียงทางผ่าน แต่คือ <b>"หัวใจ"</b> ของการคมนาคมทางน้ำ เสียงเลื่อยไม้ กลิ่นน้ำมันยาง และภาพช่างต่อเรือที่ง่วนอยู่กับการขึ้นกงเรือ คือภาพจำที่ฝังแน่นอยู่ในเนื้อไม้ของชุมชน แม้วันเวลาจะเปลี่ยน แต่วิญญาณของช่างฝีมือยังคงแทรกซึมอยู่ในทุกอณูของบ้านเรือนริมน้ำ
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Image Composition (Original Images in Glass Frame) -->
+                <div class="lg:w-1/2 relative reveal">
+                    <div class="relative z-10 grid grid-cols-2 gap-4">
+                        <!-- Image 1: Original from code -->
+                        <div class="space-y-4 pt-12">
+                            <div class="glass p-2 rounded-lg transform -rotate-3 hover:rotate-0 transition-transform duration-500">
+                                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEinyR2q4KGZeqj2Wq_LxTIkEwLp_OAlk_jLuxGvboN3npC9TAu48yqxSRJep-cH4_8z7WlkfhTM_O2Vrhe-RP6uTILs0GscxvwO9BxNUljVVuVs2SCnG6qkxI7O7OStjFTHk1Bq7zcPpZe-fznc4MKKF90L0J7skyoTcJE4Ex3hHLgoV2tsgli8QjoXyFI" 
+                                     class="rounded-lg w-full h-48 md:h-64 object-cover" alt="Wooden Walkway Original">
+                                <div class="text-center pt-2 pb-1">
+                                    <span class="text-xs text-gold-antique font-serif italic">The Walkway</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Image 2: Original from code -->
+                        <div class="space-y-4">
+                            <div class="glass p-2 rounded-lg transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjgTlXY9dmrlwVuBTFuFcLwswFOZCQZhE51v9iPk3VFeCoAlO0sIp2YBl-lLZ6-UrFIwd-gtr34Qb3xvyiliLR9FaBe8cH8_qf8p3PyiUcDXyJ4vG0jh5brvl9AlZNm_zziIgxy-ylHHLuaDBozQjeA-o3-6An05WK2p2iHkeUF6CC-S4AfSfked-zNpg0" 
+                                     class="rounded-lg w-full h-64 md:h-80 object-cover" alt="Community Life Original">
+                                <div class="text-center pt-2 pb-1">
+                                    <span class="text-xs text-gold-antique font-serif italic">Community Life</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= WISDOM HIGHLIGHTS (Blueprint Theme) ================= -->
+    <section id="wisdom" class="py-24 bg-water-deep relative">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/blueprint-grid.png')] opacity-20"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-boat-wood to-water-deep/90"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="text-gold-antique tracking-[0.3em] text-xs md:text-sm font-bold uppercase border px-4 py-1 rounded-full border-gold-antique/30 glass">Masterpiece</span>
+                <h2 class="text-4xl md:text-6xl font-serif font-bold mt-6 mb-4 text-white">คลังปัญญาช่าง</h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-transparent via-gold-antique to-transparent mx-auto mb-6"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto font-light">
+                    ถอดรหัสภูมิปัญญาจากพิมพ์เขียวแห่งบรรพบุรุษ
+                </p>
+            </div>
+
+            <!-- Card Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Card 1: Boat (Highlight) -->
+                <div onclick="openPage('boat')" class="group cursor-pointer relative h-[500px] rounded-2xl overflow-hidden reveal border border-gold-antique/30 hover:border-gold-antique transition-colors duration-500">
+                    <div class="absolute inset-0 bg-black/40 z-10 group-hover:bg-black/20 transition-all"></div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWQG6qsfI53y9_ylILbeW1Z1YGOeNxpDQgEQ&s" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Boat Structure">
+                    
+                    <!-- Content Overlay -->
+                    <div class="absolute bottom-0 inset-x-0 p-8 z-20 glass-dark border-t border-gold-antique/30">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold font-thai text-white mb-1">เรือบด</h3>
+                                <p class="text-xs text-gold-antique uppercase tracking-widest">Master Craftsmanship</p>
+                            </div>
+                            <i data-feather="anchor" class="text-gold-antique"></i>
+                        </div>
+                        <p class="text-gray-300 text-sm font-light line-clamp-2 mb-4">
+                            ศาสตร์แห่งการดัดไม้และยาแนว เอกลักษณ์แห่งวิศวกรรมทางน้ำ
+                        </p>
+                        <div class="w-full h-[1px] bg-white/20 mb-4 group-hover:bg-gold-antique/50 transition-colors"></div>
+                        <span class="text-xs font-bold text-white uppercase flex items-center gap-2 group-hover:gap-4 transition-all">
+                            View Blueprint <i data-feather="arrow-right" class="w-3 h-3"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Rahad -->
+                <div onclick="openPage('rahad')" class="group cursor-pointer relative h-[500px] rounded-2xl overflow-hidden reveal" style="transition-delay: 100ms;">
+                    <div class="absolute inset-0 bg-black/40 z-10 group-hover:bg-black/20 transition-all"></div>
+                    <img src="https://www.silpa-mag.com/wp-content/uploads/2019/09/%E0%B8%A3%E0%B8%B0%E0%B8%AB%E0%B8%B1%E0%B8%94-2.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0" alt="Water Wheel">
+                    
+                    <div class="absolute bottom-0 inset-x-0 p-8 z-20 glass-dark border-t border-white/10">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold font-thai text-white mb-1">ระหัดวิดน้ำ</h3>
+                                <p class="text-xs text-gold-antique uppercase tracking-widest">Water Mechanics</p>
+                            </div>
+                            <i data-feather="settings" class="text-gold-antique"></i>
+                        </div>
+                        <p class="text-gray-300 text-sm font-light line-clamp-2 mb-4">
+                            กลไกอัจฉริยะจากไม้เนื้อแข็ง เพื่อการชลประทานในอดีต
+                        </p>
+                        <span class="text-xs font-bold text-white uppercase flex items-center gap-2 group-hover:gap-4 transition-all">
+                            View Blueprint <i data-feather="arrow-right" class="w-3 h-3"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Kite -->
+                <div onclick="openPage('kite')" class="group cursor-pointer relative h-[500px] rounded-2xl overflow-hidden reveal" style="transition-delay: 200ms;">
+                    <div class="absolute inset-0 bg-black/40 z-10 group-hover:bg-black/20 transition-all"></div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgI4X6mso8Y0zTwuXyK-5ARWJY_BnEsJd8XA&s" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0" alt="Thai Kite">
+                    
+                    <div class="absolute bottom-0 inset-x-0 p-8 z-20 glass-dark border-t border-white/10">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold font-thai text-white mb-1">ว่าวไทย</h3>
+                                <p class="text-xs text-gold-antique uppercase tracking-widest">Wind Artistry</p>
+                            </div>
+                            <i data-feather="wind" class="text-gold-antique"></i>
+                        </div>
+                        <p class="text-gray-300 text-sm font-light line-clamp-2 mb-4">
+                            ศิลปะการเหลาไม้ไผ่และการทรงตัวบนเวหา
+                        </p>
+                        <span class="text-xs font-bold text-white uppercase flex items-center gap-2 group-hover:gap-4 transition-all">
+                            View Blueprint <i data-feather="arrow-right" class="w-3 h-3"></i>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= VIDEO SECTION ================= -->
+    <section id="video-intro" class="py-20 bg-boat-wood relative overflow-hidden">
+        <!-- Decor -->
+        <div class="absolute top-0 right-0 w-full h-full bg-noise opacity-5"></div>
+        <div class="container mx-auto px-6 text-center reveal relative z-10">
+            <h2 class="text-3xl md:text-4xl font-thai font-bold text-white mb-4">บันทึกภาพเคลื่อนไหว</h2>
+            <p class="text-gold-antique mb-10 font-light tracking-wide">เรื่องราวจากช่างฝีมือสู่สายตาคุณ</p>
+            
+            <div class="relative max-w-5xl mx-auto aspect-video rounded-xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 glass p-2">
+                <div class="rounded-lg overflow-hidden w-full h-full bg-black">
+                    <iframe class="w-full h-full"
+                            src="https://www.youtube-nocookie.com/embed/noauGxGCnhE?si=0gokP7utfdbPgVqF" 
+                            title="YouTube video player" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            referrerpolicy="strict-origin-when-cross-origin" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-black text-white border-t border-gold-antique/30 relative">
+        <div class="container mx-auto px-6 py-12 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center border border-white/10">
+                        <i data-feather="anchor" class="text-gold-antique"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg font-thai text-gold-antique">คณะครุศาสตร์อุตสาหกรรมฯ</h3>
+                        <p class="text-xs text-gray-500 font-light">KMITL</p>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right text-gray-500 text-sm">
+                    <p>&copy; 2025 Hua Takhe Living Museum</p>
+                    <p class="text-xs mt-1">Design with <span class="text-red-500">♥</span> & Wood by Wasurat somdet</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= IMMERSIVE OVERLAY (Fixed Layout) ================= -->
+    <div id="immersive-overlay" class="fixed inset-0 z-[100] transform translate-x-full overlay-page flex flex-col md:flex-row bg-boat-wood overflow-hidden">
+        
+        <!-- Sidebar (Wood Plank Style) -->
+        <aside class="w-full md:w-80 bg-[#2D1B15] text-white flex flex-col flex-shrink-0 relative shadow-2xl z-20 md:h-full border-r border-white/10">
+            <div class="absolute inset-0 opacity-20 bg-wood-texture"></div>
+            
+            <!-- Header: แก้ไขนำ md:h-full ออก และเพิ่ม shrink-0 เพื่อไม่ให้กินพื้นที่จนเมนูหาย -->
+            <div class="p-6 md:p-8 relative z-10 flex flex-row md:flex-col justify-between md:justify-start items-center md:items-start gap-4 h-auto shrink-0">
+                <button onclick="closePage()" class="flex items-center gap-2 text-gold-antique hover:text-white transition-colors group text-sm font-bold uppercase tracking-wider">
+                    <i data-feather="arrow-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i>
+                    <span class="hidden md:inline">กลับสู่อู่เรือ</span><span class="md:hidden">Back</span>
+                </button>
+                
+                <div class="flex-1 md:flex-none text-right md:text-left md:mt-12 md:mb-8">
+                    <h2 id="overlay-title" class="text-xl md:text-3xl font-serif font-bold text-gold-antique leading-tight">Title</h2>
+                    <p id="overlay-subtitle" class="text-xs md:text-sm text-gray-400 font-light mt-1 md:mt-2">Subtitle</p>
+                </div>
+            </div>
+
+            <!-- Desktop Menu -->
+            <nav id="overlay-menu" class="hidden md:block flex-1 overflow-y-auto pr-2 custom-scrollbar p-6 pt-0 space-y-2 relative z-10">
+                <!-- Dynamic Content -->
+            </nav>
+
+             <!-- Mobile Horizontal Menu -->
+             <nav id="overlay-menu-mobile" class="md:hidden w-full overflow-x-auto flex gap-2 p-4 bg-black/20 whitespace-nowrap scrollbar-hide border-b border-white/5 relative z-10">
+                <!-- Dynamic Content -->
+             </nav>
+        </aside>
+
+        <!-- Main Content (Blueprint Table Style) -->
+        <main class="flex-1 overflow-y-auto relative bg-[#F5F5F0] w-full" style="background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');">
+            <div id="overlay-content" class="max-w-4xl mx-auto p-6 md:p-16 pb-32 min-h-full">
+                <!-- Content injected via JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        feather.replace();
+
+        // Navbar Scroll
+        const nav = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('glass-dark', 'py-2');
+                nav.classList.remove('py-4', 'border-white/10');
+            } else {
+                nav.classList.remove('glass-dark', 'py-2');
+                nav.classList.add('py-4', 'border-white/10');
+            }
+        });
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const isOpen = !menu.classList.contains('translate-x-full');
+            if (isOpen) {
+                menu.classList.add('translate-x-full');
+                document.body.style.overflow = 'auto';
+            } else {
+                menu.classList.remove('translate-x-full');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Helper: Create Content Step
+        const createStep = (num, title, desc, imgUrl) => `
+            <div class="flex flex-col md:flex-row gap-6 mb-12 items-start group">
+                <div class="hidden md:flex flex-shrink-0 w-12 h-12 bg-boat-wood text-gold-antique rounded-full items-center justify-center font-bold text-xl shadow-lg border-2 border-gold-antique z-10">
+                    ${num}
+                </div>
+                <div class="flex-1 w-full bg-white/80 p-6 md:p-8 rounded-2xl shadow-sm border border-gold-antique/20 hover:shadow-xl transition-shadow relative overflow-hidden backdrop-blur-sm">
+                    <div class="md:hidden absolute top-0 left-0 bg-boat-wood text-gold-antique px-3 py-1 text-sm font-bold rounded-br-lg">Step ${num}</div>
+                    <h4 class="text-xl md:text-2xl font-bold text-boat-wood mb-3 mt-4 md:mt-0 font-thai">${title}</h4>
+                    <p class="text-gray-700 mb-6 font-light leading-relaxed">${desc}</p>
+                    <div class="rounded-xl overflow-hidden shadow-inner aspect-video bg-gray-200 relative">
+                        <img src="${imgUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy">
+                        <div class="absolute inset-0 border-4 border-white/50 rounded-xl pointer-events-none"></div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const createVideo = (url, caption) => `
+            <div class="mt-12 mb-12">
+                <div class="flex items-center gap-3 mb-6 p-4 glass rounded-xl bg-boat-wood/5">
+                    <div class="p-2 bg-gold-antique rounded-full text-boat-wood">
+                        <i data-feather="film"></i>
+                    </div>
+                    <h4 class="font-bold text-lg md:text-xl text-boat-wood font-thai">
+                        บันทึกภาพ: <span class="text-water-teal">${caption}</span>
+                    </h4>
+                </div>
+                <div class="aspect-video bg-black rounded-xl overflow-hidden shadow-2xl relative border-8 border-white bg-white">
+                    <iframe class="w-full h-full" src="${url}" title="${caption}" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+        `;
+
+        // ================= DATABASE (Updated Images & Content) =================
+        const contentDB = {
+            'boat': {
+                title: 'เรือบด (Thai Boat)',
+                subtitle: 'วิศวกรรมต่อเรือพื้นบ้าน',
+                menu: [
+                    { id: 'intro', label: 'รู้จักเรือบด' },
+                    { id: 'howto', label: 'ขั้นตอนการต่อเรือ' }
+                ],
+                content: {
+                    'intro': `
+                        <div class="animate-fade-up">
+                             <div class="relative h-64 md:h-[450px] w-full rounded-2xl overflow-hidden shadow-2xl mb-10 group border-4 border-white">
+                                <img src="https://lh5.googleusercontent.com/proxy/zGKlxFdEGTl5CCKnJ3MiknDS1xVF8mvIhfSaKYlxKvjIpBkVejByUzbL3MhgmauVyMCs9XxP0baZ-ELzpxzcpCKio7wIhmnyOVkhRTHrnZh4RTQH7VJGLUF7hh8Ed9pd" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+                                <div class="absolute inset-0 bg-gradient-to-t from-boat-wood/90 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-8 left-8 text-white max-w-lg">
+                                    <h3 class="text-3xl md:text-5xl font-serif font-bold mb-2">The Thai Boat</h3>
+                                    <p class="text-gold-antique font-thai text-lg">"รถเก๋งแห่งสายน้ำ"</p>
+                                </div>
+                            </div>
+                            <div class="glass-dark p-8 rounded-xl text-gray-200 shadow-xl">
+                                <p class="text-lg leading-loose font-light text-justify">
+                                    <span class="text-4xl text-gold-antique float-left mr-2 font-serif">"</span>
+                                    เรือบดเปรียบเสมือนแขนขาของชาวหัวตะเข้ ลักษณะเด่นคือรูปทรงเพรียวลม (Streamline) หัวท้ายเรียวแหลม กินน้ำตื้น ทำให้พายได้เร็วและคล่องตัวในคลองเล็กๆ การต่อเรือบดต้องอาศัยฝีมือช่างไม้ชั้นครู เพื่อให้เรือสมดุล พายเบา และไม่รั่วซึม
+                                </p>
+                            </div>
+                        </div>
+                    `,
+                    'howto': `
+                        <div class="animate-fade-up">
+                            <div class="text-center mb-10">
+                                <h3 class="text-3xl font-bold text-boat-wood mb-2">วิชาต่อเรือฉบับย่อ</h3>
+                                <p class="text-gray-500 font-light">จากแผ่นไม้สู่พาหนะลอยน้ำ</p>
+                            </div>
+                            
+                            ${createVideo('https://www.youtube.com/embed/BP3wl9c-uJc?si=zI7aQh8Y5lsAB_nc', 'การต่อเรือจำลอง')}
+                            <div class="space-y-4 mt-12">
+                                ${createStep(1, 'การเตรียมการและดัดขึ้นรูปไม้กระดาน (Preparation & Shaping)', 'เริ่มต้นด้วยการจัดเตรียมอุปกรณ์เครื่องมือให้ครบถ้วน จากนั้นนำชิ้นส่วนที่เป็น "ด้านข้างเรือ" ไปผ่านกระบวนการดัดโค้งด้วยน้ำไหล (หรือวิธีที่กำหนด) เพื่อให้ไม้มีความอ่อนตัวและได้รูปทรงโค้งตามที่ต้องการก่อนนำไปประกอบ', 'ขั้นที่1.png')}
+                                ${createStep(2, 'การประกอบโครงสร้างหลักของตัวเรือ (Hull Structure Assembly)', 'นำชิ้นส่วนด้านข้างที่ดัดโค้งแล้ว มาประกอบเข้ากับ "ฐานเรือ" โดยใช้ฐานเรือเป็นแม่แบบในการช่วยดัดให้เข้ารูป จากนั้นทำการติดตั้ง "คานเรือ" เข้ากับพื้นเรือ เพื่อยึดโครงสร้างหลักให้แข็งแรงและคงรูป', 'ขั้นที่2.png')}
+                                ${createStep(3, 'การติดตั้งขอบและแผ่นปิดด้านบน (Gunwales & Decking)', 'เมื่อโครงเรือหลักเสร็จสมบูรณ์ ให้นำ "ขอบเรือ" มาติดตั้งตลอดแนวลำเรือ จากนั้นนำ "แผ่นด้านบนหัวเรือ" มาประกอบปิดบริเวณส่วนหน้าของเรือตามตำแหน่งในรูปภาพ', 'ขั้นที่3.png')}
+                                ${createStep(4, 'การปิดส่วนหัวและท้ายเรือ (Finalizing Bow & Stern)', 'ขั้นตอนสุดท้าย นำชิ้นส่วนสำหรับปิด "หัวเรือ" (ด้านหน้าสุด) และ "ท้ายเรือ" (ด้านหลังสุด) มาประกอบเข้าที่ เพื่อปิดจบงานโครงสร้างให้เรียบร้อยและสวยงาม', 'ขั้นที่4.png')}
+                            </div>
+                        </div>
+                    `
+                }
+            },
+            'rahad': {
+                title: 'ระหัดวิดน้ำ',
+                subtitle: 'เทคโนโลยีชลประทาน',
+                menu: [
+                    { id: 'info', label: 'รู้จักระหัด' },
+                    { id: 'mechanism', label: 'กลไกทำงาน' }
+                ],
+                content: {
+                    'info': `
+                        <div class="animate-fade-up space-y-8">
+                            <div class="relative rounded-2xl overflow-hidden shadow-2xl h-64 md:h-96 group border-4 border-white">
+                                <img src="https://www.silpa-mag.com/wp-content/uploads/2019/09/%E0%B8%A3%E0%B8%B0%E0%B8%AB%E0%B8%B1%E0%B8%94-2.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                <div class="absolute bottom-6 left-6 text-white bg-black/50 p-4 rounded-lg backdrop-blur-sm">
+                                    <h3 class="text-2xl font-bold">นวัตกรรมสายน้ำ</h3>
+                                </div>
+                            </div>
+                            <div class="prose max-w-none text-gray-700">
+                                <h3 class="text-3xl font-bold text-boat-wood mb-4 border-l-4 border-gold-antique pl-4">เข็มนาฬิกาแห่งท้องทุ่ง</h3>
+                                <p class="text-lg leading-loose text-justify font-light">
+                                    "ระหัด" คือเครื่องจักรกลการเกษตรยุคแรกเริ่ม ทำจากไม้สักทั้งชุด ทนแดดทนฝน ใช้สำหรับวิดน้ำเข้านา เป็นภูมิปัญญาที่สะท้อนถึงความเข้าใจในกลศาสตร์ของไหล (Fluid Mechanics) ของคนโบราณได้อย่างน่าทึ่ง
+                                </p>
+                            </div>
+                        </div>
+                    `,
+                    'mechanism': `
+                        <div class="animate-fade-up">
+                            <div class="bg-boat-wood p-8 rounded-2xl shadow-xl text-white relative overflow-hidden">
+                                <div class="absolute top-0 right-0 p-10 opacity-10"><i data-feather="settings" class="w-40 h-40"></i></div>
+                                <h3 class="text-2xl font-bold mb-4 relative z-10">กลไกการหมุนวน</h3>
+                                <p class="text-gray-300 relative z-10">อาศัยแรงหมุนขับเคลื่อนใบพัดไม้ กวาดน้ำจากที่ต่ำขึ้นสู่ที่สูงผ่านรางไม้ลาดเอียง</p>
+                            </div>
+                        </div>
+                    `
+                }
+            },
+            'kite': {
+                title: 'ว่าวไทย',
+                subtitle: 'ศิลปะเวหา',
+                menu: [
+                    { id: 'intro', label: 'วัสดุและชนิด' },
+                    { id: 'chula', label: 'วิธีทำ: จุฬา' },
+                    { id: 'leaf', label: 'วิธีทำ: ใบไม้' }
+                ],
+                content: {
+                    'intro': `
+                        <div class="animate-fade-up space-y-8">
+                             <div class="flex flex-col md:flex-row items-center gap-8">
+                                <div class="md:w-1/2">
+                                    <h3 class="text-3xl font-bold text-boat-wood mb-4">หัวใจคือ <span class="text-gold-antique">"ไม้ไผ่สีสุก"</span></h3>
+                                    <p class="text-gray-600 leading-relaxed font-light">
+                                        ต้องเลือกไผ่ที่มีอายุ 3-5 ปี เนื้อเหนียว สปริงตัวดี มอดไม่กิน เป็นวัสดุธรรมชาติที่วิเศษที่สุดสำหรับงานโครงสร้างเบา
+                                    </p>
+                                </div>
+                                <div class="md:w-1/2">
+                                    <img src="https://www.apthai.com/images/production/eTrYTxO1MZUngY4vfsPaH38F4XpFWjpXskQtf3YP.jpg" class="rounded-xl shadow-lg border-4 border-white rotate-2">
+                                </div>
+                            </div>
+                        </div>
+                    `,
+                    'chula': `<div class="animate-fade-up">${createVideo('https://www.youtube.com/embed/lPAyt64S50I?si=GlwGzF3eVLdmBzV2', 'การขึ้นโครงว่าวจุฬา')}</div>`,
+                    'leaf': `<div class="animate-fade-up">${createVideo('https://www.youtube.com/embed/jWMWVtPqrqU?si=GMrFBbRY9oBTDaDu', 'การทำว่าวใบไม้')}</div>`
+                }
+            }
+        };
+
+        // ================= OVERLAY LOGIC (Fixed) =================
+        let currentSection = '';
+        const overlay = document.getElementById('immersive-overlay');
+        const overlayTitle = document.getElementById('overlay-title');
+        const overlaySubtitle = document.getElementById('overlay-subtitle');
+        const overlayMenuDesktop = document.getElementById('overlay-menu');
+        const overlayMenuMobile = document.getElementById('overlay-menu-mobile');
+        const overlayContent = document.getElementById('overlay-content');
+
+        function openPage(id) {
+            currentSection = id;
+            const data = contentDB[id];
+            
+            overlayTitle.innerText = data.title;
+            overlaySubtitle.innerText = data.subtitle;
+
+            // Generate Menu Function
+            const generateMenu = (isMobile) => data.menu.map((item, index) => {
+                const activeClass = isMobile 
+                    ? 'bg-gold-antique text-boat-wood font-bold shadow-md' 
+                    : 'bg-gold-antique text-boat-wood font-bold shadow-lg';
+                
+                const inactiveClass = isMobile
+                    ? 'bg-white/10 text-gray-400 border border-white/10'
+                    : 'text-gray-400 hover:bg-white/5 hover:text-white';
+
+                const baseClass = isMobile
+                    ? 'flex-shrink-0 px-4 py-2 rounded-full text-sm transition-all'
+                    : 'w-full text-left px-4 py-3 rounded-lg transition-all text-sm font-medium flex items-center justify-between group mb-2';
+
+                return `
+                    <button onclick="loadContent('${item.id}')" 
+                            id="menu-btn-${isMobile ? 'm' : 'd'}-${item.id}"
+                            class="${index === 0 ? activeClass : inactiveClass} ${baseClass}">
+                        ${item.label}
+                        ${!isMobile ? `<i data-feather="chevron-right" class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity ${index === 0 ? 'opacity-100' : ''}"></i>` : ''}
+                    </button>
+                `;
+            }).join('');
+
+            overlayMenuDesktop.innerHTML = generateMenu(false);
+            overlayMenuMobile.innerHTML = generateMenu(true);
+
+            loadContent(data.menu[0].id);
+
+            overlay.classList.remove('translate-x-full');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => feather.replace(), 100);
+        }
+
+        function loadContent(subId) {
+            const data = contentDB[currentSection];
+            
+            // Update Menu States
+            const updateState = (isMobile) => {
+                data.menu.forEach(item => {
+                    const btn = document.getElementById(`menu-btn-${isMobile ? 'm' : 'd'}-${item.id}`);
+                    if (!btn) return;
+                    
+                    const isActive = item.id === subId;
+                    const icon = btn.querySelector('svg');
+
+                    if (isMobile) {
+                        btn.className = `flex-shrink-0 px-4 py-2 rounded-full text-sm transition-all ${isActive ? 'bg-gold-antique text-boat-wood font-bold shadow-md' : 'bg-white/10 text-gray-400 border border-white/10'}`;
+                    } else {
+                        btn.className = `w-full text-left px-4 py-3 rounded-lg transition-all text-sm font-medium flex items-center justify-between mb-2 ${isActive ? 'bg-gold-antique text-boat-wood font-bold shadow-lg' : 'text-gray-400 hover:bg-white/5 hover:text-white group'}`;
+                        if (icon) icon.style.opacity = isActive ? '1' : '0';
+                    }
+                });
+            };
+            updateState(false);
+            updateState(true);
+
+            // Inject Content
+            overlayContent.innerHTML = `<div class="opacity-0 translate-y-4 transition-all duration-500" id="inner-content">${data.content[subId]}</div>`;
+            setTimeout(() => {
+                const inner = document.getElementById('inner-content');
+                inner.classList.remove('opacity-0', 'translate-y-4');
+                feather.replace();
+            }, 50);
+        }
+
+        function closePage() {
+            overlay.classList.add('translate-x-full');
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>

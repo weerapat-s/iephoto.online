@@ -1,0 +1,1 @@
+{"road":"ถนนสุวรรณศร(สายใน)","dir":"reverse","speed":23,"source":"predicted","lon":101.211815,"lat":14.206045}
